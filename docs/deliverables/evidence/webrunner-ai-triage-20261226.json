@@ -1,0 +1,3869 @@
+{
+  "taskName": "CC_AITriagePerf",
+  "taskNo": "T20261226190648374863",
+  "record": {
+    "apirunner_config": {
+      "children": [
+        {
+          "task_instance_id": "1798283216502805704",
+          "task_name": "CC_AITriagePerf",
+          "worker_pid": 4224
+        }
+      ],
+      "delay": 0,
+      "master_bind_port": 50244,
+      "master_pid": 33828,
+      "master_port": 50000,
+      "task_instance_id": "1798283216502805704",
+      "task_name": "CC_AITriagePerf",
+      "test_script": "history/CC_AITriagePerf/1798283216502805704/triage_chat.py",
+      "web_host": "127.0.0.1",
+      "web_port": 50243
+    },
+    "create_at": "2026-12-26 19:06:56",
+    "id": "1798283216502805704",
+    "is_finished": true,
+    "load_name": "AI导诊-本机",
+    "node_list": [
+      {
+        "count": 1,
+        "host": "127.0.0.1",
+        "is_master": true,
+        "port": 50000
+      }
+    ],
+    "parent_id": null,
+    "remarks": null,
+    "report_config_path": "",
+    "report_meta_data": {},
+    "report_name": "",
+    "scene_mode": "Stage",
+    "scene_name": "AI导诊阶梯负载2-5-10",
+    "scene_stages": [
+      {
+        "run_time": 30,
+        "spawn_rate": 1,
+        "user_count": 2
+      },
+      {
+        "run_time": 30,
+        "spawn_rate": 1,
+        "user_count": 5
+      },
+      {
+        "run_time": 30,
+        "spawn_rate": 2,
+        "user_count": 10
+      }
+    ],
+    "sort": 0,
+    "start_timestamp": 1798283231,
+    "task_no": "T20261226190648374863",
+    "test_delay": 0,
+    "test_mode": null,
+    "test_name": "CC_AITriagePerf",
+    "test_script": "test/scripts/CC_AITriagePerf_20261226190648/triage_chat.py",
+    "test_start_time": "2026-12-26 19:07:11",
+    "test_stop_time": "2026-12-26 19:08:43",
+    "total_run_time": 91,
+    "update_at": "2026-12-26 19:08:43"
+  },
+  "scene": {
+    "mode": "Stage",
+    "stages": [
+      {
+        "run_time": 30,
+        "spawn_rate": 1,
+        "user_count": 2
+      },
+      {
+        "run_time": 30,
+        "spawn_rate": 1,
+        "user_count": 5
+      },
+      {
+        "run_time": 30,
+        "spawn_rate": 2,
+        "user_count": 10
+      }
+    ]
+  },
+  "worker": {
+    "host": "127.0.0.1",
+    "port": 50243
+  },
+  "samples": [
+    {
+      "sampledAt": 1798283233095,
+      "stats": {
+        "code": 1000,
+        "data": [
+          {
+            "total_rps": 0,
+            "realtime_rps": 0,
+            "requests_bytes_speed": 0,
+            "total_requests_bytes_speed": 0,
+            "bytes_speed": 0,
+            "total_bytes_speed": 0,
+            "stats": [
+              {
+                "method": "",
+                "name": "Aggregated",
+                "safe_name": "Aggregated",
+                "num_total": 0,
+                "num_requests": 0,
+                "num_failures": 0,
+                "avg_response_time": 0,
+                "std_response_time": 0,
+                "min_response_time": 0,
+                "max_response_time": 0,
+                "current_rps": 0,
+                "total_rps": 0,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 0,
+                "total_content_length": 0,
+                "total_request_body_length": 0,
+                "last_response_time": 0,
+                "median_response_time": 0,
+                "current_response_time_percentile_70": 0,
+                "current_response_time_percentile_80": 0,
+                "ninetieth_response_time": 0,
+                "ninety_ninth_response_time": 0
+              }
+            ],
+            "errors": [],
+            "user_stats": {
+              "Init": 0,
+              "Ready": 0,
+              "Running": 1,
+              "Rendezvous": 0,
+              "Release": 0,
+              "Success": 0,
+              "Failed": 0,
+              "Stopped": 0
+            },
+            "onlineUsers": 1,
+            "onlineUsersPerSecond": 1,
+            "successfulUsersPerSecond": 0,
+            "failedUsersPerSecond": 0,
+            "successfulUsers": 0,
+            "failedUsers": 0,
+            "tcp_connect_time": 0,
+            "tcp_dns_time": 0,
+            "fail_ratio": 0,
+            "current_response_time_percentile_50": 0,
+            "current_response_time_percentile_90": 0,
+            "current_response_time_percentile_70": 0,
+            "current_response_time_percentile_80": 0,
+            "workers": [
+              {
+                "id": "LAPTOP-3PVL6SOL_059a6803ed584267a1bc207c8cf9de01",
+                "state": "running",
+                "user_count": 2,
+                "cpu_usage": 4.175,
+                "memory_usage": 242.3046875
+              }
+            ],
+            "startTimeStamp": 1798283231,
+            "currentTimeStamp": 1798283233118,
+            "current_run_time": 1.9666941000032239,
+            "total_run_time": 90,
+            "state": "running",
+            "user_count": 2,
+            "transactions": {
+              "total": 0,
+              "failed": 0,
+              "success": 0,
+              "realtime_tps": 0,
+              "children": {
+                "TriageChat": 0
+              },
+              "summary": {
+                "TriageChat": {
+                  "fail": 0,
+                  "success": 0
+                }
+              },
+              "stats": [
+                {
+                  "100%": 0,
+                  "50%": 0,
+                  "66%": 0,
+                  "70%": 0,
+                  "75%": 0,
+                  "80%": 0,
+                  "90%": 0,
+                  "95%": 0,
+                  "98%": 0,
+                  "99%": 0,
+                  "99.9%": 0,
+                  "99.99%": 0,
+                  "avg_response_time": 0,
+                  "num_failures": 0,
+                  "max_response_time": 0,
+                  "last_response_time": 0,
+                  "median_response_time": 0,
+                  "min_response_time": 0,
+                  "name": "TriageChat",
+                  "ninetieth_response_time": 0,
+                  "ninety_ninth_response_time": 0,
+                  "num_requests": 0,
+                  "transaction_count": 0,
+                  "current_tps": 0,
+                  "total_fail_per_sec": 0
+                }
+              ],
+              "total_hits": 0,
+              "total_avg_time": 0,
+              "current_action_count": 0,
+              "total_tps": 0,
+              "total_hits_tps": 0
+            },
+            "total_requests_sending_count": 1,
+            "total_requests_dns_total_time": 0,
+            "total_requests_dns_count": 0,
+            "total_requests_connect_total_time": 0,
+            "total_requests_connect_count": 0,
+            "total_requests_connect_failed_count": 0,
+            "total_requests_ssl_count": 0,
+            "total_requests_ssl_failed_count": 0,
+            "total_requests_online_count": 0,
+            "total_stats_count": 2,
+            "is_all_requests_finished": false,
+            "total_hits_rps": 0.5084674835798616,
+            "report_interval": 1.0076293000020087,
+            "realtime_hits_rps": 0.9924284655061207,
+            "tcp_connect_rps": 0,
+            "tcp_connect_failed_rps": 0,
+            "tcp_ssl_rps": 0,
+            "tcp_ssl_failed_rps": 0,
+            "tcp_online_rps": 0,
+            "master": {
+              "per_stats_elapsed": 0.0002590999938547611,
+              "total_stats_count": 2,
+              "memory_used": 255303680,
+              "memory_per_stat": 8192,
+              "avg_memory_per_stat": 221184
+            }
+          }
+        ],
+        "message": "success"
+      }
+    },
+    {
+      "sampledAt": 1798283239184,
+      "stats": {
+        "code": 1000,
+        "data": [
+          {
+            "total_rps": 0.2489499508899706,
+            "realtime_rps": 0,
+            "requests_bytes_speed": 0,
+            "total_requests_bytes_speed": 65.22488713317229,
+            "bytes_speed": 0,
+            "total_bytes_speed": 1555.3148181850913,
+            "stats": [
+              {
+                "method": "POST",
+                "name": "http://127.0.0.1:8080/api/ai/agent/triage/chat",
+                "safe_name": "http://127.0.0.1:8080/api/ai/agent/triage/chat",
+                "num_total": 2,
+                "num_requests": 2,
+                "num_failures": 0,
+                "avg_response_time": 4167.705050000222,
+                "std_response_time": 512.2843499993905,
+                "min_response_time": 3655.420700000832,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 528.516129032258,
+                "total_rps": 528.516129032258,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 6247.5,
+                "total_content_length": 12495,
+                "total_request_body_length": 524,
+                "last_response_time": 3655.420700000832,
+                "median_response_time": 3655.420700000832,
+                "current_response_time_percentile_70": 3655.420700000832,
+                "current_response_time_percentile_80": 3655.420700000832,
+                "ninetieth_response_time": 3655.420700000832,
+                "ninety_ninth_response_time": 3655.420700000832
+              },
+              {
+                "method": "PUSH",
+                "name": "http://127.0.0.1:8080/api/ai/agent/triage/chat(stream)",
+                "safe_name": "http://127.0.0.1:8080/api/ai/agent/triage/chat(stream)",
+                "num_total": 2,
+                "num_requests": 2,
+                "num_failures": 0,
+                "avg_response_time": 4167.705050000222,
+                "std_response_time": 512.2843499993905,
+                "min_response_time": 3655.420700000832,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 528.516129032258,
+                "total_rps": 528.516129032258,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 0,
+                "total_content_length": 0,
+                "total_request_body_length": 0,
+                "last_response_time": 3655.420700000832,
+                "median_response_time": 3655.420700000832,
+                "current_response_time_percentile_70": 3655.420700000832,
+                "current_response_time_percentile_80": 3655.420700000832,
+                "ninetieth_response_time": 3655.420700000832,
+                "ninety_ninth_response_time": 3655.420700000832
+              },
+              {
+                "method": "",
+                "name": "Aggregated",
+                "safe_name": "Aggregated",
+                "num_total": 2,
+                "num_requests": 2,
+                "num_failures": 0,
+                "avg_response_time": 4167.705050000222,
+                "std_response_time": 512.2843499993905,
+                "min_response_time": 3655.420700000832,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 528.516129032258,
+                "total_rps": 528.516129032258,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 6247.5,
+                "total_content_length": 12495,
+                "total_request_body_length": 524,
+                "last_response_time": 3655.420700000832,
+                "median_response_time": 3655.420700000832,
+                "current_response_time_percentile_70": 3655.420700000832,
+                "current_response_time_percentile_80": 3655.420700000832,
+                "ninetieth_response_time": 3655.420700000832,
+                "ninety_ninth_response_time": 3655.420700000832
+              }
+            ],
+            "errors": [],
+            "user_stats": {
+              "Init": 0,
+              "Ready": 0,
+              "Running": 2,
+              "Rendezvous": 0,
+              "Release": 0,
+              "Success": 0,
+              "Failed": 0,
+              "Stopped": 0
+            },
+            "onlineUsers": 0,
+            "onlineUsersPerSecond": 0,
+            "successfulUsersPerSecond": 0,
+            "failedUsersPerSecond": 0,
+            "successfulUsers": 0,
+            "failedUsers": 0,
+            "tcp_connect_time": 0,
+            "tcp_dns_time": 0,
+            "fail_ratio": 0,
+            "current_response_time_percentile_50": 4679.989399999613,
+            "current_response_time_percentile_90": 4679.989399999613,
+            "current_response_time_percentile_70": 4679.989399999613,
+            "current_response_time_percentile_80": 4679.989399999613,
+            "workers": [
+              {
+                "id": "LAPTOP-3PVL6SOL_059a6803ed584267a1bc207c8cf9de01",
+                "state": "running",
+                "user_count": 2,
+                "cpu_usage": 0,
+                "memory_usage": 242.875
+              }
+            ],
+            "startTimeStamp": 1798283231,
+            "currentTimeStamp": 1798283239252,
+            "current_run_time": 8.033743300009519,
+            "total_run_time": 90,
+            "state": "running",
+            "user_count": 2,
+            "transactions": {
+              "total": 2,
+              "failed": 0,
+              "success": 2,
+              "realtime_tps": 0,
+              "children": {
+                "TriageChat": 0
+              },
+              "summary": {
+                "TriageChat": {
+                  "fail": 0,
+                  "success": 2
+                }
+              },
+              "stats": [
+                {
+                  "name": "TriageChat",
+                  "num_total": 2,
+                  "hits_transaction_count": 4,
+                  "num_failures": 0,
+                  "num_requests": 2,
+                  "median_response_time": 4680,
+                  "avg_response_time": 4167.705050000222,
+                  "std_response_time": 0,
+                  "min_response_time": 3655.420700000832,
+                  "max_response_time": 4679.989399999613,
+                  "last_response_time": 3655.420700000832,
+                  "70%": 4679.989399999613,
+                  "80%": 4679.989399999613,
+                  "90%": 4679.989399999613,
+                  "99%": 4679.989399999613,
+                  "ninetieth_response_time": 4680,
+                  "ninety_ninth_response_time": 4680,
+                  "tps": 0.24894808542422525,
+                  "total_fail_per_sec": 0
+                }
+              ],
+              "total_hits": 4,
+              "total_avg_time": 4167.71,
+              "current_action_count": 2,
+              "mix_ratio": {
+                "transactions": [
+                  {
+                    "name": "TriageChat",
+                    "ratio": 1
+                  }
+                ],
+                "on_start": 1,
+                "on_stop": 1
+              },
+              "total_tps": 0.2489499508899706,
+              "total_hits_tps": 0.4978999017799412
+            },
+            "total_requests_sending_count": 4,
+            "total_requests_dns_total_time": 15.439199982210994,
+            "total_requests_dns_count": 2,
+            "total_requests_connect_total_time": 1.9842999754473567,
+            "total_requests_connect_count": 2,
+            "total_requests_connect_failed_count": 0,
+            "total_requests_ssl_count": 0,
+            "total_requests_ssl_failed_count": 0,
+            "total_requests_online_count": 2,
+            "total_stats_count": 8,
+            "is_all_requests_finished": false,
+            "total_hits_rps": 0.4978999017799412,
+            "report_interval": 1.009858700010227,
+            "realtime_hits_rps": 0,
+            "tcp_connect_rps": 0,
+            "tcp_connect_failed_rps": 0,
+            "tcp_ssl_rps": 0,
+            "tcp_ssl_failed_rps": 0,
+            "tcp_online_rps": 2,
+            "master": {
+              "per_stats_elapsed": 0.0006949999951757491,
+              "total_stats_count": 8,
+              "memory_used": 255655936,
+              "memory_per_stat": 0,
+              "avg_memory_per_stat": 99328
+            }
+          }
+        ],
+        "message": "success"
+      }
+    },
+    {
+      "sampledAt": 1798283245289,
+      "stats": {
+        "code": 1000,
+        "data": [
+          {
+            "total_rps": 0.4258548004193423,
+            "realtime_rps": 0,
+            "requests_bytes_speed": 0,
+            "total_requests_bytes_speed": 223.14791541973537,
+            "bytes_speed": 0,
+            "total_bytes_speed": 2651.1590600106156,
+            "stats": [
+              {
+                "method": "POST",
+                "name": "http://127.0.0.1:8080/api/ai/agent/triage/chat",
+                "safe_name": "http://127.0.0.1:8080/api/ai/agent/triage/chat",
+                "num_total": 6,
+                "num_requests": 6,
+                "num_failures": 0,
+                "avg_response_time": 3405.919933327823,
+                "std_response_time": 628.9160984656068,
+                "min_response_time": 2782.1765999833588,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 0.964497128276524,
+                "total_rps": 0.964497128276524,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 6225.5,
+                "total_content_length": 37353,
+                "total_request_body_length": 3144,
+                "last_response_time": 2987.5095000024885,
+                "median_response_time": 3103.1424999819137,
+                "current_response_time_percentile_70": 3227.280899998732,
+                "current_response_time_percentile_80": 3655.420700000832,
+                "ninetieth_response_time": 3655.420700000832,
+                "ninety_ninth_response_time": 3655.420700000832
+              },
+              {
+                "method": "PUSH",
+                "name": "http://127.0.0.1:8080/api/ai/agent/triage/chat(stream)",
+                "safe_name": "http://127.0.0.1:8080/api/ai/agent/triage/chat(stream)",
+                "num_total": 6,
+                "num_requests": 6,
+                "num_failures": 0,
+                "avg_response_time": 3405.919933327823,
+                "std_response_time": 628.9160984656068,
+                "min_response_time": 2782.1765999833588,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 0.964497128276524,
+                "total_rps": 0.964497128276524,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 0,
+                "total_content_length": 0,
+                "total_request_body_length": 0,
+                "last_response_time": 2987.5095000024885,
+                "median_response_time": 3103.1424999819137,
+                "current_response_time_percentile_70": 3227.280899998732,
+                "current_response_time_percentile_80": 3655.420700000832,
+                "ninetieth_response_time": 3655.420700000832,
+                "ninety_ninth_response_time": 3655.420700000832
+              },
+              {
+                "method": "",
+                "name": "Aggregated",
+                "safe_name": "Aggregated",
+                "num_total": 6,
+                "num_requests": 6,
+                "num_failures": 0,
+                "avg_response_time": 3405.919933327823,
+                "std_response_time": 628.9160984656068,
+                "min_response_time": 2782.1765999833588,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 0.964497128276524,
+                "total_rps": 0.964497128276524,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 6225.5,
+                "total_content_length": 37353,
+                "total_request_body_length": 3144,
+                "last_response_time": 2987.5095000024885,
+                "median_response_time": 3103.1424999819137,
+                "current_response_time_percentile_70": 3227.280899998732,
+                "current_response_time_percentile_80": 3655.420700000832,
+                "ninetieth_response_time": 3655.420700000832,
+                "ninety_ninth_response_time": 3655.420700000832
+              }
+            ],
+            "errors": [],
+            "user_stats": {
+              "Init": 0,
+              "Ready": 0,
+              "Running": 2,
+              "Rendezvous": 0,
+              "Release": 0,
+              "Success": 0,
+              "Failed": 0,
+              "Stopped": 0
+            },
+            "onlineUsers": 0,
+            "onlineUsersPerSecond": 0,
+            "successfulUsersPerSecond": 0,
+            "failedUsersPerSecond": 0,
+            "successfulUsers": 0,
+            "failedUsers": 0,
+            "tcp_connect_time": 0,
+            "tcp_dns_time": 0,
+            "fail_ratio": 0,
+            "current_response_time_percentile_50": 3103.1424999819137,
+            "current_response_time_percentile_90": 3227.280899998732,
+            "current_response_time_percentile_70": 3103.1424999819137,
+            "current_response_time_percentile_80": 3227.280899998732,
+            "workers": [
+              {
+                "id": "LAPTOP-3PVL6SOL_059a6803ed584267a1bc207c8cf9de01",
+                "state": "running",
+                "user_count": 2,
+                "cpu_usage": 0,
+                "memory_usage": 242.91015625
+              }
+            ],
+            "startTimeStamp": 1798283231,
+            "currentTimeStamp": 1798283245364,
+            "current_run_time": 14.08930930000497,
+            "total_run_time": 90,
+            "state": "running",
+            "user_count": 2,
+            "transactions": {
+              "total": 6,
+              "failed": 0,
+              "success": 6,
+              "realtime_tps": 0,
+              "children": {
+                "TriageChat": 0
+              },
+              "summary": {
+                "TriageChat": {
+                  "fail": 0,
+                  "success": 6
+                }
+              },
+              "stats": [
+                {
+                  "name": "TriageChat",
+                  "num_total": 6,
+                  "hits_transaction_count": 8,
+                  "num_failures": 0,
+                  "num_requests": 6,
+                  "median_response_time": 3227,
+                  "avg_response_time": 3405.919933327823,
+                  "std_response_time": 628.9160984656068,
+                  "min_response_time": 2782.1765999833588,
+                  "max_response_time": 4679.989399999613,
+                  "last_response_time": 2987.5095000024885,
+                  "70%": 3655.420700000832,
+                  "80%": 3655.420700000832,
+                  "90%": 4679.989399999613,
+                  "99%": 4679.989399999613,
+                  "ninetieth_response_time": 4680,
+                  "ninety_ninth_response_time": 4680,
+                  "tps": 0.4258538725020111,
+                  "total_fail_per_sec": 0
+                }
+              ],
+              "total_hits": 8,
+              "total_avg_time": 3405.92,
+              "current_action_count": 6,
+              "mix_ratio": {
+                "transactions": [
+                  {
+                    "name": "TriageChat",
+                    "ratio": 1
+                  }
+                ],
+                "on_start": 1,
+                "on_stop": 1
+              },
+              "total_tps": 0.4258548004193423,
+              "total_hits_tps": 0.567806400559123
+            },
+            "total_requests_sending_count": 8,
+            "total_requests_dns_total_time": 15.439199982210994,
+            "total_requests_dns_count": 2,
+            "total_requests_connect_total_time": 1.9842999754473567,
+            "total_requests_connect_count": 2,
+            "total_requests_connect_failed_count": 0,
+            "total_requests_ssl_count": 0,
+            "total_requests_ssl_failed_count": 0,
+            "total_requests_online_count": 2,
+            "total_stats_count": 14,
+            "is_all_requests_finished": false,
+            "total_hits_rps": 0.567806400559123,
+            "report_interval": 1.0073182999913115,
+            "realtime_hits_rps": 0,
+            "tcp_connect_rps": 0,
+            "tcp_connect_failed_rps": 0,
+            "tcp_ssl_rps": 0,
+            "tcp_ssl_failed_rps": 0,
+            "tcp_online_rps": 2,
+            "master": {
+              "per_stats_elapsed": 0.0006385000015143305,
+              "total_stats_count": 14,
+              "memory_used": 255729664,
+              "memory_per_stat": 4096,
+              "avg_memory_per_stat": 62025.142857142855
+            }
+          }
+        ],
+        "message": "success"
+      }
+    },
+    {
+      "sampledAt": 1798283251371,
+      "stats": {
+        "code": 1000,
+        "data": [
+          {
+            "total_rps": 0.4964686655462965,
+            "realtime_rps": 0,
+            "requests_bytes_speed": 0,
+            "total_requests_bytes_speed": 390.22437111938905,
+            "bytes_speed": 0,
+            "total_bytes_speed": 3078.006432653929,
+            "stats": [
+              {
+                "method": "POST",
+                "name": "http://127.0.0.1:8080/api/ai/agent/triage/chat",
+                "safe_name": "http://127.0.0.1:8080/api/ai/agent/triage/chat",
+                "num_total": 10,
+                "num_requests": 10,
+                "num_failures": 0,
+                "avg_response_time": 3148.6691099969903,
+                "std_response_time": 583.2787888849145,
+                "min_response_time": 2643.705399997998,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 0.8630963202680846,
+                "total_rps": 0.8630963202680846,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 6199.8,
+                "total_content_length": 61998,
+                "total_request_body_length": 7860,
+                "last_response_time": 2795.1496000168845,
+                "median_response_time": 2899.080300005153,
+                "current_response_time_percentile_70": 3103.1424999819137,
+                "current_response_time_percentile_80": 3227.280899998732,
+                "ninetieth_response_time": 3655.420700000832,
+                "ninety_ninth_response_time": 3655.420700000832
+              },
+              {
+                "method": "PUSH",
+                "name": "http://127.0.0.1:8080/api/ai/agent/triage/chat(stream)",
+                "safe_name": "http://127.0.0.1:8080/api/ai/agent/triage/chat(stream)",
+                "num_total": 10,
+                "num_requests": 10,
+                "num_failures": 0,
+                "avg_response_time": 3148.6691099969903,
+                "std_response_time": 583.2787888849145,
+                "min_response_time": 2643.705399997998,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 0.8630963202680846,
+                "total_rps": 0.8630963202680846,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 0,
+                "total_content_length": 0,
+                "total_request_body_length": 0,
+                "last_response_time": 2795.1496000168845,
+                "median_response_time": 2899.080300005153,
+                "current_response_time_percentile_70": 3103.1424999819137,
+                "current_response_time_percentile_80": 3227.280899998732,
+                "ninetieth_response_time": 3655.420700000832,
+                "ninety_ninth_response_time": 3655.420700000832
+              },
+              {
+                "method": "",
+                "name": "Aggregated",
+                "safe_name": "Aggregated",
+                "num_total": 10,
+                "num_requests": 10,
+                "num_failures": 0,
+                "avg_response_time": 3148.6691099969903,
+                "std_response_time": 583.2787888849145,
+                "min_response_time": 2643.705399997998,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 0.8630963202680846,
+                "total_rps": 0.8630963202680846,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 6199.8,
+                "total_content_length": 61998,
+                "total_request_body_length": 7860,
+                "last_response_time": 2795.1496000168845,
+                "median_response_time": 2899.080300005153,
+                "current_response_time_percentile_70": 3103.1424999819137,
+                "current_response_time_percentile_80": 3227.280899998732,
+                "ninetieth_response_time": 3655.420700000832,
+                "ninety_ninth_response_time": 3655.420700000832
+              }
+            ],
+            "errors": [],
+            "user_stats": {
+              "Init": 0,
+              "Ready": 0,
+              "Running": 2,
+              "Rendezvous": 0,
+              "Release": 0,
+              "Success": 0,
+              "Failed": 0,
+              "Stopped": 0
+            },
+            "onlineUsers": 0,
+            "onlineUsersPerSecond": 0,
+            "successfulUsersPerSecond": 0,
+            "failedUsersPerSecond": 0,
+            "successfulUsers": 0,
+            "failedUsers": 0,
+            "tcp_connect_time": 0,
+            "tcp_dns_time": 0,
+            "fail_ratio": 0,
+            "current_response_time_percentile_50": 2795.1496000168845,
+            "current_response_time_percentile_90": 2899.080300005153,
+            "current_response_time_percentile_70": 2795.1496000168845,
+            "current_response_time_percentile_80": 2899.080300005153,
+            "workers": [
+              {
+                "id": "LAPTOP-3PVL6SOL_059a6803ed584267a1bc207c8cf9de01",
+                "state": "running",
+                "user_count": 2,
+                "cpu_usage": 0,
+                "memory_usage": 242.9375
+              }
+            ],
+            "startTimeStamp": 1798283231,
+            "currentTimeStamp": 1798283251470,
+            "current_run_time": 20.142258100007894,
+            "total_run_time": 90,
+            "state": "running",
+            "user_count": 2,
+            "transactions": {
+              "total": 10,
+              "failed": 0,
+              "success": 10,
+              "realtime_tps": 0,
+              "children": {
+                "TriageChat": 0
+              },
+              "summary": {
+                "TriageChat": {
+                  "fail": 0,
+                  "success": 10
+                }
+              },
+              "stats": [
+                {
+                  "name": "TriageChat",
+                  "num_total": 10,
+                  "hits_transaction_count": 12,
+                  "num_failures": 0,
+                  "num_requests": 10,
+                  "median_response_time": 2988,
+                  "avg_response_time": 3148.6691099969903,
+                  "std_response_time": 583.2787888849145,
+                  "min_response_time": 2643.705399997998,
+                  "max_response_time": 4679.989399999613,
+                  "last_response_time": 2795.1496000168845,
+                  "70%": 3227.280899998732,
+                  "80%": 3655.420700000832,
+                  "90%": 4679.989399999613,
+                  "99%": 4679.989399999613,
+                  "ninetieth_response_time": 4680,
+                  "ninety_ninth_response_time": 4680,
+                  "tps": 0.49646780039960303,
+                  "total_fail_per_sec": 0
+                }
+              ],
+              "total_hits": 12,
+              "total_avg_time": 3148.67,
+              "current_action_count": 10,
+              "mix_ratio": {
+                "transactions": [
+                  {
+                    "name": "TriageChat",
+                    "ratio": 1
+                  }
+                ],
+                "on_start": 1,
+                "on_stop": 1
+              },
+              "total_tps": 0.4964686655462965,
+              "total_hits_tps": 0.5957623986555558
+            },
+            "total_requests_sending_count": 12,
+            "total_requests_dns_total_time": 15.439199982210994,
+            "total_requests_dns_count": 2,
+            "total_requests_connect_total_time": 1.9842999754473567,
+            "total_requests_connect_count": 2,
+            "total_requests_connect_failed_count": 0,
+            "total_requests_ssl_count": 0,
+            "total_requests_ssl_failed_count": 0,
+            "total_requests_online_count": 2,
+            "total_stats_count": 20,
+            "is_all_requests_finished": false,
+            "total_hits_rps": 0.5957623986555558,
+            "report_interval": 1.0072841999935918,
+            "realtime_hits_rps": 0,
+            "tcp_connect_rps": 0,
+            "tcp_connect_failed_rps": 0,
+            "tcp_ssl_rps": 0,
+            "tcp_ssl_failed_rps": 0,
+            "tcp_online_rps": 2,
+            "master": {
+              "per_stats_elapsed": 0.000993099994957447,
+              "total_stats_count": 20,
+              "memory_used": 255807488,
+              "memory_per_stat": 4096,
+              "avg_memory_per_stat": 47308.8
+            }
+          }
+        ],
+        "message": "success"
+      }
+    },
+    {
+      "sampledAt": 1798283257566,
+      "stats": {
+        "code": 1000,
+        "data": [
+          {
+            "total_rps": 0.5343956324548765,
+            "realtime_rps": 0,
+            "requests_bytes_speed": 0,
+            "total_requests_bytes_speed": 690.0574459656614,
+            "bytes_speed": 0,
+            "total_bytes_speed": 3343.7134722701626,
+            "stats": [
+              {
+                "method": "POST",
+                "name": "http://127.0.0.1:8080/api/ai/agent/triage/chat",
+                "safe_name": "http://127.0.0.1:8080/api/ai/agent/triage/chat",
+                "num_total": 14,
+                "num_requests": 14,
+                "num_failures": 0,
+                "avg_response_time": 3189.9181857110566,
+                "std_response_time": 516.455814261974,
+                "min_response_time": 2643.705399997998,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 0.75055526084091,
+                "total_rps": 0.75055526084091,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 6257,
+                "total_content_length": 87598,
+                "total_request_body_length": 18078,
+                "last_response_time": 3494.9721999873873,
+                "median_response_time": 2987.5095000024885,
+                "current_response_time_percentile_70": 3227.280899998732,
+                "current_response_time_percentile_80": 3494.9721999873873,
+                "ninetieth_response_time": 3569.579100003466,
+                "ninety_ninth_response_time": 3655.420700000832
+              },
+              {
+                "method": "PUSH",
+                "name": "http://127.0.0.1:8080/api/ai/agent/triage/chat(stream)",
+                "safe_name": "http://127.0.0.1:8080/api/ai/agent/triage/chat(stream)",
+                "num_total": 14,
+                "num_requests": 14,
+                "num_failures": 0,
+                "avg_response_time": 3189.9181857110566,
+                "std_response_time": 516.455814261974,
+                "min_response_time": 2643.705399997998,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 0.75055526084091,
+                "total_rps": 0.75055526084091,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 0,
+                "total_content_length": 0,
+                "total_request_body_length": 0,
+                "last_response_time": 3494.9721999873873,
+                "median_response_time": 2987.5095000024885,
+                "current_response_time_percentile_70": 3227.280899998732,
+                "current_response_time_percentile_80": 3494.9721999873873,
+                "ninetieth_response_time": 3569.579100003466,
+                "ninety_ninth_response_time": 3655.420700000832
+              },
+              {
+                "method": "",
+                "name": "Aggregated",
+                "safe_name": "Aggregated",
+                "num_total": 14,
+                "num_requests": 14,
+                "num_failures": 0,
+                "avg_response_time": 3189.9181857110566,
+                "std_response_time": 516.455814261974,
+                "min_response_time": 2643.705399997998,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 0.75055526084091,
+                "total_rps": 0.75055526084091,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 6257,
+                "total_content_length": 87598,
+                "total_request_body_length": 18078,
+                "last_response_time": 3494.9721999873873,
+                "median_response_time": 2987.5095000024885,
+                "current_response_time_percentile_70": 3227.280899998732,
+                "current_response_time_percentile_80": 3494.9721999873873,
+                "ninetieth_response_time": 3569.579100003466,
+                "ninety_ninth_response_time": 3655.420700000832
+              }
+            ],
+            "errors": [],
+            "user_stats": {
+              "Init": 0,
+              "Ready": 0,
+              "Running": 2,
+              "Rendezvous": 0,
+              "Release": 0,
+              "Success": 0,
+              "Failed": 0,
+              "Stopped": 0
+            },
+            "onlineUsers": 0,
+            "onlineUsersPerSecond": 0,
+            "successfulUsersPerSecond": 0,
+            "failedUsersPerSecond": 0,
+            "successfulUsers": 0,
+            "failedUsers": 0,
+            "tcp_connect_time": 0,
+            "tcp_dns_time": 0,
+            "fail_ratio": 0,
+            "current_response_time_percentile_50": 3494.9721999873873,
+            "current_response_time_percentile_90": 3569.579100003466,
+            "current_response_time_percentile_70": 3494.9721999873873,
+            "current_response_time_percentile_80": 3569.579100003466,
+            "workers": [
+              {
+                "id": "LAPTOP-3PVL6SOL_059a6803ed584267a1bc207c8cf9de01",
+                "state": "running",
+                "user_count": 2,
+                "cpu_usage": 0,
+                "memory_usage": 242.984375
+              }
+            ],
+            "startTimeStamp": 1798283231,
+            "currentTimeStamp": 1798283257580,
+            "current_run_time": 26.197818899992853,
+            "total_run_time": 90,
+            "state": "running",
+            "user_count": 2,
+            "transactions": {
+              "total": 14,
+              "failed": 0,
+              "success": 14,
+              "realtime_tps": 0,
+              "children": {
+                "TriageChat": 0
+              },
+              "summary": {
+                "TriageChat": {
+                  "fail": 0,
+                  "success": 14
+                }
+              },
+              "stats": [
+                {
+                  "name": "TriageChat",
+                  "num_total": 14,
+                  "hits_transaction_count": 16,
+                  "num_failures": 0,
+                  "num_requests": 14,
+                  "median_response_time": 3103,
+                  "avg_response_time": 3189.9181857110566,
+                  "std_response_time": 516.455814261974,
+                  "min_response_time": 2643.705399997998,
+                  "max_response_time": 4679.989399999613,
+                  "last_response_time": 3494.9721999873873,
+                  "70%": 3227.280899998732,
+                  "80%": 3569.579100003466,
+                  "90%": 3655.420700000832,
+                  "99%": 4679.989399999613,
+                  "ninetieth_response_time": 3655,
+                  "ninety_ninth_response_time": 4680,
+                  "tps": 0.5343947206446469,
+                  "total_fail_per_sec": 0
+                }
+              ],
+              "total_hits": 16,
+              "total_avg_time": 3189.92,
+              "current_action_count": 14,
+              "mix_ratio": {
+                "transactions": [
+                  {
+                    "name": "TriageChat",
+                    "ratio": 1
+                  }
+                ],
+                "on_start": 1,
+                "on_stop": 1
+              },
+              "total_tps": 0.5343956324548765,
+              "total_hits_tps": 0.610737865662716
+            },
+            "total_requests_sending_count": 16,
+            "total_requests_dns_total_time": 15.439199982210994,
+            "total_requests_dns_count": 2,
+            "total_requests_connect_total_time": 1.9842999754473567,
+            "total_requests_connect_count": 2,
+            "total_requests_connect_failed_count": 0,
+            "total_requests_ssl_count": 0,
+            "total_requests_ssl_failed_count": 0,
+            "total_requests_online_count": 2,
+            "total_stats_count": 26,
+            "is_all_requests_finished": false,
+            "total_hits_rps": 0.610737865662716,
+            "report_interval": 1.006718800024828,
+            "realtime_hits_rps": 0,
+            "tcp_connect_rps": 0,
+            "tcp_connect_failed_rps": 0,
+            "tcp_ssl_rps": 0,
+            "tcp_ssl_failed_rps": 0,
+            "tcp_online_rps": 2,
+            "master": {
+              "per_stats_elapsed": 0.0006377000245265663,
+              "total_stats_count": 26,
+              "memory_used": 256131072,
+              "memory_per_stat": 262144,
+              "avg_memory_per_stat": 48836.92307692308
+            }
+          }
+        ],
+        "message": "success"
+      }
+    },
+    {
+      "sampledAt": 1798283263675,
+      "stats": {
+        "code": 1000,
+        "data": [
+          {
+            "total_rps": 0.5582179727310128,
+            "realtime_rps": 0,
+            "requests_bytes_speed": 0,
+            "total_requests_bytes_speed": 1096.8983164164401,
+            "bytes_speed": 0,
+            "total_bytes_speed": 3500.7709796537583,
+            "stats": [
+              {
+                "method": "POST",
+                "name": "http://127.0.0.1:8080/api/ai/agent/triage/chat",
+                "safe_name": "http://127.0.0.1:8080/api/ai/agent/triage/chat",
+                "num_total": 18,
+                "num_requests": 18,
+                "num_failures": 0,
+                "avg_response_time": 3208.23599999777,
+                "std_response_time": 465.6796824205644,
+                "min_response_time": 2643.705399997998,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 0.712903207712938,
+                "total_rps": 0.712903207712938,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 6271.333333333333,
+                "total_content_length": 112884,
+                "total_request_body_length": 35370,
+                "last_response_time": 3039.4550999917556,
+                "median_response_time": 3103.1424999819137,
+                "current_response_time_percentile_70": 3227.280899998732,
+                "current_response_time_percentile_80": 3494.9721999873873,
+                "ninetieth_response_time": 3569.579100003466,
+                "ninety_ninth_response_time": 3655.420700000832
+              },
+              {
+                "method": "PUSH",
+                "name": "http://127.0.0.1:8080/api/ai/agent/triage/chat(stream)",
+                "safe_name": "http://127.0.0.1:8080/api/ai/agent/triage/chat(stream)",
+                "num_total": 18,
+                "num_requests": 18,
+                "num_failures": 0,
+                "avg_response_time": 3208.23599999777,
+                "std_response_time": 465.6796824205644,
+                "min_response_time": 2643.705399997998,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 0.712903207712938,
+                "total_rps": 0.712903207712938,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 0,
+                "total_content_length": 0,
+                "total_request_body_length": 0,
+                "last_response_time": 3039.4550999917556,
+                "median_response_time": 3103.1424999819137,
+                "current_response_time_percentile_70": 3227.280899998732,
+                "current_response_time_percentile_80": 3494.9721999873873,
+                "ninetieth_response_time": 3569.579100003466,
+                "ninety_ninth_response_time": 3655.420700000832
+              },
+              {
+                "method": "",
+                "name": "Aggregated",
+                "safe_name": "Aggregated",
+                "num_total": 18,
+                "num_requests": 18,
+                "num_failures": 0,
+                "avg_response_time": 3208.23599999777,
+                "std_response_time": 465.6796824205644,
+                "min_response_time": 2643.705399997998,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 0.712903207712938,
+                "total_rps": 0.712903207712938,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 6271.333333333333,
+                "total_content_length": 112884,
+                "total_request_body_length": 35370,
+                "last_response_time": 3039.4550999917556,
+                "median_response_time": 3103.1424999819137,
+                "current_response_time_percentile_70": 3227.280899998732,
+                "current_response_time_percentile_80": 3494.9721999873873,
+                "ninetieth_response_time": 3569.579100003466,
+                "ninety_ninth_response_time": 3655.420700000832
+              }
+            ],
+            "errors": [],
+            "user_stats": {
+              "Init": 0,
+              "Ready": 0,
+              "Running": 3,
+              "Rendezvous": 0,
+              "Release": 0,
+              "Success": 0,
+              "Failed": 0,
+              "Stopped": 0
+            },
+            "onlineUsers": 1,
+            "onlineUsersPerSecond": 1,
+            "successfulUsersPerSecond": 0,
+            "failedUsersPerSecond": 0,
+            "successfulUsers": 0,
+            "failedUsers": 0,
+            "tcp_connect_time": 0,
+            "tcp_dns_time": 0,
+            "fail_ratio": 0,
+            "current_response_time_percentile_50": 3327.7985000167973,
+            "current_response_time_percentile_90": 3554.8062000016216,
+            "current_response_time_percentile_70": 3494.9721999873873,
+            "current_response_time_percentile_80": 3554.8062000016216,
+            "workers": [
+              {
+                "id": "LAPTOP-3PVL6SOL_059a6803ed584267a1bc207c8cf9de01",
+                "state": "running",
+                "user_count": 4,
+                "cpu_usage": 0,
+                "memory_usage": 243.359375
+              }
+            ],
+            "startTimeStamp": 1798283231,
+            "currentTimeStamp": 1798283263676,
+            "current_run_time": 32.2454683999822,
+            "total_run_time": 90,
+            "state": "spawning",
+            "user_count": 4,
+            "transactions": {
+              "total": 18,
+              "failed": 0,
+              "success": 18,
+              "realtime_tps": 0,
+              "children": {
+                "TriageChat": 0
+              },
+              "summary": {
+                "TriageChat": {
+                  "fail": 0,
+                  "success": 18
+                }
+              },
+              "stats": [
+                {
+                  "name": "TriageChat",
+                  "num_total": 18,
+                  "hits_transaction_count": 21,
+                  "num_failures": 0,
+                  "num_requests": 18,
+                  "median_response_time": 3167,
+                  "avg_response_time": 3208.23599999777,
+                  "std_response_time": 465.67968242056446,
+                  "min_response_time": 2643.705399997998,
+                  "max_response_time": 4679.989399999613,
+                  "last_response_time": 3039.4550999917556,
+                  "70%": 3327.7985000167973,
+                  "80%": 3554.8062000016216,
+                  "90%": 3655.420700000832,
+                  "99%": 4679.989399999613,
+                  "ninetieth_response_time": 3655,
+                  "ninety_ninth_response_time": 4680,
+                  "tps": 0.55821742741864,
+                  "total_fail_per_sec": 0
+                }
+              ],
+              "total_hits": 21,
+              "total_avg_time": 3208.24,
+              "current_action_count": 18,
+              "realtime_hits_tps": 1,
+              "mix_ratio": {
+                "transactions": [
+                  {
+                    "name": "TriageChat",
+                    "ratio": 1
+                  }
+                ],
+                "on_start": 1,
+                "on_stop": 1
+              },
+              "total_tps": 0.5582179727310128,
+              "total_hits_tps": 0.6512543015195149
+            },
+            "total_requests_sending_count": 21,
+            "total_requests_dns_total_time": 15.439199982210994,
+            "total_requests_dns_count": 2,
+            "total_requests_connect_total_time": 1.9842999754473567,
+            "total_requests_connect_count": 2,
+            "total_requests_connect_failed_count": 0,
+            "total_requests_ssl_count": 0,
+            "total_requests_ssl_failed_count": 0,
+            "total_requests_online_count": 2,
+            "total_stats_count": 32,
+            "is_all_requests_finished": false,
+            "total_hits_rps": 0.6512543015195149,
+            "report_interval": 1.0105486999964342,
+            "realtime_hits_rps": 0.9895614135207226,
+            "tcp_connect_rps": 0,
+            "tcp_connect_failed_rps": 0,
+            "tcp_ssl_rps": 0,
+            "tcp_ssl_failed_rps": 0,
+            "tcp_online_rps": 2,
+            "master": {
+              "per_stats_elapsed": 0.0008536000095773488,
+              "total_stats_count": 32,
+              "memory_used": 256204800,
+              "memory_per_stat": 8192,
+              "avg_memory_per_stat": 41984
+            }
+          }
+        ],
+        "message": "success"
+      }
+    },
+    {
+      "sampledAt": 1798283269776,
+      "stats": {
+        "code": 1000,
+        "data": [
+          {
+            "total_rps": 0.6788310723183029,
+            "realtime_rps": 1,
+            "requests_bytes_speed": 6812,
+            "total_requests_bytes_speed": 1840.102165955744,
+            "bytes_speed": 6261,
+            "total_bytes_speed": 4292.196652493835,
+            "stats": [
+              {
+                "method": "POST",
+                "name": "http://127.0.0.1:8080/api/ai/agent/triage/chat",
+                "safe_name": "http://127.0.0.1:8080/api/ai/agent/triage/chat",
+                "num_total": 26,
+                "num_requests": 26,
+                "num_failures": 0,
+                "avg_response_time": 3152.724307689753,
+                "std_response_time": 413.5822213496751,
+                "min_response_time": 2643.705399997998,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 0.8089795593536716,
+                "total_rps": 0.8089795593536716,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 6322.923076923077,
+                "total_content_length": 164396,
+                "total_request_body_length": 70478,
+                "last_response_time": 3096.6751000087243,
+                "median_response_time": 3096.6751000087243,
+                "current_response_time_percentile_70": 3201.8008999875747,
+                "current_response_time_percentile_80": 3327.7985000167973,
+                "ninetieth_response_time": 3554.8062000016216,
+                "ninety_ninth_response_time": 3655.420700000832
+              },
+              {
+                "method": "PUSH",
+                "name": "http://127.0.0.1:8080/api/ai/agent/triage/chat(stream)",
+                "safe_name": "http://127.0.0.1:8080/api/ai/agent/triage/chat(stream)",
+                "num_total": 26,
+                "num_requests": 26,
+                "num_failures": 0,
+                "avg_response_time": 3152.724307689753,
+                "std_response_time": 413.5822213496751,
+                "min_response_time": 2643.705399997998,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 0.8089795593536716,
+                "total_rps": 0.8089795593536716,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 0,
+                "total_content_length": 0,
+                "total_request_body_length": 0,
+                "last_response_time": 3096.6751000087243,
+                "median_response_time": 3096.6751000087243,
+                "current_response_time_percentile_70": 3201.8008999875747,
+                "current_response_time_percentile_80": 3327.7985000167973,
+                "ninetieth_response_time": 3554.8062000016216,
+                "ninety_ninth_response_time": 3655.420700000832
+              },
+              {
+                "method": "",
+                "name": "Aggregated",
+                "safe_name": "Aggregated",
+                "num_total": 26,
+                "num_requests": 26,
+                "num_failures": 0,
+                "avg_response_time": 3152.724307689753,
+                "std_response_time": 413.5822213496751,
+                "min_response_time": 2643.705399997998,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 0.8089795593536716,
+                "total_rps": 0.8089795593536716,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 6322.923076923077,
+                "total_content_length": 164396,
+                "total_request_body_length": 70478,
+                "last_response_time": 3096.6751000087243,
+                "median_response_time": 3096.6751000087243,
+                "current_response_time_percentile_70": 3201.8008999875747,
+                "current_response_time_percentile_80": 3327.7985000167973,
+                "ninetieth_response_time": 3554.8062000016216,
+                "ninety_ninth_response_time": 3655.420700000832
+              }
+            ],
+            "errors": [],
+            "user_stats": {
+              "Init": 0,
+              "Ready": 0,
+              "Running": 5,
+              "Rendezvous": 0,
+              "Release": 0,
+              "Success": 0,
+              "Failed": 0,
+              "Stopped": 0
+            },
+            "onlineUsers": 1,
+            "onlineUsersPerSecond": 1,
+            "successfulUsersPerSecond": 1,
+            "failedUsersPerSecond": 0,
+            "successfulUsers": 1,
+            "failedUsers": 0,
+            "tcp_connect_time": 0,
+            "tcp_dns_time": 0,
+            "fail_ratio": 0,
+            "current_response_time_percentile_50": 3096.6751000087243,
+            "current_response_time_percentile_90": 3324.9512999900617,
+            "current_response_time_percentile_70": 3201.2304000090808,
+            "current_response_time_percentile_80": 3201.8008999875747,
+            "workers": [
+              {
+                "id": "LAPTOP-3PVL6SOL_059a6803ed584267a1bc207c8cf9de01",
+                "state": "running",
+                "user_count": 5,
+                "cpu_usage": 1.1833333333333333,
+                "memory_usage": 243.65625
+              }
+            ],
+            "startTimeStamp": 1798283231,
+            "currentTimeStamp": 1798283269786,
+            "current_run_time": 38.30113420000998,
+            "total_run_time": 90,
+            "state": "running",
+            "user_count": 5,
+            "transactions": {
+              "total": 26,
+              "failed": 0,
+              "success": 26,
+              "realtime_tps": 1,
+              "children": {
+                "TriageChat": 0
+              },
+              "summary": {
+                "TriageChat": {
+                  "fail": 0,
+                  "success": 26
+                }
+              },
+              "stats": [
+                {
+                  "name": "TriageChat",
+                  "num_total": 26,
+                  "hits_transaction_count": 31,
+                  "num_failures": 0,
+                  "num_requests": 26,
+                  "median_response_time": 3103,
+                  "avg_response_time": 3152.724307689753,
+                  "std_response_time": 413.5822213496751,
+                  "min_response_time": 2643.705399997998,
+                  "max_response_time": 4679.989399999613,
+                  "last_response_time": 3096.6751000087243,
+                  "70%": 3227.280899998732,
+                  "80%": 3327.7985000167973,
+                  "90%": 3569.579100003466,
+                  "99%": 4679.989399999613,
+                  "ninetieth_response_time": 3570,
+                  "ninety_ninth_response_time": 4680,
+                  "tps": 0.6788302145009977,
+                  "total_fail_per_sec": 0
+                }
+              ],
+              "total_hits": 31,
+              "total_avg_time": 3152.72,
+              "current_action_count": 26,
+              "realtime_hits_tps": 1,
+              "mix_ratio": {
+                "transactions": [
+                  {
+                    "name": "TriageChat",
+                    "ratio": 1
+                  }
+                ],
+                "on_start": 1,
+                "on_stop": 1
+              },
+              "total_tps": 0.6788310723183029,
+              "total_hits_tps": 0.8093755093025918
+            },
+            "total_requests_sending_count": 31,
+            "total_requests_dns_total_time": 17.93309993809089,
+            "total_requests_dns_count": 5,
+            "total_requests_connect_total_time": 5.651899962686002,
+            "total_requests_connect_count": 5,
+            "total_requests_connect_failed_count": 0,
+            "total_requests_ssl_count": 0,
+            "total_requests_ssl_failed_count": 0,
+            "total_requests_online_count": 5,
+            "total_stats_count": 38,
+            "is_all_requests_finished": false,
+            "total_hits_rps": 0.8093755093025918,
+            "report_interval": 1.0113661999930628,
+            "realtime_hits_rps": 0.9887615386067473,
+            "tcp_connect_rps": 0,
+            "tcp_connect_failed_rps": 0,
+            "tcp_ssl_rps": 0,
+            "tcp_ssl_failed_rps": 0,
+            "tcp_online_rps": 5,
+            "master": {
+              "per_stats_elapsed": 0.0017524999857414514,
+              "total_stats_count": 38,
+              "memory_used": 256286720,
+              "memory_per_stat": 8192,
+              "avg_memory_per_stat": 37510.73684210526
+            }
+          }
+        ],
+        "message": "success"
+      }
+    },
+    {
+      "sampledAt": 1798283275876,
+      "stats": {
+        "code": 1000,
+        "data": [
+          {
+            "total_rps": 0.7888997157738405,
+            "realtime_rps": 2,
+            "requests_bytes_speed": 9170,
+            "total_requests_bytes_speed": 2509.828095754776,
+            "bytes_speed": 12745,
+            "total_bytes_speed": 4977.686726630383,
+            "stats": [
+              {
+                "method": "POST",
+                "name": "http://127.0.0.1:8080/api/ai/agent/triage/chat",
+                "safe_name": "http://127.0.0.1:8080/api/ai/agent/triage/chat",
+                "num_total": 35,
+                "num_requests": 35,
+                "num_failures": 0,
+                "avg_response_time": 3255.5768228560087,
+                "std_response_time": 424.24776221587,
+                "min_response_time": 2643.705399997998,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 0.9159946354895733,
+                "total_rps": 0.9159946354895733,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 6309.657142857143,
+                "total_content_length": 220838,
+                "total_request_body_length": 111350,
+                "last_response_time": 3637.272399995709,
+                "median_response_time": 3196.5695999970194,
+                "current_response_time_percentile_70": 3327.7985000167973,
+                "current_response_time_percentile_80": 3569.579100003466,
+                "ninetieth_response_time": 3723.5889000003226,
+                "ninety_ninth_response_time": 3992.7022000192665
+              },
+              {
+                "method": "PUSH",
+                "name": "http://127.0.0.1:8080/api/ai/agent/triage/chat(stream)",
+                "safe_name": "http://127.0.0.1:8080/api/ai/agent/triage/chat(stream)",
+                "num_total": 35,
+                "num_requests": 35,
+                "num_failures": 0,
+                "avg_response_time": 3255.5768228560087,
+                "std_response_time": 424.24776221587,
+                "min_response_time": 2643.705399997998,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 0.9159946354895733,
+                "total_rps": 0.9159946354895733,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 0,
+                "total_content_length": 0,
+                "total_request_body_length": 0,
+                "last_response_time": 3637.272399995709,
+                "median_response_time": 3196.5695999970194,
+                "current_response_time_percentile_70": 3327.7985000167973,
+                "current_response_time_percentile_80": 3569.579100003466,
+                "ninetieth_response_time": 3723.5889000003226,
+                "ninety_ninth_response_time": 3992.7022000192665
+              },
+              {
+                "method": "",
+                "name": "Aggregated",
+                "safe_name": "Aggregated",
+                "num_total": 35,
+                "num_requests": 35,
+                "num_failures": 0,
+                "avg_response_time": 3255.5768228560087,
+                "std_response_time": 424.24776221587,
+                "min_response_time": 2643.705399997998,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 0.9159946354895733,
+                "total_rps": 0.9159946354895733,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 6309.657142857143,
+                "total_content_length": 220838,
+                "total_request_body_length": 111350,
+                "last_response_time": 3637.272399995709,
+                "median_response_time": 3196.5695999970194,
+                "current_response_time_percentile_70": 3327.7985000167973,
+                "current_response_time_percentile_80": 3569.579100003466,
+                "ninetieth_response_time": 3723.5889000003226,
+                "ninety_ninth_response_time": 3992.7022000192665
+              }
+            ],
+            "errors": [],
+            "user_stats": {
+              "Init": 0,
+              "Ready": 0,
+              "Running": 5,
+              "Rendezvous": 0,
+              "Release": 0,
+              "Success": 0,
+              "Failed": 0,
+              "Stopped": 0
+            },
+            "onlineUsers": 2,
+            "onlineUsersPerSecond": 2,
+            "successfulUsersPerSecond": 2,
+            "failedUsersPerSecond": 0,
+            "successfulUsers": 2,
+            "failedUsers": 0,
+            "tcp_connect_time": 0,
+            "tcp_dns_time": 0,
+            "fail_ratio": 0,
+            "current_response_time_percentile_50": 3450.0738000206184,
+            "current_response_time_percentile_90": 3812.0090999873355,
+            "current_response_time_percentile_70": 3723.5889000003226,
+            "current_response_time_percentile_80": 3794.061900000088,
+            "workers": [
+              {
+                "id": "LAPTOP-3PVL6SOL_059a6803ed584267a1bc207c8cf9de01",
+                "state": "running",
+                "user_count": 5,
+                "cpu_usage": 0,
+                "memory_usage": 243.85546875
+              }
+            ],
+            "startTimeStamp": 1798283231,
+            "currentTimeStamp": 1798283275916,
+            "current_run_time": 44.3655882999883,
+            "total_run_time": 90,
+            "state": "running",
+            "user_count": 5,
+            "transactions": {
+              "total": 35,
+              "failed": 0,
+              "success": 35,
+              "realtime_tps": 2,
+              "children": {
+                "TriageChat": 0
+              },
+              "summary": {
+                "TriageChat": {
+                  "fail": 0,
+                  "success": 35
+                }
+              },
+              "stats": [
+                {
+                  "name": "TriageChat",
+                  "num_total": 35,
+                  "hits_transaction_count": 40,
+                  "num_failures": 0,
+                  "num_requests": 35,
+                  "median_response_time": 3197,
+                  "avg_response_time": 3255.5768228560087,
+                  "std_response_time": 424.24776221587007,
+                  "min_response_time": 2643.705399997998,
+                  "max_response_time": 4679.989399999613,
+                  "last_response_time": 3637.272399995709,
+                  "70%": 3450.0738000206184,
+                  "80%": 3637.272399995709,
+                  "90%": 3794.061900000088,
+                  "99%": 4679.989399999613,
+                  "ninetieth_response_time": 3794,
+                  "ninety_ninth_response_time": 4680,
+                  "tps": 0.7888973739183932,
+                  "total_fail_per_sec": 0
+                }
+              ],
+              "total_hits": 40,
+              "total_avg_time": 3255.58,
+              "current_action_count": 35,
+              "realtime_hits_tps": 2,
+              "mix_ratio": {
+                "transactions": [
+                  {
+                    "name": "TriageChat",
+                    "ratio": 1
+                  }
+                ],
+                "on_start": 1,
+                "on_stop": 1
+              },
+              "total_tps": 0.7888997157738405,
+              "total_hits_tps": 0.9015996751701035
+            },
+            "total_requests_sending_count": 40,
+            "total_requests_dns_total_time": 17.93309993809089,
+            "total_requests_dns_count": 5,
+            "total_requests_connect_total_time": 5.651899962686002,
+            "total_requests_connect_count": 5,
+            "total_requests_connect_failed_count": 0,
+            "total_requests_ssl_count": 0,
+            "total_requests_ssl_failed_count": 0,
+            "total_requests_online_count": 5,
+            "total_stats_count": 44,
+            "is_all_requests_finished": false,
+            "total_hits_rps": 0.9015996751701035,
+            "report_interval": 1.0147014999820385,
+            "realtime_hits_rps": 1.9710230053226516,
+            "tcp_connect_rps": 0,
+            "tcp_connect_failed_rps": 0,
+            "tcp_ssl_rps": 0,
+            "tcp_ssl_failed_rps": 0,
+            "tcp_online_rps": 5,
+            "master": {
+              "per_stats_elapsed": 0.0010209000029135495,
+              "total_stats_count": 44,
+              "memory_used": 248541184,
+              "memory_per_stat": -7823360,
+              "avg_memory_per_stat": -143639.27272727274
+            }
+          }
+        ],
+        "message": "success"
+      }
+    },
+    {
+      "sampledAt": 1798283282028,
+      "stats": {
+        "code": 1000,
+        "data": [
+          {
+            "total_rps": 1.150174947955405,
+            "realtime_rps": 5,
+            "requests_bytes_speed": 15196,
+            "total_requests_bytes_speed": 3657.714979318596,
+            "bytes_speed": 27228,
+            "total_bytes_speed": 6902.021387257427,
+            "stats": [
+              {
+                "method": "POST",
+                "name": "http://127.0.0.1:8080/api/ai/agent/triage/chat",
+                "safe_name": "http://127.0.0.1:8080/api/ai/agent/triage/chat",
+                "num_total": 58,
+                "num_requests": 58,
+                "num_failures": 0,
+                "avg_response_time": 2587.43100517313,
+                "std_response_time": 1040.7334968269806,
+                "min_response_time": 1160.2982999756932,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 1.3016378360254026,
+                "total_rps": 1.3016378360254026,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 6000.8448275862065,
+                "total_content_length": 348049,
+                "total_request_body_length": 184448,
+                "last_response_time": 1207.9696000146214,
+                "median_response_time": 2911.0425999970175,
+                "current_response_time_percentile_70": 3201.8008999875747,
+                "current_response_time_percentile_80": 3494.9721999873873,
+                "ninetieth_response_time": 3723.5889000003226,
+                "ninety_ninth_response_time": 3992.7022000192665
+              },
+              {
+                "method": "PUSH",
+                "name": "http://127.0.0.1:8080/api/ai/agent/triage/chat(stream)",
+                "safe_name": "http://127.0.0.1:8080/api/ai/agent/triage/chat(stream)",
+                "num_total": 58,
+                "num_requests": 58,
+                "num_failures": 0,
+                "avg_response_time": 2587.43100517313,
+                "std_response_time": 1040.7334968269806,
+                "min_response_time": 1160.2982999756932,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 1.3016378360254026,
+                "total_rps": 1.3016378360254026,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 0,
+                "total_content_length": 0,
+                "total_request_body_length": 0,
+                "last_response_time": 1207.9696000146214,
+                "median_response_time": 2911.0425999970175,
+                "current_response_time_percentile_70": 3201.8008999875747,
+                "current_response_time_percentile_80": 3494.9721999873873,
+                "ninetieth_response_time": 3723.5889000003226,
+                "ninety_ninth_response_time": 3992.7022000192665
+              },
+              {
+                "method": "",
+                "name": "Aggregated",
+                "safe_name": "Aggregated",
+                "num_total": 58,
+                "num_requests": 58,
+                "num_failures": 0,
+                "avg_response_time": 2587.43100517313,
+                "std_response_time": 1040.7334968269806,
+                "min_response_time": 1160.2982999756932,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 1.3016378360254026,
+                "total_rps": 1.3016378360254026,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 6000.8448275862065,
+                "total_content_length": 348049,
+                "total_request_body_length": 184448,
+                "last_response_time": 1207.9696000146214,
+                "median_response_time": 2911.0425999970175,
+                "current_response_time_percentile_70": 3201.8008999875747,
+                "current_response_time_percentile_80": 3494.9721999873873,
+                "ninetieth_response_time": 3723.5889000003226,
+                "ninety_ninth_response_time": 3992.7022000192665
+              }
+            ],
+            "errors": [],
+            "user_stats": {
+              "Init": 0,
+              "Ready": 0,
+              "Running": 5,
+              "Rendezvous": 0,
+              "Release": 0,
+              "Success": 0,
+              "Failed": 0,
+              "Stopped": 0
+            },
+            "onlineUsers": 5,
+            "onlineUsersPerSecond": 5,
+            "successfulUsersPerSecond": 5,
+            "failedUsersPerSecond": 0,
+            "successfulUsers": 5,
+            "failedUsers": 0,
+            "tcp_connect_time": 0,
+            "tcp_dns_time": 0,
+            "fail_ratio": 0,
+            "current_response_time_percentile_50": 1235.5050000187475,
+            "current_response_time_percentile_90": 3794.061900000088,
+            "current_response_time_percentile_70": 1319.0117999911308,
+            "current_response_time_percentile_80": 3637.272399995709,
+            "workers": [
+              {
+                "id": "LAPTOP-3PVL6SOL_059a6803ed584267a1bc207c8cf9de01",
+                "state": "running",
+                "user_count": 5,
+                "cpu_usage": 0,
+                "memory_usage": 236.25
+              }
+            ],
+            "startTimeStamp": 1798283231,
+            "currentTimeStamp": 1798283282038,
+            "current_run_time": 50.42711119999876,
+            "total_run_time": 90,
+            "state": "running",
+            "user_count": 5,
+            "transactions": {
+              "total": 58,
+              "failed": 0,
+              "success": 58,
+              "realtime_tps": 5,
+              "children": {
+                "TriageChat": 0
+              },
+              "summary": {
+                "TriageChat": {
+                  "fail": 0,
+                  "success": 58
+                }
+              },
+              "stats": [
+                {
+                  "name": "TriageChat",
+                  "num_total": 58,
+                  "hits_transaction_count": 63,
+                  "num_failures": 0,
+                  "num_requests": 58,
+                  "median_response_time": 2988,
+                  "avg_response_time": 2587.43100517313,
+                  "std_response_time": 1040.7334968269806,
+                  "min_response_time": 1160.2982999756932,
+                  "max_response_time": 4679.989399999613,
+                  "last_response_time": 1207.9696000146214,
+                  "70%": 3227.280899998732,
+                  "80%": 3554.8062000016216,
+                  "90%": 3794.061900000088,
+                  "99%": 4679.989399999613,
+                  "ninetieth_response_time": 3794,
+                  "ninety_ninth_response_time": 4680,
+                  "tps": 1.1501737368167857,
+                  "total_fail_per_sec": 0
+                }
+              ],
+              "total_hits": 63,
+              "total_avg_time": 2587.43,
+              "current_action_count": 58,
+              "realtime_hits_tps": 5,
+              "mix_ratio": {
+                "transactions": [
+                  {
+                    "name": "TriageChat",
+                    "ratio": 1
+                  }
+                ],
+                "on_start": 1,
+                "on_stop": 1
+              },
+              "total_tps": 1.150174947955405,
+              "total_hits_tps": 1.2493279607101813
+            },
+            "total_requests_sending_count": 63,
+            "total_requests_dns_total_time": 17.93309993809089,
+            "total_requests_dns_count": 5,
+            "total_requests_connect_total_time": 5.651899962686002,
+            "total_requests_connect_count": 5,
+            "total_requests_connect_failed_count": 0,
+            "total_requests_ssl_count": 0,
+            "total_requests_ssl_failed_count": 0,
+            "total_requests_online_count": 5,
+            "total_stats_count": 50,
+            "is_all_requests_finished": false,
+            "total_hits_rps": 1.2493279607101813,
+            "report_interval": 1.009424800024135,
+            "realtime_hits_rps": 4.953315987362755,
+            "tcp_connect_rps": 0,
+            "tcp_connect_failed_rps": 0,
+            "tcp_ssl_rps": 0,
+            "tcp_ssl_failed_rps": 0,
+            "tcp_online_rps": 5,
+            "master": {
+              "per_stats_elapsed": 0.0022361000010278076,
+              "total_stats_count": 50,
+              "memory_used": 204451840,
+              "memory_per_stat": -38084608,
+              "avg_memory_per_stat": -1008189.44
+            }
+          }
+        ],
+        "message": "success"
+      }
+    },
+    {
+      "sampledAt": 1798283288112,
+      "stats": {
+        "code": 1000,
+        "data": [
+          {
+            "total_rps": 1.4697437185743707,
+            "realtime_rps": 5,
+            "requests_bytes_speed": 21746,
+            "total_requests_bytes_speed": 5247.197568378249,
+            "bytes_speed": 27229,
+            "total_bytes_speed": 8574.024452516096,
+            "stats": [
+              {
+                "method": "POST",
+                "name": "http://127.0.0.1:8080/api/ai/agent/triage/chat",
+                "safe_name": "http://127.0.0.1:8080/api/ai/agent/triage/chat",
+                "num_total": 83,
+                "num_requests": 83,
+                "num_failures": 0,
+                "avg_response_time": 2173.6885771083125,
+                "std_response_time": 1074.371905046476,
+                "min_response_time": 1160.2982999756932,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 1.638103178602789,
+                "total_rps": 1.638103178602789,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 5833.686746987952,
+                "total_content_length": 484196,
+                "total_request_body_length": 296322,
+                "last_response_time": 1183.4896999935154,
+                "median_response_time": 1269.97960000881,
+                "current_response_time_percentile_70": 3096.6751000087243,
+                "current_response_time_percentile_80": 3227.280899998732,
+                "ninetieth_response_time": 3637.272399995709,
+                "ninety_ninth_response_time": 3992.7022000192665
+              },
+              {
+                "method": "PUSH",
+                "name": "http://127.0.0.1:8080/api/ai/agent/triage/chat(stream)",
+                "safe_name": "http://127.0.0.1:8080/api/ai/agent/triage/chat(stream)",
+                "num_total": 83,
+                "num_requests": 83,
+                "num_failures": 0,
+                "avg_response_time": 2173.6885771083125,
+                "std_response_time": 1074.371905046476,
+                "min_response_time": 1160.2982999756932,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 1.638103178602789,
+                "total_rps": 1.638103178602789,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 0,
+                "total_content_length": 0,
+                "total_request_body_length": 0,
+                "last_response_time": 1183.4896999935154,
+                "median_response_time": 1269.97960000881,
+                "current_response_time_percentile_70": 3096.6751000087243,
+                "current_response_time_percentile_80": 3227.280899998732,
+                "ninetieth_response_time": 3637.272399995709,
+                "ninety_ninth_response_time": 3992.7022000192665
+              },
+              {
+                "method": "",
+                "name": "Aggregated",
+                "safe_name": "Aggregated",
+                "num_total": 83,
+                "num_requests": 83,
+                "num_failures": 0,
+                "avg_response_time": 2173.6885771083125,
+                "std_response_time": 1074.371905046476,
+                "min_response_time": 1160.2982999756932,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 1.638103178602789,
+                "total_rps": 1.638103178602789,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 5833.686746987952,
+                "total_content_length": 484196,
+                "total_request_body_length": 296322,
+                "last_response_time": 1183.4896999935154,
+                "median_response_time": 1269.97960000881,
+                "current_response_time_percentile_70": 3096.6751000087243,
+                "current_response_time_percentile_80": 3227.280899998732,
+                "ninetieth_response_time": 3637.272399995709,
+                "ninety_ninth_response_time": 3992.7022000192665
+              }
+            ],
+            "errors": [],
+            "user_stats": {
+              "Init": 0,
+              "Ready": 0,
+              "Running": 5,
+              "Rendezvous": 0,
+              "Release": 0,
+              "Success": 0,
+              "Failed": 0,
+              "Stopped": 0
+            },
+            "onlineUsers": 5,
+            "onlineUsersPerSecond": 5,
+            "successfulUsersPerSecond": 5,
+            "failedUsersPerSecond": 0,
+            "successfulUsers": 5,
+            "failedUsers": 0,
+            "tcp_connect_time": 0,
+            "tcp_dns_time": 0,
+            "fail_ratio": 0,
+            "current_response_time_percentile_50": 1214.9171000055503,
+            "current_response_time_percentile_90": 1244.9693999951705,
+            "current_response_time_percentile_70": 1231.6616000025533,
+            "current_response_time_percentile_80": 1236.323299992364,
+            "workers": [
+              {
+                "id": "LAPTOP-3PVL6SOL_059a6803ed584267a1bc207c8cf9de01",
+                "state": "running",
+                "user_count": 5,
+                "cpu_usage": 0,
+                "memory_usage": 191.71875
+              }
+            ],
+            "startTimeStamp": 1798283231,
+            "currentTimeStamp": 1798283288128,
+            "current_run_time": 56.472430499998154,
+            "total_run_time": 90,
+            "state": "running",
+            "user_count": 5,
+            "transactions": {
+              "total": 83,
+              "failed": 0,
+              "success": 83,
+              "realtime_tps": 5,
+              "children": {
+                "TriageChat": 0
+              },
+              "summary": {
+                "TriageChat": {
+                  "fail": 0,
+                  "success": 83
+                }
+              },
+              "stats": [
+                {
+                  "name": "TriageChat",
+                  "num_total": 83,
+                  "hits_transaction_count": 88,
+                  "num_failures": 0,
+                  "num_requests": 83,
+                  "median_response_time": 1270,
+                  "avg_response_time": 2173.6885771083125,
+                  "std_response_time": 1074.3719050464763,
+                  "min_response_time": 1160.2982999756932,
+                  "max_response_time": 4679.989399999613,
+                  "last_response_time": 1183.4896999935154,
+                  "70%": 3103.1424999819137,
+                  "80%": 3295.45030000736,
+                  "90%": 3655.420700000832,
+                  "99%": 4679.989399999613,
+                  "ninetieth_response_time": 3655,
+                  "ninety_ninth_response_time": 4680,
+                  "tps": 1.4697424328979387,
+                  "total_fail_per_sec": 0
+                }
+              ],
+              "total_hits": 88,
+              "total_avg_time": 2173.69,
+              "current_action_count": 83,
+              "realtime_hits_tps": 5,
+              "mix_ratio": {
+                "transactions": [
+                  {
+                    "name": "TriageChat",
+                    "ratio": 1
+                  }
+                ],
+                "on_start": 1,
+                "on_stop": 1
+              },
+              "total_tps": 1.4697437185743707,
+              "total_hits_tps": 1.5582824968017426
+            },
+            "total_requests_sending_count": 88,
+            "total_requests_dns_total_time": 17.93309993809089,
+            "total_requests_dns_count": 5,
+            "total_requests_connect_total_time": 5.651899962686002,
+            "total_requests_connect_count": 5,
+            "total_requests_connect_failed_count": 0,
+            "total_requests_ssl_count": 0,
+            "total_requests_ssl_failed_count": 0,
+            "total_requests_online_count": 5,
+            "total_stats_count": 56,
+            "is_all_requests_finished": false,
+            "total_hits_rps": 1.5582824968017426,
+            "report_interval": 1.0115706999786198,
+            "realtime_hits_rps": 4.942808248702417,
+            "tcp_connect_rps": 0,
+            "tcp_connect_failed_rps": 0,
+            "tcp_ssl_rps": 0,
+            "tcp_ssl_failed_rps": 0,
+            "tcp_online_rps": 5,
+            "master": {
+              "per_stats_elapsed": 0.0009877999837044626,
+              "total_stats_count": 56,
+              "memory_used": 175304704,
+              "memory_per_stat": 4096,
+              "avg_memory_per_stat": -1420653.7142857143
+            }
+          }
+        ],
+        "message": "success"
+      }
+    },
+    {
+      "sampledAt": 1798283294235,
+      "stats": {
+        "code": 1000,
+        "data": [
+          {
+            "total_rps": 1.7270162445726163,
+            "realtime_rps": 5,
+            "requests_bytes_speed": 28296,
+            "total_requests_bytes_speed": 7160.049441086533,
+            "bytes_speed": 27230,
+            "total_bytes_speed": 9919.741445457807,
+            "stats": [
+              {
+                "method": "POST",
+                "name": "http://127.0.0.1:8080/api/ai/agent/triage/chat",
+                "safe_name": "http://127.0.0.1:8080/api/ai/agent/triage/chat",
+                "num_total": 108,
+                "num_requests": 108,
+                "num_failures": 0,
+                "avg_response_time": 1949.2461250001388,
+                "std_response_time": 1026.9107383822225,
+                "min_response_time": 1144.536200008588,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 1.904648265152533,
+                "total_rps": 1.904648265152533,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 5743.861111111111,
+                "total_content_length": 620337,
+                "total_request_body_length": 447758,
+                "last_response_time": 1215.1911999972071,
+                "median_response_time": 1234.516700002132,
+                "current_response_time_percentile_70": 2782.1765999833588,
+                "current_response_time_percentile_80": 3154.7312999900896,
+                "ninetieth_response_time": 3554.8062000016216,
+                "ninety_ninth_response_time": 3893.7176000035834
+              },
+              {
+                "method": "PUSH",
+                "name": "http://127.0.0.1:8080/api/ai/agent/triage/chat(stream)",
+                "safe_name": "http://127.0.0.1:8080/api/ai/agent/triage/chat(stream)",
+                "num_total": 108,
+                "num_requests": 108,
+                "num_failures": 0,
+                "avg_response_time": 1949.2461250001388,
+                "std_response_time": 1026.9107383822225,
+                "min_response_time": 1144.536200008588,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 1.904648265152533,
+                "total_rps": 1.904648265152533,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 0,
+                "total_content_length": 0,
+                "total_request_body_length": 0,
+                "last_response_time": 1215.1911999972071,
+                "median_response_time": 1234.516700002132,
+                "current_response_time_percentile_70": 2782.1765999833588,
+                "current_response_time_percentile_80": 3154.7312999900896,
+                "ninetieth_response_time": 3554.8062000016216,
+                "ninety_ninth_response_time": 3893.7176000035834
+              },
+              {
+                "method": "",
+                "name": "Aggregated",
+                "safe_name": "Aggregated",
+                "num_total": 108,
+                "num_requests": 108,
+                "num_failures": 0,
+                "avg_response_time": 1949.2461250001388,
+                "std_response_time": 1026.9107383822225,
+                "min_response_time": 1144.536200008588,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 1.904648265152533,
+                "total_rps": 1.904648265152533,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 5743.861111111111,
+                "total_content_length": 620337,
+                "total_request_body_length": 447758,
+                "last_response_time": 1215.1911999972071,
+                "median_response_time": 1234.516700002132,
+                "current_response_time_percentile_70": 2782.1765999833588,
+                "current_response_time_percentile_80": 3154.7312999900896,
+                "ninetieth_response_time": 3554.8062000016216,
+                "ninety_ninth_response_time": 3893.7176000035834
+              }
+            ],
+            "errors": [],
+            "user_stats": {
+              "Init": 0,
+              "Ready": 0,
+              "Running": 7,
+              "Rendezvous": 0,
+              "Release": 0,
+              "Success": 0,
+              "Failed": 0,
+              "Stopped": 0
+            },
+            "onlineUsers": 7,
+            "onlineUsersPerSecond": 7,
+            "successfulUsersPerSecond": 5,
+            "failedUsersPerSecond": 0,
+            "successfulUsers": 5,
+            "failedUsers": 0,
+            "tcp_connect_time": 10.079649990075268,
+            "tcp_dns_time": 20.276900017051958,
+            "fail_ratio": 0,
+            "current_response_time_percentile_50": 1201.075499993749,
+            "current_response_time_percentile_90": 1234.516700002132,
+            "current_response_time_percentile_70": 1215.1911999972071,
+            "current_response_time_percentile_80": 1222.2536000190303,
+            "workers": [
+              {
+                "id": "LAPTOP-3PVL6SOL_059a6803ed584267a1bc207c8cf9de01",
+                "state": "running",
+                "user_count": 9,
+                "cpu_usage": 1.1833333333333333,
+                "memory_usage": 127.21484375
+              }
+            ],
+            "startTimeStamp": 1798283231,
+            "currentTimeStamp": 1798283294256,
+            "current_run_time": 62.53560169998673,
+            "total_run_time": 90,
+            "state": "spawning",
+            "user_count": 9,
+            "transactions": {
+              "total": 108,
+              "failed": 0,
+              "success": 108,
+              "realtime_tps": 5,
+              "children": {
+                "TriageChat": 0
+              },
+              "summary": {
+                "TriageChat": {
+                  "fail": 0,
+                  "success": 108
+                }
+              },
+              "stats": [
+                {
+                  "name": "TriageChat",
+                  "num_total": 108,
+                  "hits_transaction_count": 115,
+                  "num_failures": 0,
+                  "num_requests": 108,
+                  "median_response_time": 1236,
+                  "avg_response_time": 1949.2461250001388,
+                  "std_response_time": 1026.9107383822222,
+                  "min_response_time": 1144.536200008588,
+                  "max_response_time": 4679.989399999613,
+                  "last_response_time": 1215.1911999972071,
+                  "70%": 2795.1496000168845,
+                  "80%": 3167.3335999948904,
+                  "90%": 3569.579100003466,
+                  "99%": 3992.7022000192665,
+                  "ninetieth_response_time": 3570,
+                  "ninety_ninth_response_time": 3993,
+                  "tps": 1.7270146676703113,
+                  "total_fail_per_sec": 0
+                }
+              ],
+              "total_hits": 115,
+              "total_avg_time": 1949.25,
+              "current_action_count": 108,
+              "realtime_hits_tps": 7,
+              "mix_ratio": {
+                "transactions": [
+                  {
+                    "name": "TriageChat",
+                    "ratio": 1
+                  }
+                ],
+                "on_start": 1,
+                "on_stop": 1
+              },
+              "total_tps": 1.7270162445726163,
+              "total_hits_tps": 1.8389524826467674
+            },
+            "total_requests_sending_count": 115,
+            "total_requests_dns_total_time": 58.486899972194806,
+            "total_requests_dns_count": 7,
+            "total_requests_connect_total_time": 25.811199942836538,
+            "total_requests_connect_count": 7,
+            "total_requests_connect_failed_count": 0,
+            "total_requests_ssl_count": 0,
+            "total_requests_ssl_failed_count": 0,
+            "total_requests_online_count": 7,
+            "total_stats_count": 62,
+            "is_all_requests_finished": false,
+            "total_hits_rps": 1.8389524826467674,
+            "report_interval": 1.0074103999941144,
+            "realtime_hits_rps": 6.948508770646894,
+            "tcp_connect_rps": 1.985288220184827,
+            "tcp_connect_failed_rps": 0,
+            "tcp_ssl_rps": 0,
+            "tcp_ssl_failed_rps": 0,
+            "tcp_online_rps": 7,
+            "master": {
+              "per_stats_elapsed": 0.001132499979576096,
+              "total_stats_count": 62,
+              "memory_used": 103780352,
+              "memory_per_stat": 32768,
+              "avg_memory_per_stat": -2436789.6774193547
+            }
+          }
+        ],
+        "message": "success"
+      }
+    },
+    {
+      "sampledAt": 1798283300335,
+      "stats": {
+        "code": 1000,
+        "data": [
+          {
+            "total_rps": 2.2444453075681885,
+            "realtime_rps": 10,
+            "requests_bytes_speed": 40348,
+            "total_requests_bytes_speed": 9561.453604801914,
+            "bytes_speed": 54460,
+            "total_bytes_speed": 12691.915559012914,
+            "stats": [
+              {
+                "method": "POST",
+                "name": "http://127.0.0.1:8080/api/ai/agent/triage/chat",
+                "safe_name": "http://127.0.0.1:8080/api/ai/agent/triage/chat",
+                "num_total": 154,
+                "num_requests": 154,
+                "num_failures": 0,
+                "avg_response_time": 1726.8687499998525,
+                "std_response_time": 925.3768456780939,
+                "min_response_time": 1144.536200008588,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 2.460149203559495,
+                "total_rps": 2.460149203559495,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 5654.811688311688,
+                "total_content_length": 870841,
+                "total_request_body_length": 656048,
+                "last_response_time": 1204.9848999886308,
+                "median_response_time": 1219.0747999993619,
+                "current_response_time_percentile_70": 1277.7897999912966,
+                "current_response_time_percentile_80": 2851.8832999980077,
+                "ninetieth_response_time": 3295.45030000736,
+                "ninety_ninth_response_time": 3893.7176000035834
+              },
+              {
+                "method": "PUSH",
+                "name": "http://127.0.0.1:8080/api/ai/agent/triage/chat(stream)",
+                "safe_name": "http://127.0.0.1:8080/api/ai/agent/triage/chat(stream)",
+                "num_total": 154,
+                "num_requests": 154,
+                "num_failures": 0,
+                "avg_response_time": 1726.8687499998525,
+                "std_response_time": 925.3768456780939,
+                "min_response_time": 1144.536200008588,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 2.460149203559495,
+                "total_rps": 2.460149203559495,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 0,
+                "total_content_length": 0,
+                "total_request_body_length": 0,
+                "last_response_time": 1204.9848999886308,
+                "median_response_time": 1219.0747999993619,
+                "current_response_time_percentile_70": 1277.7897999912966,
+                "current_response_time_percentile_80": 2851.8832999980077,
+                "ninetieth_response_time": 3295.45030000736,
+                "ninety_ninth_response_time": 3893.7176000035834
+              },
+              {
+                "method": "",
+                "name": "Aggregated",
+                "safe_name": "Aggregated",
+                "num_total": 154,
+                "num_requests": 154,
+                "num_failures": 0,
+                "avg_response_time": 1726.8687499998525,
+                "std_response_time": 925.3768456780939,
+                "min_response_time": 1144.536200008588,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 2.460149203559495,
+                "total_rps": 2.460149203559495,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 5654.811688311688,
+                "total_content_length": 870841,
+                "total_request_body_length": 656048,
+                "last_response_time": 1204.9848999886308,
+                "median_response_time": 1219.0747999993619,
+                "current_response_time_percentile_70": 1277.7897999912966,
+                "current_response_time_percentile_80": 2851.8832999980077,
+                "ninetieth_response_time": 3295.45030000736,
+                "ninety_ninth_response_time": 3893.7176000035834
+              }
+            ],
+            "errors": [],
+            "user_stats": {
+              "Init": 0,
+              "Ready": 0,
+              "Running": 10,
+              "Rendezvous": 0,
+              "Release": 0,
+              "Success": 0,
+              "Failed": 0,
+              "Stopped": 0
+            },
+            "onlineUsers": 10,
+            "onlineUsersPerSecond": 10,
+            "successfulUsersPerSecond": 10,
+            "failedUsersPerSecond": 0,
+            "successfulUsers": 10,
+            "failedUsers": 0,
+            "tcp_connect_time": 0,
+            "tcp_dns_time": 0,
+            "fail_ratio": 0,
+            "current_response_time_percentile_50": 1191.3708000211045,
+            "current_response_time_percentile_90": 1282.4230999976862,
+            "current_response_time_percentile_70": 1211.1191999865696,
+            "current_response_time_percentile_80": 1222.2536000190303,
+            "workers": [
+              {
+                "id": "LAPTOP-3PVL6SOL_059a6803ed584267a1bc207c8cf9de01",
+                "state": "running",
+                "user_count": 10,
+                "cpu_usage": 0,
+                "memory_usage": 81.10546875
+              }
+            ],
+            "startTimeStamp": 1798283231,
+            "currentTimeStamp": 1798283300412,
+            "current_run_time": 68.61383499999647,
+            "total_run_time": 90,
+            "state": "running",
+            "user_count": 10,
+            "transactions": {
+              "total": 154,
+              "failed": 0,
+              "success": 154,
+              "realtime_tps": 10,
+              "children": {
+                "TriageChat": 0
+              },
+              "summary": {
+                "TriageChat": {
+                  "fail": 0,
+                  "success": 154
+                }
+              },
+              "stats": [
+                {
+                  "name": "TriageChat",
+                  "num_total": 154,
+                  "hits_transaction_count": 164,
+                  "num_failures": 0,
+                  "num_requests": 154,
+                  "median_response_time": 1221,
+                  "avg_response_time": 1726.8687499998525,
+                  "std_response_time": 925.376845678094,
+                  "min_response_time": 1144.536200008588,
+                  "max_response_time": 4679.989399999613,
+                  "last_response_time": 1204.9848999886308,
+                  "70%": 1277.7897999912966,
+                  "80%": 2899.080300005153,
+                  "90%": 3324.9512999900617,
+                  "99%": 3992.7022000192665,
+                  "ninetieth_response_time": 3325,
+                  "ninety_ninth_response_time": 3993,
+                  "tps": 2.2444396681602514,
+                  "total_fail_per_sec": 0
+                }
+              ],
+              "total_hits": 164,
+              "total_avg_time": 1726.87,
+              "current_action_count": 154,
+              "realtime_hits_tps": 10,
+              "mix_ratio": {
+                "transactions": [
+                  {
+                    "name": "TriageChat",
+                    "ratio": 1
+                  }
+                ],
+                "on_start": 1,
+                "on_stop": 1
+              },
+              "total_tps": 2.2444453075681885,
+              "total_hits_tps": 2.3901885093583304
+            },
+            "total_requests_sending_count": 164,
+            "total_requests_dns_total_time": 82.18090000445955,
+            "total_requests_dns_count": 10,
+            "total_requests_connect_total_time": 32.92449994478375,
+            "total_requests_connect_count": 10,
+            "total_requests_connect_failed_count": 0,
+            "total_requests_ssl_count": 0,
+            "total_requests_ssl_failed_count": 0,
+            "total_requests_online_count": 10,
+            "total_stats_count": 68,
+            "is_all_requests_finished": false,
+            "total_hits_rps": 2.3901885093583304,
+            "report_interval": 1.025186799990479,
+            "realtime_hits_rps": 9.754319895742778,
+            "tcp_connect_rps": 0,
+            "tcp_connect_failed_rps": 0,
+            "tcp_ssl_rps": 0,
+            "tcp_ssl_failed_rps": 0,
+            "tcp_online_rps": 10,
+            "master": {
+              "per_stats_elapsed": 0.009970399987651035,
+              "total_stats_count": 68,
+              "memory_used": 72101888,
+              "memory_per_stat": 49152,
+              "avg_memory_per_stat": -2687638.588235294
+            }
+          }
+        ],
+        "message": "success"
+      }
+    },
+    {
+      "sampledAt": 1798283306428,
+      "stats": {
+        "code": 1000,
+        "data": [
+          {
+            "total_rps": 2.7324268477798763,
+            "realtime_rps": 10,
+            "requests_bytes_speed": 53448,
+            "total_requests_bytes_speed": 12643.983776119285,
+            "bytes_speed": 54457,
+            "total_bytes_speed": 15311.314572525582,
+            "stats": [
+              {
+                "method": "POST",
+                "name": "http://127.0.0.1:8080/api/ai/agent/triage/chat",
+                "safe_name": "http://127.0.0.1:8080/api/ai/agent/triage/chat",
+                "num_total": 204,
+                "num_requests": 204,
+                "num_failures": 0,
+                "avg_response_time": 1594.9433450972292,
+                "std_response_time": 837.4807052016241,
+                "min_response_time": 930.2978000196163,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 2.9789267944659303,
+                "total_rps": 2.9789267944659303,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 5603.558823529412,
+                "total_content_length": 1143126,
+                "total_request_body_length": 943986,
+                "last_response_time": 938.3926999871619,
+                "median_response_time": 1209.9484999780543,
+                "current_response_time_percentile_70": 1252.4405999865849,
+                "current_response_time_percentile_80": 1319.0117999911308,
+                "ninetieth_response_time": 3167.3335999948904,
+                "ninety_ninth_response_time": 3816.5942000050563
+              },
+              {
+                "method": "PUSH",
+                "name": "http://127.0.0.1:8080/api/ai/agent/triage/chat(stream)",
+                "safe_name": "http://127.0.0.1:8080/api/ai/agent/triage/chat(stream)",
+                "num_total": 204,
+                "num_requests": 204,
+                "num_failures": 0,
+                "avg_response_time": 1594.9433450972292,
+                "std_response_time": 837.4807052016241,
+                "min_response_time": 930.2978000196163,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 2.9789267944659303,
+                "total_rps": 2.9789267944659303,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 0,
+                "total_content_length": 0,
+                "total_request_body_length": 0,
+                "last_response_time": 938.3926999871619,
+                "median_response_time": 1209.9484999780543,
+                "current_response_time_percentile_70": 1252.4405999865849,
+                "current_response_time_percentile_80": 1319.0117999911308,
+                "ninetieth_response_time": 3167.3335999948904,
+                "ninety_ninth_response_time": 3816.5942000050563
+              },
+              {
+                "method": "",
+                "name": "Aggregated",
+                "safe_name": "Aggregated",
+                "num_total": 204,
+                "num_requests": 204,
+                "num_failures": 0,
+                "avg_response_time": 1594.9433450972292,
+                "std_response_time": 837.4807052016241,
+                "min_response_time": 930.2978000196163,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 2.9789267944659303,
+                "total_rps": 2.9789267944659303,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 5603.558823529412,
+                "total_content_length": 1143126,
+                "total_request_body_length": 943986,
+                "last_response_time": 938.3926999871619,
+                "median_response_time": 1209.9484999780543,
+                "current_response_time_percentile_70": 1252.4405999865849,
+                "current_response_time_percentile_80": 1319.0117999911308,
+                "ninetieth_response_time": 3167.3335999948904,
+                "ninety_ninth_response_time": 3816.5942000050563
+              }
+            ],
+            "errors": [],
+            "user_stats": {
+              "Init": 0,
+              "Ready": 0,
+              "Running": 10,
+              "Rendezvous": 0,
+              "Release": 0,
+              "Success": 0,
+              "Failed": 0,
+              "Stopped": 0
+            },
+            "onlineUsers": 10,
+            "onlineUsersPerSecond": 10,
+            "successfulUsersPerSecond": 10,
+            "failedUsersPerSecond": 0,
+            "successfulUsers": 10,
+            "failedUsers": 0,
+            "tcp_connect_time": 0,
+            "tcp_dns_time": 0,
+            "fail_ratio": 0,
+            "current_response_time_percentile_50": 1187.6399999891873,
+            "current_response_time_percentile_90": 1260.403199994471,
+            "current_response_time_percentile_70": 1202.7986000175588,
+            "current_response_time_percentile_80": 1217.8821999987122,
+            "workers": [
+              {
+                "id": "LAPTOP-3PVL6SOL_059a6803ed584267a1bc207c8cf9de01",
+                "state": "running",
+                "user_count": 10,
+                "cpu_usage": 2.3666666666666667,
+                "memory_usage": 58.171875
+              }
+            ],
+            "startTimeStamp": 1798283231,
+            "currentTimeStamp": 1798283306500,
+            "current_run_time": 74.65890629999922,
+            "total_run_time": 90,
+            "state": "running",
+            "user_count": 10,
+            "transactions": {
+              "total": 204,
+              "failed": 0,
+              "success": 204,
+              "realtime_tps": 10,
+              "children": {
+                "TriageChat": 0
+              },
+              "summary": {
+                "TriageChat": {
+                  "fail": 0,
+                  "success": 204
+                }
+              },
+              "stats": [
+                {
+                  "name": "TriageChat",
+                  "num_total": 204,
+                  "hits_transaction_count": 214,
+                  "num_failures": 0,
+                  "num_requests": 204,
+                  "median_response_time": 1210,
+                  "avg_response_time": 1594.9433450972292,
+                  "std_response_time": 837.4807052016246,
+                  "min_response_time": 930.2978000196163,
+                  "max_response_time": 4679.989399999613,
+                  "last_response_time": 938.3926999871619,
+                  "70%": 1252.4405999865849,
+                  "80%": 1322.1539999940433,
+                  "90%": 3196.5695999970194,
+                  "99%": 3893.7176000035834,
+                  "ninetieth_response_time": 3197,
+                  "ninety_ninth_response_time": 3894,
+                  "tps": 2.7324249483036,
+                  "total_fail_per_sec": 0
+                }
+              ],
+              "total_hits": 214,
+              "total_avg_time": 1594.94,
+              "current_action_count": 204,
+              "realtime_hits_tps": 10,
+              "mix_ratio": {
+                "transactions": [
+                  {
+                    "name": "TriageChat",
+                    "ratio": 1
+                  }
+                ],
+                "on_start": 1,
+                "on_stop": 1
+              },
+              "total_tps": 2.7324268477798763,
+              "total_hits_tps": 2.8663693403181054
+            },
+            "total_requests_sending_count": 214,
+            "total_requests_dns_total_time": 82.18090000445955,
+            "total_requests_dns_count": 10,
+            "total_requests_connect_total_time": 32.92449994478375,
+            "total_requests_connect_count": 10,
+            "total_requests_connect_failed_count": 0,
+            "total_requests_ssl_count": 0,
+            "total_requests_ssl_failed_count": 0,
+            "total_requests_online_count": 10,
+            "total_stats_count": 74,
+            "is_all_requests_finished": false,
+            "total_hits_rps": 2.8663693403181054,
+            "report_interval": 1.0145018000039272,
+            "realtime_hits_rps": 9.857054960337468,
+            "tcp_connect_rps": 0,
+            "tcp_connect_failed_rps": 0,
+            "tcp_ssl_rps": 0,
+            "tcp_ssl_failed_rps": 0,
+            "tcp_online_rps": 10,
+            "master": {
+              "per_stats_elapsed": 0.0016777999990154058,
+              "total_stats_count": 74,
+              "memory_used": 56377344,
+              "memory_per_stat": 49152,
+              "avg_memory_per_stat": -2682215.7837837837
+            }
+          }
+        ],
+        "message": "success"
+      }
+    },
+    {
+      "sampledAt": 1798283312623,
+      "stats": {
+        "code": 1000,
+        "data": [
+          {
+            "total_rps": 2.734242600720404,
+            "realtime_rps": 7,
+            "requests_bytes_speed": 57902,
+            "total_requests_bytes_speed": 13089.178121664054,
+            "bytes_speed": 44640,
+            "total_bytes_speed": 15480.984673955774,
+            "stats": [
+              {
+                "method": "POST",
+                "name": "http://127.0.0.1:8080/api/ai/agent/triage/chat",
+                "safe_name": "http://127.0.0.1:8080/api/ai/agent/triage/chat",
+                "num_total": 221,
+                "num_requests": 221,
+                "num_failures": 0,
+                "avg_response_time": 1712.882613573709,
+                "std_response_time": 905.5934378672011,
+                "min_response_time": 930.2978000196163,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 2.9579843045393326,
+                "total_rps": 2.9579843045393326,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 5661.891402714932,
+                "total_content_length": 1251278,
+                "total_request_body_length": 1057956,
+                "last_response_time": 3260.6133999943268,
+                "median_response_time": 1217.5541000033263,
+                "current_response_time_percentile_70": 1282.4230999976862,
+                "current_response_time_percentile_80": 2899.080300005153,
+                "ninetieth_response_time": 3267.8946999949403,
+                "ninety_ninth_response_time": 3816.5942000050563
+              },
+              {
+                "method": "PUSH",
+                "name": "http://127.0.0.1:8080/api/ai/agent/triage/chat(stream)",
+                "safe_name": "http://127.0.0.1:8080/api/ai/agent/triage/chat(stream)",
+                "num_total": 221,
+                "num_requests": 221,
+                "num_failures": 0,
+                "avg_response_time": 1712.882613573709,
+                "std_response_time": 905.5934378672011,
+                "min_response_time": 930.2978000196163,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 2.9579843045393326,
+                "total_rps": 2.9579843045393326,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 0,
+                "total_content_length": 0,
+                "total_request_body_length": 0,
+                "last_response_time": 3260.6133999943268,
+                "median_response_time": 1217.5541000033263,
+                "current_response_time_percentile_70": 1282.4230999976862,
+                "current_response_time_percentile_80": 2899.080300005153,
+                "ninetieth_response_time": 3267.8946999949403,
+                "ninety_ninth_response_time": 3816.5942000050563
+              },
+              {
+                "method": "",
+                "name": "Aggregated",
+                "safe_name": "Aggregated",
+                "num_total": 221,
+                "num_requests": 221,
+                "num_failures": 0,
+                "avg_response_time": 1712.882613573709,
+                "std_response_time": 905.5934378672011,
+                "min_response_time": 930.2978000196163,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 2.9579843045393326,
+                "total_rps": 2.9579843045393326,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 5661.891402714932,
+                "total_content_length": 1251278,
+                "total_request_body_length": 1057956,
+                "last_response_time": 3260.6133999943268,
+                "median_response_time": 1217.5541000033263,
+                "current_response_time_percentile_70": 1282.4230999976862,
+                "current_response_time_percentile_80": 2899.080300005153,
+                "ninetieth_response_time": 3267.8946999949403,
+                "ninety_ninth_response_time": 3816.5942000050563
+              }
+            ],
+            "errors": [],
+            "user_stats": {
+              "Init": 0,
+              "Ready": 0,
+              "Running": 10,
+              "Rendezvous": 0,
+              "Release": 0,
+              "Success": 0,
+              "Failed": 0,
+              "Stopped": 0
+            },
+            "onlineUsers": 7,
+            "onlineUsersPerSecond": 7,
+            "successfulUsersPerSecond": 7,
+            "failedUsersPerSecond": 0,
+            "successfulUsers": 7,
+            "failedUsers": 0,
+            "tcp_connect_time": 0,
+            "tcp_dns_time": 0,
+            "fail_ratio": 0,
+            "current_response_time_percentile_50": 1229.9477999913506,
+            "current_response_time_percentile_90": 3305.0906999851577,
+            "current_response_time_percentile_70": 2960.6640999845695,
+            "current_response_time_percentile_80": 3201.713699992979,
+            "workers": [
+              {
+                "id": "LAPTOP-3PVL6SOL_059a6803ed584267a1bc207c8cf9de01",
+                "state": "running",
+                "user_count": 10,
+                "cpu_usage": 0,
+                "memory_usage": 40.95703125
+              }
+            ],
+            "startTimeStamp": 1798283231,
+            "currentTimeStamp": 1798283312838,
+            "current_run_time": 80.82677079999121,
+            "total_run_time": 90,
+            "state": "running",
+            "user_count": 10,
+            "transactions": {
+              "total": 221,
+              "failed": 0,
+              "success": 221,
+              "realtime_tps": 7,
+              "children": {
+                "TriageChat": 0
+              },
+              "summary": {
+                "TriageChat": {
+                  "fail": 0,
+                  "success": 221
+                }
+              },
+              "stats": [
+                {
+                  "name": "TriageChat",
+                  "num_total": 221,
+                  "hits_transaction_count": 231,
+                  "num_failures": 0,
+                  "num_requests": 221,
+                  "median_response_time": 1218,
+                  "avg_response_time": 1712.882613573709,
+                  "std_response_time": 905.5934378672011,
+                  "min_response_time": 930.2978000196163,
+                  "max_response_time": 4679.989399999613,
+                  "last_response_time": 3260.6133999943268,
+                  "70%": 1282.4230999976862,
+                  "80%": 2899.080300005153,
+                  "90%": 3267.8946999949403,
+                  "99%": 3893.7176000035834,
+                  "ninetieth_response_time": 3268,
+                  "ninety_ninth_response_time": 3894,
+                  "tps": 2.7342362849676265,
+                  "total_fail_per_sec": 0
+                }
+              ],
+              "total_hits": 231,
+              "total_avg_time": 1712.88,
+              "current_action_count": 221,
+              "realtime_hits_tps": 7,
+              "mix_ratio": {
+                "transactions": [
+                  {
+                    "name": "TriageChat",
+                    "ratio": 1
+                  }
+                ],
+                "on_start": 1,
+                "on_stop": 1
+              },
+              "total_tps": 2.734242600720404,
+              "total_hits_tps": 2.8579639853683863
+            },
+            "total_requests_sending_count": 231,
+            "total_requests_dns_total_time": 82.18090000445955,
+            "total_requests_dns_count": 10,
+            "total_requests_connect_total_time": 32.92449994478375,
+            "total_requests_connect_count": 10,
+            "total_requests_connect_failed_count": 0,
+            "total_requests_ssl_count": 0,
+            "total_requests_ssl_failed_count": 0,
+            "total_requests_online_count": 10,
+            "total_stats_count": 80,
+            "is_all_requests_finished": false,
+            "total_hits_rps": 2.8579639853683863,
+            "report_interval": 1.0344847000087611,
+            "realtime_hits_rps": 6.7666539678554125,
+            "tcp_connect_rps": 0,
+            "tcp_connect_failed_rps": 0,
+            "tcp_ssl_rps": 0,
+            "tcp_ssl_failed_rps": 0,
+            "tcp_online_rps": 10,
+            "master": {
+              "per_stats_elapsed": 0.03695690000313334,
+              "total_stats_count": 80,
+              "memory_used": 44240896,
+              "memory_per_stat": 32768,
+              "avg_memory_per_stat": -2632755.2
+            }
+          }
+        ],
+        "message": "success"
+      }
+    },
+    {
+      "sampledAt": 1798283318728,
+      "stats": {
+        "code": 1000,
+        "data": [
+          {
+            "total_rps": 2.901322428634697,
+            "realtime_rps": 9,
+            "requests_bytes_speed": 66024,
+            "total_requests_bytes_speed": 15739.85838629108,
+            "bytes_speed": 49017,
+            "total_bytes_speed": 16481.169293175728,
+            "stats": [
+              {
+                "method": "POST",
+                "name": "http://127.0.0.1:8080/api/ai/agent/triage/chat",
+                "safe_name": "http://127.0.0.1:8080/api/ai/agent/triage/chat",
+                "num_total": 252,
+                "num_requests": 252,
+                "num_failures": 0,
+                "avg_response_time": 1778.4108357133975,
+                "std_response_time": 958.5105481174671,
+                "min_response_time": 930.2978000196163,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 3.112468394320758,
+                "total_rps": 3.112468394320758,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 5680.571428571428,
+                "total_content_length": 1431504,
+                "total_request_body_length": 1367116,
+                "last_response_time": 1212.8643000032753,
+                "median_response_time": 1226.768299995456,
+                "current_response_time_percentile_70": 1304.2910000076517,
+                "current_response_time_percentile_80": 3039.4550999917556,
+                "ninetieth_response_time": 3411.7313000024296,
+                "ninety_ninth_response_time": 3925.4615000099875
+              },
+              {
+                "method": "PUSH",
+                "name": "http://127.0.0.1:8080/api/ai/agent/triage/chat(stream)",
+                "safe_name": "http://127.0.0.1:8080/api/ai/agent/triage/chat(stream)",
+                "num_total": 252,
+                "num_requests": 252,
+                "num_failures": 0,
+                "avg_response_time": 1778.4108357133975,
+                "std_response_time": 958.5105481174671,
+                "min_response_time": 930.2978000196163,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 3.112468394320758,
+                "total_rps": 3.112468394320758,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 0,
+                "total_content_length": 0,
+                "total_request_body_length": 0,
+                "last_response_time": 1212.8643000032753,
+                "median_response_time": 1226.768299995456,
+                "current_response_time_percentile_70": 1304.2910000076517,
+                "current_response_time_percentile_80": 3039.4550999917556,
+                "ninetieth_response_time": 3411.7313000024296,
+                "ninety_ninth_response_time": 3925.4615000099875
+              },
+              {
+                "method": "",
+                "name": "Aggregated",
+                "safe_name": "Aggregated",
+                "num_total": 252,
+                "num_requests": 252,
+                "num_failures": 0,
+                "avg_response_time": 1778.4108357133975,
+                "std_response_time": 958.5105481174671,
+                "min_response_time": 930.2978000196163,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 3.112468394320758,
+                "total_rps": 3.112468394320758,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 5680.571428571428,
+                "total_content_length": 1431504,
+                "total_request_body_length": 1367116,
+                "last_response_time": 1212.8643000032753,
+                "median_response_time": 1226.768299995456,
+                "current_response_time_percentile_70": 1304.2910000076517,
+                "current_response_time_percentile_80": 3039.4550999917556,
+                "ninetieth_response_time": 3411.7313000024296,
+                "ninety_ninth_response_time": 3925.4615000099875
+              }
+            ],
+            "errors": [],
+            "user_stats": {
+              "Init": 0,
+              "Ready": 0,
+              "Running": 10,
+              "Rendezvous": 0,
+              "Release": 0,
+              "Success": 0,
+              "Failed": 0,
+              "Stopped": 0
+            },
+            "onlineUsers": 10,
+            "onlineUsersPerSecond": 10,
+            "successfulUsersPerSecond": 10,
+            "failedUsersPerSecond": 0,
+            "successfulUsers": 10,
+            "failedUsers": 0,
+            "tcp_connect_time": 0,
+            "tcp_dns_time": 0,
+            "fail_ratio": 0,
+            "current_response_time_percentile_50": 3166.9856999942567,
+            "current_response_time_percentile_90": 3720.4867000109516,
+            "current_response_time_percentile_70": 3411.7313000024296,
+            "current_response_time_percentile_80": 3593.796900007874,
+            "workers": [
+              {
+                "id": "LAPTOP-3PVL6SOL_059a6803ed584267a1bc207c8cf9de01",
+                "state": "running",
+                "user_count": 10,
+                "cpu_usage": 0,
+                "memory_usage": 35.66015625
+              }
+            ],
+            "startTimeStamp": 1798283231,
+            "currentTimeStamp": 1798283318900,
+            "current_run_time": 86.85694409999996,
+            "total_run_time": 90,
+            "state": "running",
+            "user_count": 10,
+            "transactions": {
+              "total": 252,
+              "failed": 0,
+              "success": 252,
+              "realtime_tps": 9,
+              "children": {
+                "TriageChat": 0
+              },
+              "summary": {
+                "TriageChat": {
+                  "fail": 0,
+                  "success": 252
+                }
+              },
+              "stats": [
+                {
+                  "name": "TriageChat",
+                  "num_total": 252,
+                  "hits_transaction_count": 262,
+                  "num_failures": 0,
+                  "num_requests": 252,
+                  "median_response_time": 1227,
+                  "avg_response_time": 1778.4108357133975,
+                  "std_response_time": 958.5105481174672,
+                  "min_response_time": 930.2978000196163,
+                  "max_response_time": 4679.989399999613,
+                  "last_response_time": 1212.8643000032753,
+                  "70%": 1311.2137999851257,
+                  "80%": 3055.542499991134,
+                  "90%": 3431.289600004675,
+                  "99%": 3992.7022000192665,
+                  "ninetieth_response_time": 3431,
+                  "ninety_ninth_response_time": 3993,
+                  "tps": 2.9013204912351602,
+                  "total_fail_per_sec": 0
+                }
+              ],
+              "total_hits": 262,
+              "total_avg_time": 1778.41,
+              "current_action_count": 252,
+              "realtime_hits_tps": 9,
+              "mix_ratio": {
+                "transactions": [
+                  {
+                    "name": "TriageChat",
+                    "ratio": 1
+                  }
+                ],
+                "on_start": 1,
+                "on_stop": 1
+              },
+              "total_tps": 2.901322428634697,
+              "total_hits_tps": 3.0164542710408355
+            },
+            "total_requests_sending_count": 262,
+            "total_requests_dns_total_time": 82.18090000445955,
+            "total_requests_dns_count": 10,
+            "total_requests_connect_total_time": 32.92449994478375,
+            "total_requests_connect_count": 10,
+            "total_requests_connect_failed_count": 0,
+            "total_requests_ssl_count": 0,
+            "total_requests_ssl_failed_count": 0,
+            "total_requests_online_count": 10,
+            "total_stats_count": 86,
+            "is_all_requests_finished": false,
+            "total_hits_rps": 3.0164542710408355,
+            "report_interval": 1.0159296999918297,
+            "realtime_hits_rps": 9.843200764856487,
+            "tcp_connect_rps": 0,
+            "tcp_connect_failed_rps": 0,
+            "tcp_ssl_rps": 0,
+            "tcp_ssl_failed_rps": 0,
+            "tcp_online_rps": 10,
+            "master": {
+              "per_stats_elapsed": 0.006990899972151965,
+              "total_stats_count": 86,
+              "memory_used": 34000896,
+              "memory_per_stat": 49152,
+              "avg_memory_per_stat": -2568144.3720930233
+            }
+          }
+        ],
+        "message": "success"
+      }
+    },
+    {
+      "sampledAt": 1798283322829,
+      "stats": {
+        "code": 1000,
+        "data": [
+          {
+            "total_rps": 3.1357724649345498,
+            "realtime_rps": 10,
+            "requests_bytes_speed": 74670,
+            "total_requests_bytes_speed": 18175.487342280816,
+            "bytes_speed": 54457,
+            "total_bytes_speed": 17727.776053260983,
+            "stats": [
+              {
+                "method": "POST",
+                "name": "http://127.0.0.1:8080/api/ai/agent/triage/chat",
+                "safe_name": "http://127.0.0.1:8080/api/ai/agent/triage/chat",
+                "num_total": 285,
+                "num_requests": 285,
+                "num_failures": 0,
+                "avg_response_time": 1715.6487466653057,
+                "std_response_time": 918.0915384229253,
+                "min_response_time": 930.2978000196163,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 3.3452344552852544,
+                "total_rps": 3.3452344552852544,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 5653.4,
+                "total_content_length": 1611219,
+                "total_request_body_length": 1651910,
+                "last_response_time": 1175.9028999949805,
+                "median_response_time": 1226.8184999993537,
+                "current_response_time_percentile_70": 1289.8384000000078,
+                "current_response_time_percentile_80": 2899.080300005153,
+                "ninetieth_response_time": 3327.7985000167973,
+                "ninety_ninth_response_time": 3925.4615000099875
+              },
+              {
+                "method": "PUSH",
+                "name": "http://127.0.0.1:8080/api/ai/agent/triage/chat(stream)",
+                "safe_name": "http://127.0.0.1:8080/api/ai/agent/triage/chat(stream)",
+                "num_total": 285,
+                "num_requests": 285,
+                "num_failures": 0,
+                "avg_response_time": 1715.6487466653057,
+                "std_response_time": 918.0915384229253,
+                "min_response_time": 930.2978000196163,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 3.3452344552852544,
+                "total_rps": 3.3452344552852544,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 0,
+                "total_content_length": 0,
+                "total_request_body_length": 0,
+                "last_response_time": 1175.9028999949805,
+                "median_response_time": 1226.8184999993537,
+                "current_response_time_percentile_70": 1289.8384000000078,
+                "current_response_time_percentile_80": 2899.080300005153,
+                "ninetieth_response_time": 3327.7985000167973,
+                "ninety_ninth_response_time": 3925.4615000099875
+              },
+              {
+                "method": "",
+                "name": "Aggregated",
+                "safe_name": "Aggregated",
+                "num_total": 285,
+                "num_requests": 285,
+                "num_failures": 0,
+                "avg_response_time": 1715.6487466653057,
+                "std_response_time": 918.0915384229253,
+                "min_response_time": 930.2978000196163,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 3.3452344552852544,
+                "total_rps": 3.3452344552852544,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 5653.4,
+                "total_content_length": 1611219,
+                "total_request_body_length": 1651910,
+                "last_response_time": 1175.9028999949805,
+                "median_response_time": 1226.8184999993537,
+                "current_response_time_percentile_70": 1289.8384000000078,
+                "current_response_time_percentile_80": 2899.080300005153,
+                "ninetieth_response_time": 3327.7985000167973,
+                "ninety_ninth_response_time": 3925.4615000099875
+              }
+            ],
+            "errors": [],
+            "user_stats": {
+              "Init": 0,
+              "Ready": 0,
+              "Running": 10,
+              "Rendezvous": 0,
+              "Release": 0,
+              "Success": 0,
+              "Failed": 0,
+              "Stopped": 0
+            },
+            "onlineUsers": 8,
+            "onlineUsersPerSecond": 8,
+            "successfulUsersPerSecond": 8,
+            "failedUsersPerSecond": 0,
+            "successfulUsers": 8,
+            "failedUsers": 0,
+            "tcp_connect_time": 0,
+            "tcp_dns_time": 0,
+            "fail_ratio": 0,
+            "current_response_time_percentile_50": 1255.9904000081588,
+            "current_response_time_percentile_90": 3514.233599998988,
+            "current_response_time_percentile_70": 1289.8384000000078,
+            "current_response_time_percentile_80": 1344.2139999824576,
+            "workers": [
+              {
+                "id": "LAPTOP-3PVL6SOL_059a6803ed584267a1bc207c8cf9de01",
+                "state": "running",
+                "user_count": 10,
+                "cpu_usage": 0,
+                "memory_usage": 31.28125
+              }
+            ],
+            "startTimeStamp": 1798283231,
+            "currentTimeStamp": 1798283322958,
+            "current_run_time": 90.88669640000444,
+            "total_run_time": 90,
+            "state": "stopping",
+            "user_count": 10,
+            "transactions": {
+              "total": 285,
+              "failed": 0,
+              "success": 285,
+              "realtime_tps": 10,
+              "children": {
+                "TriageChat": 0
+              },
+              "summary": {
+                "TriageChat": {
+                  "fail": 0,
+                  "success": 285
+                }
+              },
+              "stats": [
+                {
+                  "name": "TriageChat",
+                  "num_total": 285,
+                  "hits_transaction_count": 294,
+                  "num_failures": 0,
+                  "num_requests": 285,
+                  "median_response_time": 1227,
+                  "avg_response_time": 1715.6487466653057,
+                  "std_response_time": 918.0915384229253,
+                  "min_response_time": 930.2978000196163,
+                  "max_response_time": 4679.989399999613,
+                  "last_response_time": 1175.9028999949805,
+                  "70%": 1298.3111999928951,
+                  "80%": 2904.0151000081096,
+                  "90%": 3331.122800009325,
+                  "99%": 3992.7022000192665,
+                  "ninetieth_response_time": 3331,
+                  "ninety_ninth_response_time": 3993,
+                  "tps": 3.1357706121783924,
+                  "total_fail_per_sec": 0
+                }
+              ],
+              "total_hits": 294,
+              "total_avg_time": 1715.65,
+              "current_action_count": 284,
+              "realtime_hits_tps": 9,
+              "mix_ratio": {
+                "transactions": [
+                  {
+                    "name": "TriageChat",
+                    "ratio": 1
+                  }
+                ],
+                "on_start": 1,
+                "on_stop": 1
+              },
+              "total_tps": 3.1357724649345498,
+              "total_hits_tps": 3.234796858564062
+            },
+            "total_requests_sending_count": 293,
+            "total_requests_dns_total_time": 82.18090000445955,
+            "total_requests_dns_count": 10,
+            "total_requests_connect_total_time": 32.92449994478375,
+            "total_requests_connect_count": 10,
+            "total_requests_connect_failed_count": 0,
+            "total_requests_ssl_count": 0,
+            "total_requests_ssl_failed_count": 0,
+            "total_requests_online_count": 10,
+            "total_stats_count": 90,
+            "is_all_requests_finished": false,
+            "total_hits_rps": 3.223794148160783,
+            "report_interval": 1.01067139999941,
+            "realtime_hits_rps": 7.915530210911945,
+            "tcp_connect_rps": 0,
+            "tcp_connect_failed_rps": 0,
+            "tcp_ssl_rps": 0,
+            "tcp_ssl_failed_rps": 0,
+            "tcp_online_rps": 10,
+            "master": {
+              "per_stats_elapsed": 0.002407200023299083,
+              "total_stats_count": 90,
+              "memory_used": 27807744,
+              "memory_per_stat": 69632,
+              "avg_memory_per_stat": -2522817.422222222
+            }
+          }
+        ],
+        "message": "success"
+      }
+    },
+    {
+      "sampledAt": 1798283350930,
+      "stats": {
+        "code": 1000,
+        "data": [
+          {
+            "total_rps": 3.1107241140690753,
+            "realtime_rps": 4,
+            "requests_bytes_speed": 75718,
+            "total_requests_bytes_speed": 18595.758061387296,
+            "bytes_speed": 21782,
+            "total_bytes_speed": 17577.216570930497,
+            "stats": [
+              {
+                "method": "POST",
+                "name": "http://127.0.0.1:8080/api/ai/agent/triage/chat",
+                "safe_name": "http://127.0.0.1:8080/api/ai/agent/triage/chat",
+                "num_total": 289,
+                "num_requests": 289,
+                "num_failures": 0,
+                "avg_response_time": 1707.7616148775928,
+                "std_response_time": 914.1452052257896,
+                "min_response_time": 930.2978000196163,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 3.37248448312208,
+                "total_rps": 3.37248448312208,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 5650.522491349481,
+                "total_content_length": 1633001,
+                "total_request_body_length": 1727628,
+                "last_response_time": 1173.2254000089597,
+                "median_response_time": 1225.1309999846853,
+                "current_response_time_percentile_70": 1287.197899975581,
+                "current_response_time_percentile_80": 2895.9872999985237,
+                "ninetieth_response_time": 3327.7985000167973,
+                "ninety_ninth_response_time": 3925.4615000099875
+              },
+              {
+                "method": "PUSH",
+                "name": "http://127.0.0.1:8080/api/ai/agent/triage/chat(stream)",
+                "safe_name": "http://127.0.0.1:8080/api/ai/agent/triage/chat(stream)",
+                "num_total": 289,
+                "num_requests": 289,
+                "num_failures": 0,
+                "avg_response_time": 1707.7616148775928,
+                "std_response_time": 914.1452052257896,
+                "min_response_time": 930.2978000196163,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 3.37248448312208,
+                "total_rps": 3.37248448312208,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 0,
+                "total_content_length": 0,
+                "total_request_body_length": 0,
+                "last_response_time": 1173.2254000089597,
+                "median_response_time": 1225.1309999846853,
+                "current_response_time_percentile_70": 1287.197899975581,
+                "current_response_time_percentile_80": 2895.9872999985237,
+                "ninetieth_response_time": 3327.7985000167973,
+                "ninety_ninth_response_time": 3925.4615000099875
+              },
+              {
+                "method": "",
+                "name": "Aggregated",
+                "safe_name": "Aggregated",
+                "num_total": 289,
+                "num_requests": 289,
+                "num_failures": 0,
+                "avg_response_time": 1707.7616148775928,
+                "std_response_time": 914.1452052257896,
+                "min_response_time": 930.2978000196163,
+                "max_response_time": 4679.989399999613,
+                "current_rps": 3.37248448312208,
+                "total_rps": 3.37248448312208,
+                "current_fail_per_sec": 0,
+                "total_fail_per_sec": 0,
+                "avg_content_length": 5650.522491349481,
+                "total_content_length": 1633001,
+                "total_request_body_length": 1727628,
+                "last_response_time": 1173.2254000089597,
+                "median_response_time": 1225.1309999846853,
+                "current_response_time_percentile_70": 1287.197899975581,
+                "current_response_time_percentile_80": 2895.9872999985237,
+                "ninetieth_response_time": 3327.7985000167973,
+                "ninety_ninth_response_time": 3925.4615000099875
+              }
+            ],
+            "errors": [],
+            "user_stats": {
+              "Init": 0,
+              "Ready": 0,
+              "Running": 10,
+              "Rendezvous": 0,
+              "Release": 0,
+              "Success": 0,
+              "Failed": 0,
+              "Stopped": 0
+            },
+            "onlineUsers": 6,
+            "onlineUsersPerSecond": 6,
+            "successfulUsersPerSecond": 6,
+            "failedUsersPerSecond": 0,
+            "successfulUsers": 6,
+            "failedUsers": 0,
+            "tcp_connect_time": 0,
+            "tcp_dns_time": 0,
+            "fail_ratio": 0,
+            "current_response_time_percentile_50": 1244.9548000004143,
+            "current_response_time_percentile_90": 3407.895099982852,
+            "current_response_time_percentile_70": 1283.8059999921825,
+            "current_response_time_percentile_80": 1301.156200002879,
+            "workers": [
+              {
+                "id": "LAPTOP-3PVL6SOL_059a6803ed584267a1bc207c8cf9de01",
+                "state": "ready",
+                "user_count": 0,
+                "cpu_usage": 0,
+                "memory_usage": 0
+              }
+            ],
+            "startTimeStamp": 1798283231,
+            "currentTimeStamp": 1798283324992,
+            "current_run_time": 92.90441369998734,
+            "total_run_time": 90,
+            "state": "stopped",
+            "user_count": 0,
+            "transactions": {
+              "total": 289,
+              "failed": 0,
+              "success": 289,
+              "realtime_tps": 4,
+              "children": {
+                "TriageChat": 0
+              },
+              "summary": {
+                "TriageChat": {
+                  "fail": 0,
+                  "success": 289
+                }
+              },
+              "stats": [
+                {
+                  "name": "TriageChat",
+                  "num_total": 289,
+                  "hits_transaction_count": 299,
+                  "num_failures": 0,
+                  "num_requests": 289,
+                  "median_response_time": 1225,
+                  "avg_response_time": 1707.7616148775928,
+                  "std_response_time": 914.1452052257899,
+                  "min_response_time": 930.2978000196163,
+                  "max_response_time": 4679.989399999613,
+                  "last_response_time": 1173.2254000089597,
+                  "70%": 1289.8384000000078,
+                  "80%": 2899.080300005153,
+                  "90%": 3331.122800009325,
+                  "99%": 3992.7022000192665,
+                  "ninetieth_response_time": 3331,
+                  "ninety_ninth_response_time": 3993,
+                  "tps": 3.110721703290739,
+                  "total_fail_per_sec": 0
+                }
+              ],
+              "total_hits": 299,
+              "total_avg_time": 1707.76,
+              "current_action_count": 289,
+              "realtime_hits_tps": 5,
+              "mix_ratio": {
+                "transactions": [
+                  {
+                    "name": "TriageChat",
+                    "ratio": 1
+                  }
+                ],
+                "on_start": 1,
+                "on_stop": 1
+              },
+              "total_tps": 3.1107241140690753,
+              "total_hits_tps": 3.218361626666621
+            },
+            "total_requests_sending_count": 299,
+            "total_requests_dns_total_time": 82.18090000445955,
+            "total_requests_dns_count": 10,
+            "total_requests_connect_total_time": 32.92449994478375,
+            "total_requests_connect_count": 10,
+            "total_requests_connect_failed_count": 0,
+            "total_requests_ssl_count": 0,
+            "total_requests_ssl_failed_count": 0,
+            "total_requests_online_count": 10,
+            "total_stats_count": 92,
+            "is_all_requests_finished": true,
+            "total_hits_rps": 3.218361626666621,
+            "report_interval": 1.0055447999911848,
+            "realtime_hits_rps": 5.966914651691898,
+            "tcp_connect_rps": 0,
+            "tcp_connect_failed_rps": 0,
+            "tcp_ssl_rps": 0,
+            "tcp_ssl_failed_rps": 0,
+            "tcp_online_rps": 10,
+            "master": {
+              "per_stats_elapsed": 0.0023508000012952834,
+              "total_stats_count": 92,
+              "memory_used": 31662080,
+              "memory_per_stat": 3837952,
+              "avg_memory_per_stat": -2426078.6086956523
+            }
+          }
+        ],
+        "message": "success"
+      }
+    }
+  ],
+  "stats": {
+    "code": 1000,
+    "data": [
+      {
+        "total_rps": 3.1107241140690753,
+        "realtime_rps": 4,
+        "requests_bytes_speed": 75718,
+        "total_requests_bytes_speed": 18595.758061387296,
+        "bytes_speed": 21782,
+        "total_bytes_speed": 17577.216570930497,
+        "stats": [
+          {
+            "method": "POST",
+            "name": "http://127.0.0.1:8080/api/ai/agent/triage/chat",
+            "safe_name": "http://127.0.0.1:8080/api/ai/agent/triage/chat",
+            "num_total": 289,
+            "num_requests": 289,
+            "num_failures": 0,
+            "avg_response_time": 1707.7616148775928,
+            "std_response_time": 914.1452052257896,
+            "min_response_time": 930.2978000196163,
+            "max_response_time": 4679.989399999613,
+            "current_rps": 3.37248448312208,
+            "total_rps": 3.37248448312208,
+            "current_fail_per_sec": 0,
+            "total_fail_per_sec": 0,
+            "avg_content_length": 5650.522491349481,
+            "total_content_length": 1633001,
+            "total_request_body_length": 1727628,
+            "last_response_time": 1173.2254000089597,
+            "median_response_time": 1225.1309999846853,
+            "current_response_time_percentile_70": 1287.197899975581,
+            "current_response_time_percentile_80": 2895.9872999985237,
+            "ninetieth_response_time": 3327.7985000167973,
+            "ninety_ninth_response_time": 3925.4615000099875
+          },
+          {
+            "method": "PUSH",
+            "name": "http://127.0.0.1:8080/api/ai/agent/triage/chat(stream)",
+            "safe_name": "http://127.0.0.1:8080/api/ai/agent/triage/chat(stream)",
+            "num_total": 289,
+            "num_requests": 289,
+            "num_failures": 0,
+            "avg_response_time": 1707.7616148775928,
+            "std_response_time": 914.1452052257896,
+            "min_response_time": 930.2978000196163,
+            "max_response_time": 4679.989399999613,
+            "current_rps": 3.37248448312208,
+            "total_rps": 3.37248448312208,
+            "current_fail_per_sec": 0,
+            "total_fail_per_sec": 0,
+            "avg_content_length": 0,
+            "total_content_length": 0,
+            "total_request_body_length": 0,
+            "last_response_time": 1173.2254000089597,
+            "median_response_time": 1225.1309999846853,
+            "current_response_time_percentile_70": 1287.197899975581,
+            "current_response_time_percentile_80": 2895.9872999985237,
+            "ninetieth_response_time": 3327.7985000167973,
+            "ninety_ninth_response_time": 3925.4615000099875
+          },
+          {
+            "method": "",
+            "name": "Aggregated",
+            "safe_name": "Aggregated",
+            "num_total": 289,
+            "num_requests": 289,
+            "num_failures": 0,
+            "avg_response_time": 1707.7616148775928,
+            "std_response_time": 914.1452052257896,
+            "min_response_time": 930.2978000196163,
+            "max_response_time": 4679.989399999613,
+            "current_rps": 3.37248448312208,
+            "total_rps": 3.37248448312208,
+            "current_fail_per_sec": 0,
+            "total_fail_per_sec": 0,
+            "avg_content_length": 5650.522491349481,
+            "total_content_length": 1633001,
+            "total_request_body_length": 1727628,
+            "last_response_time": 1173.2254000089597,
+            "median_response_time": 1225.1309999846853,
+            "current_response_time_percentile_70": 1287.197899975581,
+            "current_response_time_percentile_80": 2895.9872999985237,
+            "ninetieth_response_time": 3327.7985000167973,
+            "ninety_ninth_response_time": 3925.4615000099875
+          }
+        ],
+        "errors": [],
+        "user_stats": {
+          "Init": 0,
+          "Ready": 0,
+          "Running": 10,
+          "Rendezvous": 0,
+          "Release": 0,
+          "Success": 0,
+          "Failed": 0,
+          "Stopped": 0
+        },
+        "onlineUsers": 6,
+        "onlineUsersPerSecond": 6,
+        "successfulUsersPerSecond": 6,
+        "failedUsersPerSecond": 0,
+        "successfulUsers": 6,
+        "failedUsers": 0,
+        "tcp_connect_time": 0,
+        "tcp_dns_time": 0,
+        "fail_ratio": 0,
+        "current_response_time_percentile_50": 1244.9548000004143,
+        "current_response_time_percentile_90": 3407.895099982852,
+        "current_response_time_percentile_70": 1283.8059999921825,
+        "current_response_time_percentile_80": 1301.156200002879,
+        "workers": [
+          {
+            "id": "LAPTOP-3PVL6SOL_059a6803ed584267a1bc207c8cf9de01",
+            "state": "ready",
+            "user_count": 0,
+            "cpu_usage": 0,
+            "memory_usage": 0
+          }
+        ],
+        "startTimeStamp": 1798283231,
+        "currentTimeStamp": 1798283324992,
+        "current_run_time": 92.90441369998734,
+        "total_run_time": 90,
+        "state": "stopped",
+        "user_count": 0,
+        "transactions": {
+          "total": 289,
+          "failed": 0,
+          "success": 289,
+          "realtime_tps": 4,
+          "children": {
+            "TriageChat": 0
+          },
+          "summary": {
+            "TriageChat": {
+              "fail": 0,
+              "success": 289
+            }
+          },
+          "stats": [
+            {
+              "name": "TriageChat",
+              "num_total": 289,
+              "hits_transaction_count": 299,
+              "num_failures": 0,
+              "num_requests": 289,
+              "median_response_time": 1225,
+              "avg_response_time": 1707.7616148775928,
+              "std_response_time": 914.1452052257899,
+              "min_response_time": 930.2978000196163,
+              "max_response_time": 4679.989399999613,
+              "last_response_time": 1173.2254000089597,
+              "70%": 1289.8384000000078,
+              "80%": 2899.080300005153,
+              "90%": 3331.122800009325,
+              "99%": 3992.7022000192665,
+              "ninetieth_response_time": 3331,
+              "ninety_ninth_response_time": 3993,
+              "tps": 3.110721703290739,
+              "total_fail_per_sec": 0
+            }
+          ],
+          "total_hits": 299,
+          "total_avg_time": 1707.76,
+          "current_action_count": 289,
+          "realtime_hits_tps": 5,
+          "mix_ratio": {
+            "transactions": [
+              {
+                "name": "TriageChat",
+                "ratio": 1
+              }
+            ],
+            "on_start": 1,
+            "on_stop": 1
+          },
+          "total_tps": 3.1107241140690753,
+          "total_hits_tps": 3.218361626666621
+        },
+        "total_requests_sending_count": 299,
+        "total_requests_dns_total_time": 82.18090000445955,
+        "total_requests_dns_count": 10,
+        "total_requests_connect_total_time": 32.92449994478375,
+        "total_requests_connect_count": 10,
+        "total_requests_connect_failed_count": 0,
+        "total_requests_ssl_count": 0,
+        "total_requests_ssl_failed_count": 0,
+        "total_requests_online_count": 10,
+        "total_stats_count": 92,
+        "is_all_requests_finished": true,
+        "total_hits_rps": 3.218361626666621,
+        "report_interval": 1.0055447999911848,
+        "realtime_hits_rps": 5.966914651691898,
+        "tcp_connect_rps": 0,
+        "tcp_connect_failed_rps": 0,
+        "tcp_ssl_rps": 0,
+        "tcp_ssl_failed_rps": 0,
+        "tcp_online_rps": 10,
+        "master": {
+          "per_stats_elapsed": 0.0023508000012952834,
+          "total_stats_count": 92,
+          "memory_used": 31662080,
+          "memory_per_stat": 3837952,
+          "avg_memory_per_stat": -2426078.6086956523
+        }
+      }
+    ],
+    "message": "success"
+  }
+}

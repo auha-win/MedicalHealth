@@ -1,0 +1,98 @@
+{
+  "scope": "患者相关 + AI 导诊（T4-1）",
+  "dateLocal": "2026-12-26",
+  "finishedAtUtc": "2026-12-25T16:26:54Z",
+  "command": "docker run --rm -v \"D:\\实训\\backend-services:/workspace\" -v \"C:\\Users\\小明\\.m2:/root/.m2\" -w /workspace maven:3.9.11-eclipse-temurin-17 mvn -o -pl patient-service,ai-service -am \"-Dtest=PatientApplicationServiceContractTest,PatientLoginApplicationServiceTest,PatientMaskedProfileTest,PreConsultationApplicationServiceInternalContractTest,InternalPatientControllerContractTest,PatientMaskedProfileControllerTest,TriageAgentServiceTest,TriageAgentSidecarTest,AiAgentTriageControllerTest\" -DfailIfNoTests=false test",
+  "tool": "Maven 3.9.11 / OpenJDK 17.0.17 (maven:3.9.11-eclipse-temurin-17 container)",
+  "suites": [
+    {
+      "service": "patient-service",
+      "class": "com.neusoft.cloudclinic.patient.application.PatientApplicationServiceContractTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 29.394
+    },
+    {
+      "service": "patient-service",
+      "class": "com.neusoft.cloudclinic.patient.application.PatientLoginApplicationServiceTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.801
+    },
+    {
+      "service": "patient-service",
+      "class": "com.neusoft.cloudclinic.patient.application.PatientMaskedProfileTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.291
+    },
+    {
+      "service": "patient-service",
+      "class": "com.neusoft.cloudclinic.patient.application.PreConsultationApplicationServiceInternalContractTest",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 7.197
+    },
+    {
+      "service": "patient-service",
+      "class": "com.neusoft.cloudclinic.patient.controller.InternalPatientControllerContractTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 30.523
+    },
+    {
+      "service": "patient-service",
+      "class": "com.neusoft.cloudclinic.patient.controller.PatientMaskedProfileControllerTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 0.927
+    },
+    {
+      "service": "ai-service",
+      "class": "com.neusoft.cloudclinic.ai.agent.TriageAgentServiceTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 228.831
+    },
+    {
+      "service": "ai-service",
+      "class": "com.neusoft.cloudclinic.ai.agent.TriageAgentSidecarTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 22.033
+    },
+    {
+      "service": "ai-service",
+      "class": "com.neusoft.cloudclinic.ai.controller.AiAgentTriageControllerTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timeSeconds": 57.02
+    }
+  ],
+  "summary": {
+    "tests": 65,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "build": "SUCCESS"
+  },
+  "notes": "本轮 JUnit 回归与 17 条真实链路接口用例、3 条新增前端组件用例相互独立。"
+}

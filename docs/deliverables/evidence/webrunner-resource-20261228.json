@@ -1,0 +1,134 @@
+{
+  "title": "CloudClinic 患者读链路与 AI 导诊资源利用性补测",
+  "date": "2026-12-28",
+  "tool": "WebRunner 6.0 + Docker stats",
+  "scope": "CloudClinic 应用容器组",
+  "method": {
+    "load": "WebRunner Stage 阶梯负载；患者读链路 10→30→50 VU，AI 导诊 2→5→10 VU；每阶段 30 秒。",
+    "sampling": "以 Docker stats 周期采样全部 cloudclinic-* 容器的 CPU、内存和网络累计计数，按相邻采样差分计算吞吐。",
+    "cpu": "容器 CPU 百分比之和 / 宿主机逻辑处理器数（12）",
+    "memory": "容器内存使用量之和 / 宿主机物理内存使用口径总量",
+    "network": "容器组收发吞吐 / 宿主机 WLAN 协商速率 866.7 Mbps",
+    "resource_scope_note": "资源阈值针对 CloudClinic 应用容器组；WebRunner 负载节点、Chrome、IDE 等宿主机其他进程不计入应用资源。宿主机同时运行其他任务，整机 CPU/内存仅作为上下文记录，不作为该子系统阈值判定依据。"
+  },
+  "cases": [
+    {
+      "key": "patient",
+      "taskName": "CC_PatientReadPerf",
+      "taskNo": "T20261226190306551793",
+      "recordId": 1798441177308849002,
+      "createAt": "2026-12-28 14:59:37.322354",
+      "testStartTime": "2026-12-28 15:00:00.123053",
+      "testStopTime": "2026-12-28 15:01:33.994708",
+      "modifiedDate": "2026-12-28",
+      "mode": "WebRunner 6.0 Stage staircase",
+      "configuredTargetVUs": 50,
+      "targetStage": "最后阶段，50 VU",
+      "targetWindow": {
+        "start": "2026-12-28T15:01:00.123053+08:00",
+        "end": "2026-12-28T15:01:33.994708+08:00",
+        "samples": 10
+      },
+      "sampleIntervalSeconds": 3.54,
+      "applicationContainerGroup": "cloudclinic-*（17 个容器，含 MySQL、Redis）",
+      "applicationContainerCount": 17,
+      "hostLogicalCpus": 12,
+      "hostTotalMemBytes": 16888094720,
+      "networkLinkMbps": 866.7,
+      "networkLinkSource": "宿主机当前 WLAN 协商速率（866.7 Mbps）",
+      "metrics": {
+        "cpuHostPct": {
+          "min": 1.44,
+          "avg": 24.03,
+          "peak": 35.77
+        },
+        "memoryHostPct": {
+          "min": 35.89,
+          "avg": 36.06,
+          "peak": 36.75
+        },
+        "networkMbps": {
+          "min": 0.5,
+          "avg": 57.56,
+          "peak": 83.02
+        },
+        "networkLinkPctPeak": 9.58
+      },
+      "thresholds": {
+        "cpuPct": 75,
+        "memoryPct": 75,
+        "networkPct": 80
+      },
+      "verdict": "通过",
+      "hostContext": {
+        "hostCpuPeakPct": 82.38,
+        "hostMemoryPeakPct": 98.02,
+        "note": "宿主机同时运行 WebRunner、桌面程序及其他任务；阈值判定使用 CloudClinic 应用容器组口径，未使用整机 CPU/内存。"
+      },
+      "webRunnerSummary": {
+        "requests": 28369,
+        "failures": 0
+      },
+      "rawSamples": "webrunner-resource-patient-20261228.jsonl"
+    },
+    {
+      "key": "ai",
+      "taskName": "CC_AITriagePerf",
+      "taskNo": "T20261226190648374863",
+      "recordId": 1798441487323334703,
+      "createAt": "2026-12-28 15:04:47.339389",
+      "testStartTime": "2026-12-28 15:04:56.056044",
+      "testStopTime": "2026-12-28 15:06:28.542101",
+      "modifiedDate": "2026-12-28",
+      "mode": "WebRunner 6.0 Stage staircase",
+      "configuredTargetVUs": 10,
+      "targetStage": "最后阶段，10 VU",
+      "targetWindow": {
+        "start": "2026-12-28T15:05:56.056044+08:00",
+        "end": "2026-12-28T15:06:28.542101+08:00",
+        "samples": 10
+      },
+      "sampleIntervalSeconds": 3.39,
+      "applicationContainerGroup": "cloudclinic-*（17 个容器，含 MySQL、Redis）",
+      "applicationContainerCount": 17,
+      "hostLogicalCpus": 12,
+      "hostTotalMemBytes": 16888094720,
+      "networkLinkMbps": 866.7,
+      "networkLinkSource": "宿主机当前 WLAN 协商速率（866.7 Mbps）",
+      "metrics": {
+        "cpuHostPct": {
+          "min": 0.99,
+          "avg": 11.18,
+          "peak": 16.33
+        },
+        "memoryHostPct": {
+          "min": 35.95,
+          "avg": 36.06,
+          "peak": 36.21
+        },
+        "networkMbps": {
+          "min": 21.74,
+          "avg": 30.73,
+          "peak": 46.65
+        },
+        "networkLinkPctPeak": 5.38
+      },
+      "thresholds": {
+        "cpuPct": 75,
+        "memoryPct": 75,
+        "networkPct": 80
+      },
+      "verdict": "通过",
+      "hostContext": {
+        "hostCpuPeakPct": 46.89,
+        "hostMemoryPeakPct": 98.96,
+        "note": "宿主机同时运行 WebRunner、桌面程序及其他任务；阈值判定使用 CloudClinic 应用容器组口径，未使用整机 CPU/内存。"
+      },
+      "webRunnerSummary": {
+        "requests": 314,
+        "failures": 0
+      },
+      "rawSamples": "webrunner-resource-ai-20261228.jsonl"
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "tool": "Leming WebRunner 6.0（试用版）",
+  "license": {
+    "max_user": 50,
+    "max_node": 1,
+    "max_worker": 1,
+    "end_date": "2033-08-16 18:09:59"
+  },
+  "date": "2026-12-26",
+  "cases": [
+    {
+      "key": "patient_read_path",
+      "title": "患者服务读链路",
+      "taskName": "CC_PatientReadPerf",
+      "taskNo": "T20261226190306551793",
+      "recordId": "1798283023015137203",
+      "startTime": "2026-12-26 19:03:57",
+      "recordStopTime": "2026-12-26 19:05:32",
+      "recordRunSeconds": 93,
+      "workerRunSeconds": 90,
+      "aiMode": null,
+      "totalRequests": 38211,
+      "totalFailures": 0,
+      "failureRatePct": 0.0,
+      "overallTps": 408.0,
+      "endpoints": [
+        {
+          "transaction": "AuthMe",
+          "label": "认证鉴权 /api/auth/me",
+          "requests": 7663,
+          "failures": 0,
+          "tps": 81.82,
+          "avgMs": 52.84,
+          "p50Ms": 46,
+          "p90Ms": 83,
+          "p99Ms": 200,
+          "minMs": 11.46,
+          "maxMs": 1051.9,
+          "p95Ms": 105.0
+        },
+        {
+          "transaction": "PatientInfo",
+          "label": "患者信息 /api/patient/info",
+          "requests": 7653,
+          "failures": 0,
+          "tps": 81.72,
+          "avgMs": 50.21,
+          "p50Ms": 44,
+          "p90Ms": 79,
+          "p99Ms": 178,
+          "minMs": 9.58,
+          "maxMs": 934.64,
+          "p95Ms": 102.0
+        },
+        {
+          "transaction": "PatientProfile",
+          "label": "患者档案 /api/patient/profile",
+          "requests": 7644,
+          "failures": 0,
+          "tps": 81.62,
+          "avgMs": 45.09,
+          "p50Ms": 40,
+          "p90Ms": 72,
+          "p99Ms": 163,
+          "minMs": 9.21,
+          "maxMs": 620.63,
+          "p95Ms": 91.0
+        },
+        {
+          "transaction": "CatalogDepartments",
+          "label": "科室热读 /api/catalog/departments",
+          "requests": 7630,
+          "failures": 0,
+          "tps": 81.47,
+          "avgMs": 43.84,
+          "p50Ms": 37,
+          "p90Ms": 69,
+          "p99Ms": 170,
+          "minMs": 7.03,
+          "maxMs": 1232.13,
+          "p95Ms": 89.0
+        },
+        {
+          "transaction": "CatalogSchedules",
+          "label": "排班热读 /api/catalog/schedules/available",
+          "requests": 7621,
+          "failures": 0,
+          "tps": 81.37,
+          "avgMs": 47.96,
+          "p50Ms": 42,
+          "p90Ms": 77,
+          "p99Ms": 175,
+          "minMs": 11.34,
+          "maxMs": 610.62,
+          "p95Ms": 100.0
+        }
+      ],
+      "stages": [
+        {
+          "users": 10,
+          "durationSeconds": 30,
+          "requests": 7020,
+          "tps": 234.0,
+          "avgMs": 38.53,
+          "p50Ms": 27.0,
+          "p90Ms": 60.0,
+          "p99Ms": 175.0,
+          "maxMs": 1232.0,
+          "p95Ms": 76.0
+        },
+        {
+          "users": 30,
+          "durationSeconds": 30,
+          "requests": 14480,
+          "tps": 482.67,
+          "avgMs": 44.52,
+          "p50Ms": 41.0,
+          "p90Ms": 69.0,
+          "p99Ms": 150.0,
+          "maxMs": 325.0,
+          "p95Ms": 82.0
+        },
+        {
+          "users": 50,
+          "durationSeconds": 30,
+          "requests": 15685,
+          "tps": 522.83,
+          "avgMs": 53.8,
+          "p50Ms": 46.0,
+          "p90Ms": 89.0,
+          "p99Ms": 189.0,
+          "maxMs": 392.0,
+          "p95Ms": 109.0
+        },
+        {
+          "users": null,
+          "durationSeconds": null,
+          "requests": 1026,
+          "note": "90 秒阶梯结束后的收尾窗口；计入整体汇总，不计入各阶梯"
+        }
+      ],
+      "mixedOverall": {
+        "requests": 38211,
+        "avgMs": 47.99,
+        "p50Ms": 42.0,
+        "p95Ms": 98.0,
+        "p99Ms": 178.0,
+        "maxMs": 1232.0
+      },
+      "peakStageTps": 522.83
+    },
+    {
+      "key": "ai_triage_chat",
+      "title": "T4-1 AI 导诊对话",
+      "taskName": "CC_AITriagePerf",
+      "taskNo": "T20261226190648374863",
+      "recordId": "1798283216502805704",
+      "startTime": "2026-12-26 19:07:11",
+      "recordStopTime": "2026-12-26 19:08:43",
+      "recordRunSeconds": 91,
+      "workerRunSeconds": 90,
+      "aiMode": "SPRING_AI",
+      "totalRequests": 289,
+      "totalFailures": 0,
+      "failureRatePct": 0.0,
+      "overallTps": 3.11,
+      "endpoints": [
+        {
+          "transaction": "TriageChat",
+          "label": "TriageChat /api/ai/agent/triage/chat",
+          "requests": 289,
+          "failures": 0,
+          "tps": 3.11,
+          "avgMs": 1707.76,
+          "p50Ms": 1225,
+          "p90Ms": 3331,
+          "p99Ms": 3993,
+          "minMs": 930.3,
+          "maxMs": 4679.99,
+          "p95Ms": 3637.0
+        }
+      ],
+      "stages": [
+        {
+          "users": 2,
+          "durationSeconds": 30,
+          "requests": 19,
+          "tps": 0.63,
+          "avgMs": 3182.11,
+          "p50Ms": 3103.0,
+          "p90Ms": 3655.0,
+          "p99Ms": 4680.0,
+          "maxMs": 4680.0,
+          "p95Ms": 4680.0
+        },
+        {
+          "users": 5,
+          "durationSeconds": 30,
+          "requests": 86,
+          "tps": 2.87,
+          "avgMs": 1702.52,
+          "p50Ms": 1227.0,
+          "p90Ms": 3450.0,
+          "p99Ms": 3993.0,
+          "maxMs": 3993.0,
+          "p95Ms": 3794.0
+        },
+        {
+          "users": 10,
+          "durationSeconds": 30,
+          "requests": 184,
+          "tps": 6.13,
+          "avgMs": 1557.97,
+          "p50Ms": 1210.0,
+          "p90Ms": 3268.0,
+          "p99Ms": 3925.0,
+          "maxMs": 3996.0,
+          "p95Ms": 3590.0
+        }
+      ],
+      "mixedOverall": {
+        "requests": 289,
+        "avgMs": 1707.76,
+        "p50Ms": 1225.0,
+        "p95Ms": 3637.0,
+        "p99Ms": 3993.0,
+        "maxMs": 4680.0
+      },
+      "peakStageTps": 6.13
+    }
+  ]
+}

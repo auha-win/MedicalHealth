@@ -1,0 +1,593 @@
+{
+  "baseUrl": "http://127.0.0.1:8080",
+  "runId": "20261225161018",
+  "startedAt": "2026-12-25T16:10:18.544Z",
+  "me": {
+    "accountId": 100003,
+    "username": "patient_demo",
+    "activeRole": "PATIENT",
+    "roles": [
+      "PATIENT"
+    ],
+    "patientId": 1,
+    "tenant": "default",
+    "accountStatus": "ACTIVE",
+    "permissionsVersion": 0,
+    "tokenVersion": "***"
+  },
+  "patientId": 1,
+  "profile": {
+    "patientId": 1,
+    "patientNo": "P202606170001",
+    "realName": "***",
+    "gender": "UNKNOWN",
+    "birthDate": "1990-01-01",
+    "phone": "***",
+    "idDocumentType": "ID_CARD",
+    "idDocumentNo": "***",
+    "status": "ACTIVE",
+    "profileStatus": "COMPLETE",
+    "accountBindingStatus": "BOUND",
+    "profileVersion": 96
+  },
+  "masked": {
+    "patientId": 1,
+    "patientNo": "P202606170001",
+    "maskedName": "张**",
+    "maskedPhone": "138****0000",
+    "maskedIdDocumentNo": "110101********0007",
+    "idDocumentType": "ID_CARD"
+  },
+  "firstMessage": "咳嗽咽痛两天，伴低热37.8℃，无青霉素过敏",
+  "chat1": {
+    "recordId": 9340,
+    "scenario": "TRIAGE_AGENT",
+    "stage": "TRIAGE_CHAT",
+    "reply": "已了解：您咳嗽、咽痛两天，伴低热37.8℃，无青霉素过敏。建议就诊科室：呼吸内科（咳嗽伴低热，属呼吸道感染常见表现）或耳鼻喉科（咽痛明显时可优先评估咽喉部）。目前这两个科室暂无可预约排班，内科有可挂号号源（王医生，12月26日上午起多个时段，挂号费25元）。您可在下方选择出诊医生排班，确认后我再为您提交挂号。",
+    "structuredData": {
+      "extractedInfo": {
+        "chiefComplaint": "咳嗽、咽痛",
+        "visitPurpose": "首次就诊",
+        "duration": "2天",
+        "accompanyingSymptoms": [
+          "低热 37.8℃"
+        ],
+        "severity": "轻",
+        "urgencyLevel": "LOW",
+        "allergyHistory": "无青霉素过敏"
+      },
+      "followUpQuestions": [],
+      "recommendedDepartments": [
+        {
+          "departmentName": "呼吸内科",
+          "reason": "咳嗽伴低热2天，符合上呼吸道/呼吸道感染表现，呼吸内科可系统评估",
+          "departmentId": 101,
+          "triageKeywords": "咳嗽,发热,胸闷,气短,哮喘"
+        },
+        {
+          "departmentName": "耳鼻喉科",
+          "reason": "咽痛明显，耳鼻喉科可检查咽部及扁桃体情况",
+          "departmentId": 106,
+          "triageKeywords": "咽痛,耳痛,鼻塞,鼻出血"
+        }
+      ],
+      "availableSchedules": [
+        {
+          "scheduleId": 1,
+          "doctorProfileId": 1,
+          "staffId": 1,
+          "doctorName": "王医生",
+          "departmentId": 1,
+          "departmentName": "内科",
+          "scheduleDate": "2026-12-26",
+          "timeSlot": "MORNING",
+          "remainingQuota": 28,
+          "registrationFee": 25,
+          "status": "OPEN"
+        },
+        {
+          "scheduleId": 4,
+          "doctorProfileId": 1,
+          "staffId": 1,
+          "doctorName": "王医生",
+          "departmentId": 1,
+          "departmentName": "内科",
+          "scheduleDate": "2026-12-27",
+          "timeSlot": "AFTERNOON",
+          "remainingQuota": 30,
+          "registrationFee": 25,
+          "status": "OPEN"
+        },
+        {
+          "scheduleId": 6,
+          "doctorProfileId": 1,
+          "staffId": 1,
+          "doctorName": "王医生",
+          "departmentId": 1,
+          "departmentName": "内科",
+          "scheduleDate": "2026-12-28",
+          "timeSlot": "MORNING",
+          "remainingQuota": 30,
+          "registrationFee": 25,
+          "status": "OPEN"
+        },
+        {
+          "scheduleId": 8,
+          "doctorProfileId": 1,
+          "staffId": 1,
+          "doctorName": "王医生",
+          "departmentId": 1,
+          "departmentName": "内科",
+          "scheduleDate": "2026-12-29",
+          "timeSlot": "AFTERNOON",
+          "remainingQuota": 30,
+          "registrationFee": 25,
+          "status": "OPEN"
+        },
+        {
+          "scheduleId": 10,
+          "doctorProfileId": 1,
+          "staffId": 1,
+          "doctorName": "王医生",
+          "departmentId": 1,
+          "departmentName": "内科",
+          "scheduleDate": "2026-12-30",
+          "timeSlot": "MORNING",
+          "remainingQuota": 30,
+          "registrationFee": 25,
+          "status": "OPEN"
+        },
+        {
+          "scheduleId": 12,
+          "doctorProfileId": 1,
+          "staffId": 1,
+          "doctorName": "王医生",
+          "departmentId": 1,
+          "departmentName": "内科",
+          "scheduleDate": "2026-12-31",
+          "timeSlot": "AFTERNOON",
+          "remainingQuota": 30,
+          "registrationFee": 25,
+          "status": "OPEN"
+        },
+        {
+          "scheduleId": 14,
+          "doctorProfileId": 1,
+          "staffId": 1,
+          "doctorName": "王医生",
+          "departmentId": 1,
+          "departmentName": "内科",
+          "scheduleDate": "2027-01-01",
+          "timeSlot": "MORNING",
+          "remainingQuota": 30,
+          "registrationFee": 25,
+          "status": "OPEN"
+        }
+      ],
+      "ragHit": true,
+      "degraded": false,
+      "preConsultationSessionId": 1030,
+      "preConsultationSessionNo": "PCSec2824ece3834659a1c6",
+      "preConsultationStatus": "TRIAGE_READY",
+      "conversationSummary": "患者主诉：咳嗽咽痛两天；AI 导诊回复：已了解：您咳嗽、咽痛两天，伴低热37.8℃，无青霉素过敏。建议就诊科室：呼吸内科（咳嗽伴低热，属呼吸道感染常见表现）或耳鼻喉科（咽痛明显时可优先评估咽喉部）。目前这两个科室暂无可预约排班，内科有可挂号号源（王医生，12月26日上午起多个时段，挂号费25元）。您可在下方选择出诊医生排班，确认后我再为您提交挂号。"
+    },
+    "pendingAction": null,
+    "toolCalls": [
+      {
+        "toolName": "listDepartments",
+        "argumentsSummary": "{}",
+        "resultSummary": "{\"count\":14,\"departments\":[{\"id\":1,\"code\":\"DEPT-IM\",\"name\":\"内*\",\"departmentType\":\"CLINICAL\",\"location\":\"门诊二楼\",\"triageEnabled\":true,\"triageKeywords\":\"发热,咳嗽,高血压\",\"status\":\"ENABLED\"},{\"id\":101,\"code\":\"DEPT-RESP\",\"name\":\"呼***\",\"departmentType\":\"CLINICAL\",\"location\":\"门诊楼 3F A区\",\"triageEnabled\":true,\"triageKeywords\":\"咳嗽,发热,胸闷,气短,哮喘\",\"status\":\"ENABLED\"},{\"id\":102,\"code\":\"DEPT-CARD\",\"name\":\"心****\",\"departmentType\":\"CLINICAL\",\"location\":\"门诊楼 3F B区\",\"triageEnabled\":true,\"triageKeywords\":\"胸痛,心悸,高血压,气短\",\"status\":\"EN...",
+        "success": true,
+        "durationMs": 352
+      },
+      {
+        "toolName": "listAvailableDoctorSchedules",
+        "argumentsSummary": "{\"departmentId\":101}",
+        "resultSummary": "{\"count\":0,\"departmentId\":101,\"schedules\":[]}",
+        "success": true,
+        "durationMs": 195
+      },
+      {
+        "toolName": "listAvailableDoctorSchedules",
+        "argumentsSummary": "{\"departmentId\":106}",
+        "resultSummary": "{\"count\":0,\"departmentId\":106,\"schedules\":[]}",
+        "success": true,
+        "durationMs": 28
+      },
+      {
+        "toolName": "listAvailableDoctorSchedules",
+        "argumentsSummary": "{\"departmentId\":1}",
+        "resultSummary": "{\"count\":7,\"departmentId\":1,\"schedules\":[{\"scheduleId\":1,\"doctorProfileId\":1,\"staffId\":1,\"doctorName\":\"王**\",\"departmentId\":1,\"departmentName\":\"内科\",\"scheduleDate\":\"2026-12-26\",\"timeSlot\":\"MORNING\",\"totalQuota\":30,\"remainingQuota\":28,\"registrationFee\":25.0,\"status\":\"OPEN\"},{\"scheduleId\":4,\"doctorProfileId\":1,\"staffId\":1,\"doctorName\":\"王**\",\"departmentId\":1,\"departmentName\":\"内科\",\"scheduleDate\":\"2026-12-27\",\"timeSlot\":\"AFTERNOON\",\"totalQuota\":30,\"remainingQuota\":30,\"registrationFee\":25.0,\"status\":\"OPEN\"},{\"sc...",
+        "success": true,
+        "durationMs": 106
+      }
+    ],
+    "ragHits": [
+      {
+        "chunkId": 42,
+        "chunkNo": "KCHKMED000042",
+        "documentId": 42,
+        "documentNo": "KDOCMED000042",
+        "documentTitle": "成人腹泻持续时间",
+        "content": "成人腹泻超过两天不缓解，应联系医生。",
+        "score": 2,
+        "indexVersion": "medical-knowledge-100-v1"
+      },
+      {
+        "chunkId": 40,
+        "chunkNo": "KCHKMED000040",
+        "documentId": 40,
+        "documentNo": "KDOCMED000040",
+        "documentTitle": "过敏急症处理",
+        "content": "过敏急症需要急诊处理，不要只按普通皮疹处理。",
+        "score": 2,
+        "indexVersion": "medical-knowledge-100-v1"
+      },
+      {
+        "chunkId": 39,
+        "chunkNo": "KCHKMED000039",
+        "documentId": 39,
+        "documentNo": "KDOCMED000039",
+        "documentTitle": "喉头紧缩感",
+        "content": "喉头紧缩感优先考虑气道安全。",
+        "score": 2,
+        "indexVersion": "medical-knowledge-100-v1"
+      }
+    ],
+    "mode": "SPRING_AI"
+  },
+  "sessionId": 1030,
+  "aiMode": "SPRING_AI",
+  "firstFollowUps": [],
+  "sessionAfterFirst": {
+    "sessionId": 1030,
+    "sessionNo": "PCSec2824ece3834659a1c6",
+    "patientId": 1,
+    "status": "TRIAGE_READY",
+    "chiefComplaint": "咳嗽咽痛两天",
+    "symptomDescription": "咳嗽咽痛两天，伴低热37.8℃，无青霉素过敏",
+    "visitPurpose": "首次就诊",
+    "conversationSummary": "患者主诉：咳嗽咽痛两天；AI 导诊回复：已了解：您咳嗽、咽痛两天，伴低热37.8℃，无青霉素过敏。建议就诊科室：呼吸内科（咳嗽伴低热，属呼吸道感染常见表现）或耳鼻喉科（咽痛明显时可优先评估咽喉部）。目前这两个科室暂无可预约排班，内科有可挂号号源（王医生，12月26日上午起多个时段，挂号费25元）。您可在下方选择出诊医生排班，确认后我再为您提交挂号。",
+    "promptVersion": "triage-agent-v1",
+    "aiCallStatus": "SUCCEEDED",
+    "aiRecordId": "9340",
+    "ragHitSummary": "RAG_HIT: 3 knowledge chunks matched active vector index",
+    "messages": [
+      {
+        "messageId": 87,
+        "role": "PATIENT",
+        "content": "咳嗽咽痛两天，伴低热37.8℃，无青霉素过敏",
+        "turnNo": 1,
+        "promptVersion": "triage-agent-v1"
+      },
+      {
+        "messageId": 88,
+        "role": "AI",
+        "content": "已了解：您咳嗽、咽痛两天，伴低热37.8℃，无青霉素过敏。建议就诊科室：呼吸内科（咳嗽伴低热，属呼吸道感染常见表现）或耳鼻喉科（咽痛明显时可优先评估咽喉部）。目前这两个科室暂无可预约排班，内科有可挂号号源（王医生，12月26日上午起多个时段，挂号费25元）。您可在下方选择出诊医生排班，确认后我再为您提交挂号。",
+        "turnNo": 2,
+        "promptVersion": "triage-agent-v1",
+        "aiRecordId": "9340",
+        "ragHitSummary": "RAG_HIT: 3 knowledge chunks matched active vector index"
+      }
+    ],
+    "triageResult": {
+      "sessionId": 1030,
+      "departmentId": 101,
+      "departmentName": "呼吸内科",
+      "recommendedDoctors": [
+        {
+          "doctorProfileId": 101,
+          "staffId": 101,
+          "doctorName": "林雨辰",
+          "title": "主任医师",
+          "specialty": "呼吸道感染、哮喘、慢阻肺",
+          "registrationFee": 30,
+          "canRegister": true
+        },
+        {
+          "doctorProfileId": 121,
+          "staffId": 121,
+          "doctorName": "陈知远",
+          "title": "副主任医师",
+          "specialty": "肺部感染、慢性咳嗽、睡眠呼吸障碍",
+          "registrationFee": 32,
+          "canRegister": true
+        }
+      ],
+      "reason": "咳嗽伴低热2天，符合上呼吸道/呼吸道感染表现，呼吸内科可系统评估",
+      "urgency": "LOW",
+      "summary": "AI 导诊推荐科室：呼吸内科、耳鼻喉科",
+      "aiRecordId": "9340",
+      "aiCallStatus": "SUCCEEDED",
+      "promptVersion": "triage-agent-v1",
+      "ragHitSummary": "RAG_HIT: 3 knowledge chunks matched active vector index"
+    }
+  },
+  "chat2": {
+    "recordId": 9341,
+    "scenario": "TRIAGE_AGENT",
+    "stage": "TRIAGE_CHAT",
+    "reply": "已确认您本轮补充：无既往病史、未用药、无接触史。结合此前咳嗽、咽痛两天伴低热37.8℃、无青霉素过敏，建议就诊科室：呼吸内科（咳嗽伴低热，符合呼吸道感染常见表现）或耳鼻喉科（咽痛明显时可优先评估咽喉部）。您可在下方选择出诊医生排班，确认后我再为您提交挂号。",
+    "structuredData": {
+      "extractedInfo": {
+        "chiefComplaint": "咳嗽、咽痛",
+        "visitPurpose": "首次就诊",
+        "duration": "2天",
+        "accompanyingSymptoms": [
+          "低热 37.8℃"
+        ],
+        "severity": "轻",
+        "urgencyLevel": "LOW",
+        "allergyHistory": "无青霉素过敏",
+        "medicalHistory": "无既往病史",
+        "medication": "未用药"
+      },
+      "followUpQuestions": [],
+      "recommendedDepartments": [
+        {
+          "departmentName": "呼吸内科",
+          "reason": "咳嗽伴低热两天，符合呼吸道感染常见表现",
+          "departmentId": 101,
+          "triageKeywords": "咳嗽,发热,胸闷,气短,哮喘"
+        },
+        {
+          "departmentName": "耳鼻喉科",
+          "reason": "咽痛明显时可优先评估咽喉部",
+          "departmentId": 106,
+          "triageKeywords": "咽痛,耳痛,鼻塞,鼻出血"
+        }
+      ],
+      "availableSchedules": [],
+      "ragHit": true,
+      "degraded": false,
+      "preConsultationSessionId": 1030,
+      "preConsultationSessionNo": "PCSec2824ece3834659a1c6",
+      "preConsultationStatus": "TRIAGE_READY",
+      "conversationSummary": "患者主诉：咳嗽、咽痛；AI 导诊回复：已确认您本轮补充：无既往病史、未用药、无接触史。结合此前咳嗽、咽痛两天伴低热37.8℃、无青霉素过敏，建议就诊科室：呼吸内科（咳嗽伴低热，符合呼吸道感染常见表现）或耳鼻喉科（咽痛明显时可优先评估咽喉部）。您可在下方选择出诊医生排班，确认后我再为您提交挂号。"
+    },
+    "pendingAction": null,
+    "toolCalls": [
+      {
+        "toolName": "listDepartments",
+        "argumentsSummary": "{}",
+        "resultSummary": "{\"count\":14,\"departments\":[{\"id\":1,\"code\":\"DEPT-IM\",\"name\":\"内*\",\"departmentType\":\"CLINICAL\",\"location\":\"门诊二楼\",\"triageEnabled\":true,\"triageKeywords\":\"发热,咳嗽,高血压\",\"status\":\"ENABLED\"},{\"id\":101,\"code\":\"DEPT-RESP\",\"name\":\"呼***\",\"departmentType\":\"CLINICAL\",\"location\":\"门诊楼 3F A区\",\"triageEnabled\":true,\"triageKeywords\":\"咳嗽,发热,胸闷,气短,哮喘\",\"status\":\"ENABLED\"},{\"id\":102,\"code\":\"DEPT-CARD\",\"name\":\"心****\",\"departmentType\":\"CLINICAL\",\"location\":\"门诊楼 3F B区\",\"triageEnabled\":true,\"triageKeywords\":\"胸痛,心悸,高血压,气短\",\"status\":\"EN...",
+        "success": true,
+        "durationMs": 56
+      },
+      {
+        "toolName": "listAvailableDoctorSchedules",
+        "argumentsSummary": "{\"departmentId\":101}",
+        "resultSummary": "{\"count\":0,\"departmentId\":101,\"schedules\":[]}",
+        "success": true,
+        "durationMs": 46
+      }
+    ],
+    "ragHits": [
+      {
+        "chunkId": 37,
+        "chunkNo": "KCHKMED000037",
+        "documentId": 37,
+        "documentNo": "KDOCMED000037",
+        "documentTitle": "严重过敏史",
+        "content": "既往严重过敏史再次暴露后，风险可能更高。",
+        "score": 2,
+        "indexVersion": "medical-knowledge-100-v1"
+      }
+    ],
+    "mode": "SPRING_AI"
+  },
+  "schedule": {
+    "scheduleId": 1,
+    "doctorProfileId": 1,
+    "staffId": 1,
+    "doctorName": "王医生",
+    "departmentId": 1,
+    "departmentName": "内科",
+    "scheduleDate": "2026-12-26",
+    "timeSlot": "MORNING",
+    "totalQuota": 30,
+    "remainingQuota": 28,
+    "registrationFee": 25,
+    "status": "OPEN",
+    "version": 6
+  },
+  "quotaBefore": 28,
+  "registrationIdsBeforePending": [
+    1025,
+    1024,
+    1021
+  ],
+  "pending": {
+    "pendingActionId": "7fbf7f76-1b32-4a07-a82e-2d3274b85b53",
+    "actionType": "CREATE_REGISTRATION",
+    "expiresAt": "2026-12-26T00:25:32.087556404",
+    "payloadSummary": "CREATE_REGISTRATION scheduleId=1 department=内科 doctor=王医生 date=2026-12-26 timeSlot=MORNING fee=25.0 sessionId=1030"
+  },
+  "quotaBeforeConfirm": 28,
+  "confirm": {
+    "recordId": 9343,
+    "scenario": "TRIAGE_AGENT",
+    "stage": "TRIAGE_CONFIRMED",
+    "reply": "挂号已成功创建：挂号单号 REG1c3ddb4db11b4bfb9590，挂号单 ID 1026，当前状态为待缴费（WAITING_PAYMENT），挂号费 25.0 元（缴费单号 9228）。请尽快完成缴费，以免影响就诊。",
+    "structuredData": {
+      "pendingActionId": "7fbf7f76-1b32-4a07-a82e-2d3274b85b53",
+      "actionType": "CREATE_REGISTRATION",
+      "scheduleId": 1,
+      "preConsultationSessionId": 1030,
+      "registrationId": 1026,
+      "registrationNo": "REG1c3ddb4db11b4bfb9590",
+      "status": "WAITING_PAYMENT",
+      "registrationFee": 25,
+      "chargeBillId": 9228
+    },
+    "pendingAction": null,
+    "toolCalls": [
+      {
+        "toolName": "createRegistration",
+        "argumentsSummary": "{}",
+        "resultSummary": "{\"registrationId\":1026,\"registrationNo\":\"REG1c3ddb4db11b4bfb9590\",\"status\":\"WAITING_PAYMENT\",\"registrationFee\":25.0,\"chargeBillId\":9228}",
+        "success": true,
+        "durationMs": 1081
+      }
+    ],
+    "ragHits": [],
+    "mode": "SPRING_AI"
+  },
+  "registration": {
+    "pendingActionId": "7fbf7f76-1b32-4a07-a82e-2d3274b85b53",
+    "actionType": "CREATE_REGISTRATION",
+    "scheduleId": 1,
+    "preConsultationSessionId": 1030,
+    "registrationId": 1026,
+    "registrationNo": "REG1c3ddb4db11b4bfb9590",
+    "status": "WAITING_PAYMENT",
+    "registrationFee": 25,
+    "chargeBillId": 9228
+  },
+  "cancel": {
+    "id": 1026,
+    "registrationNo": "REG1c3ddb4db11b4bfb9590",
+    "patientId": 1,
+    "preConsultationSessionId": 1030,
+    "scheduleId": 1,
+    "departmentId": 1,
+    "departmentName": "内科",
+    "doctorProfileId": 1,
+    "doctorStaffId": 1,
+    "doctorName": "王医生",
+    "appointmentDate": "2026-12-26",
+    "timeSlot": "MORNING",
+    "registrationFee": 25,
+    "status": "CANCELLED",
+    "paymentStatus": "CANCELLED",
+    "chargeBillId": 9228,
+    "version": 2
+  },
+  "finishedAt": "2026-12-25T16:10:36.060Z",
+  "tests": [
+    {
+      "id": "PT-F-01",
+      "title": "患者统一登录态与身份绑定",
+      "status": "PASS",
+      "durationMs": 1861,
+      "detail": "accountId=100003，activeRole=PATIENT，patientId=1"
+    },
+    {
+      "id": "PT-F-02",
+      "title": "患者档案读取与数据一致性",
+      "status": "PASS",
+      "durationMs": 459,
+      "detail": "patientNo=P202606170001，profileStatus=COMPLETE，profileVersion=96"
+    },
+    {
+      "id": "PT-F-03",
+      "title": "敏感信息脱敏返回",
+      "status": "PASS",
+      "durationMs": 76,
+      "detail": "姓名=张**，手机=138****0000，证件号=110101********0007"
+    },
+    {
+      "id": "PT-F-04",
+      "title": "患者档案更新乐观锁冲突保护",
+      "status": "PASS",
+      "durationMs": 186,
+      "detail": "旧版本 95 被拒绝（HTTP 409 STATE_CONFLICT），档案版本保持 96"
+    },
+    {
+      "id": "PT-F-05",
+      "title": "未登录访问患者档案被拦截",
+      "status": "PASS",
+      "durationMs": 14,
+      "detail": "HTTP 401，code=AUTH_REQUIRED"
+    },
+    {
+      "id": "PT-F-06",
+      "title": "导诊空消息输入校验",
+      "status": "PASS",
+      "durationMs": 204,
+      "detail": "HTTP 400，code=VALIDATION_FAILED"
+    },
+    {
+      "id": "PT-F-07",
+      "title": "患者伪造 targetPatientId 越权被拒绝",
+      "status": "PASS",
+      "durationMs": 53,
+      "detail": "HTTP 403，code=FORBIDDEN，message=patient can only start triage for self"
+    },
+    {
+      "id": "PT-F-08",
+      "title": "首轮导诊：症状抽取、科室推荐与真实工具调用",
+      "status": "PASS",
+      "durationMs": 5911,
+      "detail": "recordId=9340，mode=SPRING_AI，科室=呼吸内科/耳鼻喉科，toolCalls=listDepartments,listAvailableDoctorSchedules,listAvailableDoctorSchedules,listAvailableDoctorSchedules，sessionId=1030"
+    },
+    {
+      "id": "PT-F-09",
+      "title": "预问诊会话落库与 AI/患者消息回读",
+      "status": "PASS",
+      "durationMs": 286,
+      "detail": "sessionNo=PCSec2824ece3834659a1c6，status=TRIAGE_READY，messages=2，aiRecordId=9340，triageDepartment=呼吸内科"
+    },
+    {
+      "id": "PT-F-10",
+      "title": "多轮追问保留已提取事实并避免重复追问",
+      "status": "PASS",
+      "durationMs": 2242,
+      "detail": "chiefComplaint=咳嗽、咽痛，duration=2天，medicalHistory=无既往病史，allergyHistory=无青霉素过敏，消息数=4"
+    },
+    {
+      "id": "PT-F-11",
+      "title": "选择真实号源签发一次性挂号待办（尚未写库）",
+      "status": "PASS",
+      "durationMs": 2438,
+      "detail": "pendingActionId=7fbf7f76-1b32-4a07-a82e-2d3274b85b53，actionType=CREATE_REGISTRATION，scheduleId=1，expiresAt=2026-12-26T00:25:32.087556404，待确认前挂号数=3"
+    },
+    {
+      "id": "PT-F-12",
+      "title": "确认接口缺少 Idempotency-Key 返回 400",
+      "status": "PASS",
+      "durationMs": 75,
+      "detail": "HTTP 400，code=VALIDATION_FAILED，message=Idempotency-Key is required"
+    },
+    {
+      "id": "PT-F-13",
+      "title": "篡改 confirmationToken 被拒绝且不消费待办",
+      "status": "PASS",
+      "durationMs": 130,
+      "detail": "HTTP 403，code=FORBIDDEN，message=confirmationToken mismatch，待办未被消费（无新增挂号）"
+    },
+    {
+      "id": "PT-F-14",
+      "title": "确认挂号真实写入、工具审计与预问诊绑定",
+      "status": "PASS",
+      "durationMs": 2742,
+      "detail": "recordId=9343，registrationId=1026，registrationNo=REG1c3ddb4db11b4bfb9590，status=WAITING_PAYMENT，chargeBillId=9228，quota=28→27，session=1030"
+    },
+    {
+      "id": "PT-F-15",
+      "title": "一次性令牌重放挂号确认返回 409",
+      "status": "PASS",
+      "durationMs": 139,
+      "detail": "HTTP 409，code=STATE_CONFLICT，message=pending action already consumed，挂号数保持 4"
+    },
+    {
+      "id": "PT-F-16",
+      "title": "取消挂号并回补号源",
+      "status": "PASS",
+      "durationMs": 441,
+      "detail": "registrationId=1026，status=CANCELLED，quota 回补至 28"
+    },
+    {
+      "id": "PT-F-17",
+      "title": "刷新回读：患者信息关联最新预问诊与挂号",
+      "status": "PASS",
+      "durationMs": 254,
+      "detail": "recentSession=1030，registrationId=1026，messages=6，status=BOUND_REGISTRATION，department=呼吸内科"
+    }
+  ],
+  "summary": {
+    "total": 17,
+    "passed": 17,
+    "failed": 0
+  }
+}

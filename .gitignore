@@ -35,6 +35,10 @@ frontend/_*_verify.mjs
 deliverables/*.zip
 deliverables/*.tar.gz
 
+# WebRunner performance-test access tokens (local only)
+scripts/perf/webrunner/*token*.txt
+scripts/perf/webrunner/.token.json
+
 # Logs
 *.log
 npm-debug.log*
