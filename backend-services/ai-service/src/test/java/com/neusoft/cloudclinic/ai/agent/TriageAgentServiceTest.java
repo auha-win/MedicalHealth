@@ -6,6 +6,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.ArgumentMatchers.isNull;
+import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -49,6 +50,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
@@ -527,6 +529,53 @@ class TriageAgentServiceTest {
     }
 
     @Test
+    void confirmRetriesOnceWhenModelAnswersWithoutCallingRegistrationTool() throws Exception {
+        AiAgentResponse chat = chatForPendingAction("trace-confirm-retry-chat-1");
+        PendingActionView pending = chat.pendingAction();
+        assertThat(pending).isNotNull();
+
+        String confirmTrace = "trace-triage-confirm-retry-1";
+        AtomicInteger confirmAttempts = new AtomicInteger();
+        when(chatModel.call(any(Prompt.class))).thenAnswer(invocation -> {
+            Prompt prompt = invocation.getArgument(0);
+            ToolCallingChatOptions options = (ToolCallingChatOptions) prompt.getOptions();
+            assertThat(options.getToolCallbacks()).hasSize(1);
+            if (confirmAttempts.incrementAndGet() == 1) {
+                // First attempt: model replies in plain text without issuing the tool call.
+                return new ChatResponse(List.of(new Generation(new AssistantMessage(
+                        "{\"reply\":\"挂号已确认。\"}"))));
+            }
+            AssistantMessage assistantMessage = AssistantMessage.builder().content("")
+                    .toolCalls(List.of(new AssistantMessage.ToolCall("call-reg-retry-1", "function",
+                            "createRegistration", "{}")))
+                    .build();
+            ToolExecutionResult executionResult = DefaultToolCallingManager.builder().build()
+                    .executeToolCalls(prompt, new ChatResponse(List.of(new Generation(assistantMessage))));
+            assertThat(executionResult.conversationHistory()).isNotEmpty();
+            return new ChatResponse(List.of(new Generation(new AssistantMessage(
+                    "{\"reply\":\"挂号已确认，请及时支付挂号费。\"}"))));
+        });
+        when(registrationClient.createRegistration(any(),
+                eq("agent:" + pending.pendingActionId() + ":reg"), eq(confirmTrace)))
+                .thenReturn(new AiRegistrationClient.AiRegistration(9003L, "REG2026122000000003",
+                        "WAITING_PAYMENT", new BigDecimal("15.00"), 7003L));
+
+        AiAgentResponse confirmed = triageAgentService.confirm(patient(1001L, 7L),
+                new TriageConfirmRequest(pending.pendingActionId(), pending.confirmationToken()),
+                "idem-confirm-retry-1", confirmTrace);
+
+        assertThat(confirmAttempts.get()).isEqualTo(2);
+        assertThat(confirmed.structuredData()).containsEntry("registrationId", 9003L);
+        assertThat(confirmed.structuredData()).containsEntry("registrationNo", "REG2026122000000003");
+        assertThat(confirmed.toolCalls()).extracting(ToolCallTrace::toolName)
+                .contains("createRegistration");
+        verify(registrationClient, times(1)).createRegistration(any(),
+                eq("agent:" + pending.pendingActionId() + ":reg"), eq(confirmTrace));
+        AiInteractionRecord record = recordRepository.findById(confirmed.recordId()).orElseThrow();
+        assertThat(readMap(record.getMetadataJson())).containsEntry("toolCallingMode", "MODEL_TOOL_CALL");
+    }
+
+    @Test
     void offlineDegradedConfirmStillExecutesControlledWriteToolExactlyOnce() {
         AiAgentResponse chat = chatForPendingAction("trace-confirm-degrade-chat-1");
         PendingActionView pending = chat.pendingAction();
@@ -558,6 +607,238 @@ class TriageAgentServiceTest {
                 + ", pendingActionId=" + pending.pendingActionId()
                 + ", mode=" + confirmed.mode()
                 + ", writeToolInvocations=1");
+    }
+
+    @Test
+    void followUpTurnReplaysConversationHistoryAndKeepsEarlierExtractedFacts() {
+        String traceId = "trace-triage-followup-1";
+        stubReadOnlyCatalog(traceId, List.of(department(2L, "呼吸内科")),
+                List.of(schedule(3001L, 2L, "呼吸内科", 33L, "李医生",
+                        LocalDate.of(2026, 12, 20), "MORNING", "15.00")));
+        when(patientClient.recordAiAgentTurn(any(), anyString(), eq(traceId)))
+                .thenReturn(new AiPatientClient.AiAgentTurn(601L, "PCS2026122500000001", 7L, "TRIAGE_READY",
+                        "咳嗽咽痛两天", List.of()));
+
+        // 第一轮：患者给出主诉、持续时间、低热与过敏史
+        stubChatRound("""
+                {"reply":"已了解：咳嗽咽痛两天，伴低热 37.8℃，无青霉素过敏。请补充既往史、用药和接触史。",
+                 "extractedInfo":{"chiefComplaint":"咳嗽、咽痛","duration":"两天",
+                   "accompanyingSymptoms":["低热 37.8℃"],"allergyHistory":"无青霉素过敏"},
+                 "followUpQuestions":["是否有既往病史？","是否已用药？","是否有接触史？"],
+                 "recommendedDepartments":[{"departmentName":"呼吸内科","departmentId":2,"reason":"咳嗽咽痛伴低热"}]}
+                """, List.of());
+        AiAgentResponse first = triageAgentService.chat(patient(1001L, 7L),
+                new TriageChatRequest(null, null, "咳嗽咽痛两天，伴低热 37.8℃，无青霉素过敏", null, null, null,
+                        null, null, null), traceId);
+        assertThat(first.structuredData()).containsEntry("preConsultationSessionId", 601L);
+
+        // 第二轮：前端只带 sessionId 和本轮补充内容，模型必须能看到第一轮的完整对话与已提取信息
+        when(patientClient.listPreConsultationMessages(eq(601L), eq(7L), any(), eq(traceId)))
+                .thenReturn(List.of(
+                        new AiPatientClient.TurnMessage(1L, "PATIENT", "咳嗽咽痛两天，伴低热 37.8℃，无青霉素过敏",
+                                1, "triage-agent-v1", null, null),
+                        new AiPatientClient.TurnMessage(2L, "AI", first.reply(), 2, "triage-agent-v1", null, null)));
+        stubChatRound("""
+                {"reply":"已收到补充：无既往病史、未用药、无接触史。结合此前咳嗽咽痛两天伴低热，建议呼吸内科就诊。",
+                 "extractedInfo":{"chiefComplaint":"尚未提供","medicalHistory":"无既往病史","medication":"未用药",
+                   "contactHistory":"无接触史","urgencyLevel":"MEDIUM"},
+                 "followUpQuestions":[],
+                 "recommendedDepartments":[{"departmentName":"呼吸内科","departmentId":2,"reason":"咳嗽咽痛伴低热"}]}
+                """, List.of());
+        AiAgentResponse second = triageAgentService.chat(patient(1001L, 7L),
+                new TriageChatRequest(601L, null, "无既往病史和伴随情况，未用药，无接触史", null, null, null,
+                        null, null, null), traceId);
+
+        @SuppressWarnings("unchecked")
+        Map<String, Object> extracted = (Map<String, Object>) second.structuredData().get("extractedInfo");
+        assertThat(extracted).containsEntry("chiefComplaint", "咳嗽、咽痛")
+                .containsEntry("duration", "两天")
+                .containsEntry("allergyHistory", "无青霉素过敏")
+                .containsEntry("medicalHistory", "无既往病史")
+                .containsEntry("medication", "未用药");
+
+        ArgumentCaptor<Prompt> promptCaptor = ArgumentCaptor.forClass(Prompt.class);
+        verify(chatModel, atLeastOnce()).call(promptCaptor.capture());
+        String followUpPrompt = promptCaptor.getAllValues().stream()
+                .map(Prompt::getContents)
+                // The output contract itself mentions knownExtractedInfo/conversationHistory, so
+                // locate the follow-up round prompt by this turn's actual patient supplement.
+                .filter(content -> content != null && content.contains("无既往病史和伴随情况"))
+                .findFirst()
+                .orElse("");
+        assertThat(followUpPrompt)
+                .contains("conversationHistory", "knownExtractedInfo", "historyInstruction",
+                        "咳嗽咽痛两天", "无既往病史和伴随情况");
+
+        ArgumentCaptor<AiPatientClient.AiAgentTurnRequest> turnCaptor =
+                ArgumentCaptor.forClass(AiPatientClient.AiAgentTurnRequest.class);
+        verify(patientClient, times(2)).recordAiAgentTurn(turnCaptor.capture(), anyString(), eq(traceId));
+        AiPatientClient.AiAgentTurnRequest followUpTurn = turnCaptor.getAllValues().get(1);
+        assertThat(followUpTurn.sessionId()).isEqualTo(601L);
+        // 追问轮不能把第一轮已确立的主诉覆盖成本轮的补充内容
+        assertThat(followUpTurn.chiefComplaint()).isEqualTo("咳嗽、咽痛");
+        // 推荐结论要落库，门户刷新/3D 导航才能恢复科室与紧急度
+        assertThat(followUpTurn.recommendedDepartmentId()).isEqualTo(2L);
+        assertThat(followUpTurn.recommendedDepartmentName()).isEqualTo("呼吸内科");
+        assertThat(followUpTurn.recommendationReason()).isEqualTo("咳嗽咽痛伴低热");
+        assertThat(followUpTurn.triageUrgency()).isEqualTo("MEDIUM");
+        assertThat(followUpTurn.aiCallStatus()).isEqualTo("SUCCEEDED");
+        System.out.println("triage-followup normal-path: sessionId=601, extractedInfo=" + extracted
+                + ", followUpChiefComplaint=" + followUpTurn.chiefComplaint());
+    }
+
+    @Test
+    void plainTextModelAnswerStillRecommendsDepartmentAndStopsInterrogating() {
+        String traceId = "trace-triage-plaintext-1";
+        when(catalogClient.listDepartments(traceId)).thenReturn(List.of(
+                department(2L, "呼吸内科"),
+                new AiCatalogClient.Department(3L, "DEPT-DIG", "消化内科", "CLINICAL", "门诊楼 4 层",
+                        true, "腹痛,腹泻,反酸", "ENABLED")));
+        when(catalogClient.findAvailableSchedules(eq(2L), isNull(), isNull(), isNull(), eq(traceId)))
+                .thenReturn(List.of(schedule(3001L, 2L, "呼吸内科", 33L, "李医生",
+                        LocalDate.of(2026, 12, 20), "MORNING", "15.00")));
+        when(patientClient.recordAiAgentTurn(any(), anyString(), eq(traceId)))
+                .thenReturn(new AiPatientClient.AiAgentTurn(503L, "PCS2026122000000003", 7L, "TRIAGE_READY",
+                        "咳嗽两天了，没有发烧，也无过敏史", List.of()));
+        // 模型没有按 JSON 约定输出，而是连续追问一串问题（真实故障形态）
+        stubChatRound("请问您咳嗽多久了？有没有发热？既往有没有高血压？是否对青霉素过敏？平时吃什么药？",
+                List.of());
+
+        AiAgentResponse response = triageAgentService.chat(patient(1001L, 7L),
+                new TriageChatRequest(null, null, "咳嗽两天了，没有发烧，也无过敏史", null, null, null,
+                        null, null, null),
+                traceId);
+
+        @SuppressWarnings("unchecked")
+        List<Map<String, Object>> departments =
+                (List<Map<String, Object>>) response.structuredData().get("recommendedDepartments");
+        assertThat(departments).hasSize(1);
+        assertThat(departments.get(0)).containsEntry("departmentName", "呼吸内科")
+                .containsEntry("departmentId", 2L);
+        assertThat(String.valueOf(departments.get(0).get("reason"))).contains("咳嗽");
+        // 已能分诊：回复明确给出科室，不再追加默认追问
+        assertThat(response.reply()).contains("建议就诊科室：呼吸内科");
+        assertThat((List<String>) response.structuredData().get("followUpQuestions")).isEmpty();
+        @SuppressWarnings("unchecked")
+        List<Map<String, Object>> schedules =
+                (List<Map<String, Object>>) response.structuredData().get("availableSchedules");
+        assertThat(schedules).hasSize(1);
+
+        // 输出契约本身必须进入模型提示词，避免模型再次自由发挥
+        ArgumentCaptor<Prompt> promptCaptor = ArgumentCaptor.forClass(Prompt.class);
+        verify(chatModel, atLeastOnce()).call(promptCaptor.capture());
+        assertThat(promptCaptor.getValue().getContents())
+                .contains("recommendedDepartments", "followUpQuestions", "extractedInfo");
+    }
+
+    @Test
+    void colloquialDescriptionIsNormalisedAndMappedToPaediatricDepartment() {
+        String traceId = "trace-triage-colloquial-1";
+        when(catalogClient.listDepartments(traceId)).thenReturn(List.of(
+                department(2L, "呼吸内科"),
+                new AiCatalogClient.Department(4L, "DEPT-PEDS", "儿科", "CLINICAL", "门诊楼 2 层",
+                        true, "儿童发热,咳嗽,腹泻,皮疹", "ENABLED"),
+                new AiCatalogClient.Department(3L, "DEPT-DIG", "消化内科", "CLINICAL", "门诊楼 4 层",
+                        true, "腹痛,腹泻,反酸,呕吐", "ENABLED")));
+        when(catalogClient.findAvailableSchedules(eq(4L), isNull(), isNull(), isNull(), eq(traceId)))
+                .thenReturn(List.of(schedule(3004L, 4L, "儿科", 34L, "张医生",
+                        LocalDate.of(2026, 12, 20), "MORNING", "15.00")));
+        when(patientClient.recordAiAgentTurn(any(), anyString(), eq(traceId)))
+                .thenReturn(new AiPatientClient.AiAgentTurn(504L, "PCS2026122000000004", 7L, "TRIAGE_READY",
+                        "我家宝宝昨晚开始发烧，咳得厉害，还拉稀", List.of()));
+        stubChatRound("我家娃的情况我知道了，先问下还有别的不舒服吗？", List.of());
+
+        AiAgentResponse response = triageAgentService.chat(patient(1001L, 7L),
+                new TriageChatRequest(null, null, "我家宝宝昨晚开始发烧，咳得厉害，还拉稀", null, null, null,
+                        null, null, null),
+                traceId);
+
+        @SuppressWarnings("unchecked")
+        List<Map<String, Object>> departments =
+                (List<Map<String, Object>>) response.structuredData().get("recommendedDepartments");
+        // 口语“宝宝/发烧/咳得厉害/拉稀”应被规范为儿童发热、咳嗽、腹泻并优先匹配儿科
+        assertThat(departments).isNotEmpty();
+        assertThat(departments.get(0)).containsEntry("departmentName", "儿科").containsEntry("departmentId", 4L);
+        assertThat(String.valueOf(departments.get(0).get("reason"))).contains("儿童发热");
+        assertThat(response.reply()).contains("建议就诊科室：儿科");
+        assertThat((List<String>) response.structuredData().get("followUpQuestions")).isEmpty();
+    }
+
+    @Test
+    void followUpTurnDropsQuestionsAlreadyAskedOrAnsweredInEarlierTurns() {
+        String traceId = "trace-triage-repeat-1";
+        stubReadOnlyCatalog(traceId, List.of(department(2L, "呼吸内科")),
+                List.of(schedule(3001L, 2L, "呼吸内科", 33L, "李医生",
+                        LocalDate.of(2026, 12, 20), "MORNING", "15.00")));
+        when(patientClient.recordAiAgentTurn(any(), anyString(), eq(traceId)))
+                .thenReturn(new AiPatientClient.AiAgentTurn(602L, "PCS2026122500000002", 7L, "TRIAGE_READY",
+                        "咳嗽两天了", List.of()));
+        stubChatRound("""
+                {"reply":"已了解咳嗽两天。请补充是否有发热、药物过敏史。",
+                 "extractedInfo":{"chiefComplaint":"咳嗽","duration":"两天"},
+                 "followUpQuestions":["是否伴有发热？","是否有药物过敏史？"],
+                 "recommendedDepartments":[{"departmentName":"呼吸内科","departmentId":2,"reason":"咳嗽两天"}]}
+                """, List.of());
+        AiAgentResponse first = triageAgentService.chat(patient(1001L, 7L),
+                new TriageChatRequest(null, null, "咳嗽两天了", null, null, null, null, null, null), traceId);
+        assertThat((List<String>) first.structuredData().get("followUpQuestions"))
+                .containsExactly("是否伴有发热？", "是否有药物过敏史？");
+
+        when(patientClient.listPreConsultationMessages(eq(602L), eq(7L), any(), eq(traceId)))
+                .thenReturn(List.of(
+                        new AiPatientClient.TurnMessage(1L, "PATIENT", "咳嗽两天了", 1, "triage-agent-v1", null, null),
+                        new AiPatientClient.TurnMessage(2L, "AI", first.reply(), 2, "triage-agent-v1", null, null)));
+        // 第二轮模型忘了已经问过，仍把这几个问题原样返回
+        stubChatRound("""
+                {"reply":"结合您无发热、无药物过敏史，建议就诊科室：呼吸内科，可挂号李医生。",
+                 "extractedInfo":{"chiefComplaint":"尚未提供","duration":"尚未提供"},
+                 "followUpQuestions":["是否伴有发热？","是否有药物过敏史？","症状持续多久了？"],
+                 "recommendedDepartments":[{"departmentName":"呼吸内科","departmentId":2,"reason":"咳嗽两天"}]}
+                """, List.of());
+        AiAgentResponse second = triageAgentService.chat(patient(1001L, 7L),
+                new TriageChatRequest(602L, null, "没有发热，也没有过敏，没吃过药", null, null, null,
+                        null, null, null),
+                traceId);
+
+        assertThat((List<String>) second.structuredData().get("followUpQuestions")).isEmpty();
+        @SuppressWarnings("unchecked")
+        Map<String, Object> extracted = (Map<String, Object>) second.structuredData().get("extractedInfo");
+        assertThat(extracted).containsEntry("chiefComplaint", "咳嗽").containsEntry("duration", "两天");
+        assertThat(second.reply()).startsWith("结合您无发热")
+                .contains("建议就诊科室：呼吸内科")
+                .doesNotContain("当前可挂号排班");
+    }
+
+    @Test
+    void modelKnowledgeEvidenceBlockIsStrippedFromPatientFacingReply() {
+        String traceId = "trace-triage-rag-1";
+        stubReadOnlyCatalog(traceId, List.of(department(2L, "呼吸内科")),
+                List.of(schedule(3001L, 2L, "呼吸内科", 33L, "李医生",
+                        LocalDate.of(2026, 12, 20), "MORNING", "15.00")));
+        when(patientClient.recordAiAgentTurn(any(), anyString(), eq(traceId)))
+                .thenReturn(new AiPatientClient.AiAgentTurn(603L, "PCS2026122500000003", 7L, "TRIAGE_READY",
+                        "咳嗽咽痛两天", List.of()));
+        stubChatRound("""
+                {"reply":"建议就诊科室：呼吸内科，可挂号李医生。\\n\\n以上知识库依据摘要（已命中）：\\n- 《心梗伴随症状》：冷汗、恶心和头晕可见于心梗。\\n这些片段提示：需进一步了解伴随表现。",
+                 "extractedInfo":{"chiefComplaint":"咳嗽、咽痛","duration":"两天"},
+                 "followUpQuestions":[],
+                 "recommendedDepartments":[{"departmentName":"呼吸内科","departmentId":2,"reason":"咳嗽咽痛两天"}]}
+                """, List.of());
+
+        AiAgentResponse response = triageAgentService.chat(patient(1001L, 7L),
+                new TriageChatRequest(null, null, "咳嗽咽痛两天", null, null, null, null, null, null), traceId);
+
+        assertThat(response.reply()).contains("建议就诊科室：呼吸内科")
+                .doesNotContain("知识库", "依据摘要", "心梗伴随症状", "这些片段提示");
+        // 审计字段仍保留 RAG 命中记录，供医生/审计查看
+        assertThat(response.ragHits()).hasSize(1);
+        ArgumentCaptor<AiPatientClient.AiAgentTurnRequest> turnCaptor =
+                ArgumentCaptor.forClass(AiPatientClient.AiAgentTurnRequest.class);
+        verify(patientClient).recordAiAgentTurn(turnCaptor.capture(), anyString(), eq(traceId));
+        assertThat(turnCaptor.getValue().assistantMessage()).contains("建议就诊科室：呼吸内科")
+                .doesNotContain("知识库依据摘要", "心梗伴随症状");
+        assertThat(turnCaptor.getValue().conversationSummary())
+                .doesNotContain("知识库依据摘要", "心梗伴随症状");
     }
 
     // ------------------------------------------------------------- fixtures

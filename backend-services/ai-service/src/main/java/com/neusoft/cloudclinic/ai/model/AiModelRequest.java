@@ -8,10 +8,20 @@ public record AiModelRequest(
         String promptTemplate,
         String promptVersion,
         Map<String, Object> input,
-        Map<String, Object> ragContext
+        Map<String, Object> ragContext,
+        String responseContract
 ) {
     public AiModelRequest {
         input = input == null ? Map.of() : input;
         ragContext = ragContext == null ? Map.of() : ragContext;
+    }
+
+    /**
+     * Convenience constructor for scenarios without an explicit JSON output contract; the adapter
+     * keeps its generic instructions only.
+     */
+    public AiModelRequest(AiScenario scenario, String promptTemplate, String promptVersion,
+            Map<String, Object> input, Map<String, Object> ragContext) {
+        this(scenario, promptTemplate, promptVersion, input, ragContext, null);
     }
 }

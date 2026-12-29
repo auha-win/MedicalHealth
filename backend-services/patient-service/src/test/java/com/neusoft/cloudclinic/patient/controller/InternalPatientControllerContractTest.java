@@ -219,6 +219,39 @@ class InternalPatientControllerContractTest {
         verifyNoInteractions(preConsultationApplicationService);
     }
 
+    @Test
+    void sessionMessagesReturnsTranscriptForVerifiedActor() throws Exception {
+        when(preConsultationApplicationService.listSessionMessages(eq(501L), eq(100L), any()))
+                .thenReturn(List.of(new PreConsultationMessageResponse(1L, MessageRole.PATIENT, "咳嗽咽痛两天", 1,
+                        "triage-agent-v1", null, null)));
+
+        mockMvc.perform(get("/api/internal/patient/pre-consultations/501/messages")
+                        .param("patientId", "100")
+                        .header(HttpHeaders.AUTHORIZATION, bearer("patient.summary.read", "trace-p-11"))
+                        .header(InternalActorHeaders.X_ACTOR_ACCOUNT_ID, "10")
+                        .header(InternalActorHeaders.X_ACTOR_ROLE, "PATIENT")
+                        .header(InternalActorHeaders.X_ACTOR_PATIENT_ID, "100")
+                        .header(InternalActorHeaders.X_ACTOR_TARGET_PATIENT_ID, "100")
+                        .header(InternalActorHeaders.X_ACTOR_TENANT_ID, "default"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.code").value("SUCCESS"))
+                .andExpect(jsonPath("$.data[0].content").value("咳嗽咽痛两天"));
+
+        verify(preConsultationApplicationService).listSessionMessages(eq(501L), eq(100L),
+                eq(new InternalActorEnvelope(10L, "PATIENT", null, 100L, 100L, null, "default")));
+    }
+
+    @Test
+    void sessionMessagesWithoutActorHeaderReturns403() throws Exception {
+        mockMvc.perform(get("/api/internal/patient/pre-consultations/501/messages")
+                        .param("patientId", "100")
+                        .header(HttpHeaders.AUTHORIZATION, bearer("patient.summary.read", "trace-p-12")))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("FORBIDDEN"));
+
+        verifyNoInteractions(preConsultationApplicationService);
+    }
+
     private String bearer(String scope, String traceId) {
         return "Bearer " + tokenProvider.generateToken("ai-service", "patient-service", scope, traceId, null);
     }

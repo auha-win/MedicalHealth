@@ -13,4 +13,7 @@ public interface AiInteractionRecordRepository extends JpaRepository<AiInteracti
     List<AiInteractionRecord> findByScenarioOrderByIdDesc(AiScenario scenario);
 
     List<AiInteractionRecord> findByBusinessTypeAndBusinessIdOrderByIdDesc(String businessType, String businessId);
+
+    List<AiInteractionRecord> findByScenarioAndBusinessTypeAndBusinessIdOrderByIdAsc(AiScenario scenario,
+            String businessType, String businessId);
 }

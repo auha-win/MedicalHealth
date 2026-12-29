@@ -16,13 +16,17 @@ import com.neusoft.cloudclinic.common.api.ErrorCode;
 import com.neusoft.cloudclinic.common.application.IdempotencyService;
 import com.neusoft.cloudclinic.common.exception.BusinessException;
 import com.neusoft.cloudclinic.common.security.InternalActorEnvelope;
+import com.neusoft.cloudclinic.patient.domain.AiCallStatus;
 import com.neusoft.cloudclinic.patient.domain.MessageRole;
 import com.neusoft.cloudclinic.patient.domain.PatientProfile;
 import com.neusoft.cloudclinic.patient.domain.PreConsultationMessage;
 import com.neusoft.cloudclinic.patient.domain.PreConsultationSession;
 import com.neusoft.cloudclinic.patient.domain.PreConsultationStatus;
+import com.neusoft.cloudclinic.patient.domain.TriageResult;
+import com.neusoft.cloudclinic.patient.domain.TriageUrgency;
 import com.neusoft.cloudclinic.patient.dto.AiAgentTurnRequest;
 import com.neusoft.cloudclinic.patient.dto.AiAgentTurnResponse;
+import com.neusoft.cloudclinic.patient.dto.PreConsultationMessageResponse;
 import com.neusoft.cloudclinic.patient.dto.ValidatePreConsultationBindableResponse;
 import com.neusoft.cloudclinic.patient.infrastructure.ai.PreConsultationAiClient;
 import com.neusoft.cloudclinic.patient.infrastructure.catalog.CatalogClient;
@@ -39,6 +43,7 @@ import java.util.Optional;
 import java.util.function.Supplier;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 import org.springframework.test.util.ReflectionTestUtils;
 
 class PreConsultationApplicationServiceInternalContractTest {
@@ -119,6 +124,67 @@ class PreConsultationApplicationServiceInternalContractTest {
         verify(idempotencyService).execute(eq("ai-turn-key-1"), eq("PATIENT_PRECONSULTATION_AI_TURN"),
                 eq("patient:100:session:new"), eq(request), eq(AiAgentTurnResponse.class), any());
         verifyNoInteractions(aiClient, catalogClient, triageResultRepository);
+    }
+
+    @Test
+    void agentTurnWithRecommendationPersistsTriageResultForPortalRestore() {
+        stubPatient(100L);
+        InternalActorEnvelope actor = new InternalActorEnvelope(10L, "PATIENT", null, 100L, 100L, null,
+                "default");
+        AiAgentTurnRequest request = new AiAgentTurnRequest(actor, null, "咳嗽", "干咳三天", null, "门诊就诊",
+                "咳嗽三天怎么办", "建议呼吸内科就诊", "患者主诉：咳嗽；AI 导诊回复：建议呼吸内科就诊",
+                "AI 导诊推荐科室：呼吸内科", "triage-agent-v2", "AIR-AGENT-9", "呼吸道知识命中",
+                2L, "呼吸内科", "咳嗽三天伴低热", "中", "SUCCEEDED");
+
+        // Given an existing earlier conclusion of the same session, a later recommendation updates it.
+        TriageResult existing = new TriageResult();
+        existing.setSessionId(501L);
+        existing.setPatientId(100L);
+        existing.setDepartmentName("全科门诊");
+        when(triageResultRepository.findFirstBySessionIdOrderByCreatedAtDesc(501L))
+                .thenReturn(Optional.of(existing));
+
+        AiAgentTurnResponse response = service.recordAiAgentTurn(actor, request, "ai-turn-key-rec-1");
+
+        assertThat(response.sessionId()).isEqualTo(501L);
+        ArgumentCaptor<TriageResult> resultCaptor = ArgumentCaptor.forClass(TriageResult.class);
+        verify(triageResultRepository).save(resultCaptor.capture());
+        TriageResult savedResult = resultCaptor.getValue();
+        assertThat(savedResult).isSameAs(existing);
+        assertThat(savedResult.getSessionId()).isEqualTo(501L);
+        assertThat(savedResult.getPatientId()).isEqualTo(100L);
+        assertThat(savedResult.getDepartmentId()).isEqualTo(2L);
+        assertThat(savedResult.getDepartmentName()).isEqualTo("呼吸内科");
+        assertThat(savedResult.getRecommendationReason()).isEqualTo("咳嗽三天伴低热");
+        assertThat(savedResult.getUrgency()).isEqualTo(TriageUrgency.MEDIUM);
+        assertThat(savedResult.getAiCallStatus()).isEqualTo(AiCallStatus.SUCCEEDED);
+        assertThat(savedResult.getAiRecordId()).isEqualTo("AIR-AGENT-9");
+        assertThat(savedResult.getPromptVersion()).isEqualTo("triage-agent-v2");
+        assertThat(savedResult.getRagHitSummary()).isEqualTo("呼吸道知识命中");
+        assertThat(savedResult.getSummary()).isEqualTo("AI 导诊推荐科室：呼吸内科");
+
+        ArgumentCaptor<PreConsultationSession> sessionCaptor = ArgumentCaptor.forClass(PreConsultationSession.class);
+        verify(sessionRepository, org.mockito.Mockito.atLeastOnce()).save(sessionCaptor.capture());
+        PreConsultationSession savedSession = sessionCaptor.getValue();
+        assertThat(savedSession.getRecommendedDepartmentId()).isEqualTo(2L);
+        assertThat(savedSession.getRecommendedDepartmentName()).isEqualTo("呼吸内科");
+        assertThat(savedSession.getUrgency()).isEqualTo(TriageUrgency.MEDIUM);
+        assertThat(savedSession.getAiCallStatus()).isEqualTo(AiCallStatus.SUCCEEDED);
+        verifyNoInteractions(aiClient);
+    }
+
+    @Test
+    void followUpTurnWithoutRecommendationKeepsEarlierTriageResultUntouched() {
+        stubPatient(100L);
+        InternalActorEnvelope actor = new InternalActorEnvelope(10L, "PATIENT", null, 100L, 100L, null,
+                "default");
+        AiAgentTurnRequest request = new AiAgentTurnRequest(actor, null, "咳嗽", null, null, null,
+                "昨晚开始低热", "请补充是否有咽痛", "患者主诉：咳嗽；AI 导诊回复：请补充是否有咽痛", null,
+                "triage-agent-v2", "AIR-AGENT-10", null);
+
+        service.recordAiAgentTurn(actor, request, "ai-turn-key-rec-2");
+
+        verifyNoInteractions(triageResultRepository);
     }
 
     @Test
@@ -271,6 +337,47 @@ class PreConsultationApplicationServiceInternalContractTest {
                 .isInstanceOf(BusinessException.class)
                 .extracting("errorCode")
                 .isEqualTo(ErrorCode.FORBIDDEN);
+    }
+
+    @Test
+    void listSessionMessagesReturnsOrderedTranscriptForSessionOwner() {
+        PreConsultationSession session = existingSession(501L, 100L, PreConsultationStatus.TRIAGE_READY);
+        when(sessionRepository.findById(501L)).thenReturn(Optional.of(session));
+        savedMessages.add(existingMessage(501L, MessageRole.PATIENT, 1));
+        savedMessages.add(existingMessage(501L, MessageRole.AI, 2));
+        InternalActorEnvelope actor = new InternalActorEnvelope(10L, "PATIENT", null, 100L, 100L, null,
+                "default");
+
+        List<PreConsultationMessageResponse> messages = service.listSessionMessages(501L, 100L, actor);
+
+        assertThat(messages).hasSize(2);
+        assertThat(messages.get(0).role()).isEqualTo(MessageRole.PATIENT);
+        assertThat(messages.get(0).content()).isEqualTo("历史用户消息");
+        assertThat(messages.get(1).role()).isEqualTo(MessageRole.AI);
+        assertThat(messages.get(1).content()).isEqualTo("历史 AI 消息");
+        verifyNoInteractions(aiClient, catalogClient);
+    }
+
+    @Test
+    void listSessionMessagesRejectsCrossPatientAccess() {
+        PreConsultationSession session = existingSession(501L, 100L, PreConsultationStatus.TRIAGE_READY);
+        when(sessionRepository.findById(501L)).thenReturn(Optional.of(session));
+        InternalActorEnvelope otherPatient = new InternalActorEnvelope(20L, "PATIENT", null, 200L, 200L, null,
+                "default");
+
+        assertThatThrownBy(() -> service.listSessionMessages(501L, 100L, otherPatient))
+                .isInstanceOf(BusinessException.class)
+                .extracting("errorCode")
+                .isEqualTo(ErrorCode.FORBIDDEN);
+        assertThatThrownBy(() -> service.listSessionMessages(501L, 200L, otherPatient))
+                .isInstanceOf(BusinessException.class)
+                .extracting("errorCode")
+                .isEqualTo(ErrorCode.FORBIDDEN);
+        assertThatThrownBy(() -> service.listSessionMessages(501L, 100L, null))
+                .isInstanceOf(BusinessException.class)
+                .extracting("errorCode")
+                .isEqualTo(ErrorCode.FORBIDDEN);
+        verifyNoInteractions(aiClient, catalogClient);
     }
 
     private void stubPatient(Long patientId) {

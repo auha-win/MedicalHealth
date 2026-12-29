@@ -11,11 +11,13 @@ import com.neusoft.cloudclinic.patient.dto.AiAgentTurnResponse;
 import com.neusoft.cloudclinic.patient.dto.BindPreConsultationRequest;
 import com.neusoft.cloudclinic.patient.dto.InternalDoctorInitialSummaryResponse;
 import com.neusoft.cloudclinic.patient.dto.InternalPatientSummaryResponse;
+import com.neusoft.cloudclinic.patient.dto.PreConsultationMessageResponse;
 import com.neusoft.cloudclinic.patient.dto.PreConsultationSessionResponse;
 import com.neusoft.cloudclinic.patient.dto.ValidatePreConsultationBindableResponse;
 import com.neusoft.cloudclinic.patient.security.ServiceTokenGuard;
 import io.jsonwebtoken.Claims;
 import jakarta.validation.Valid;
+import java.util.List;
 import org.springframework.http.HttpHeaders;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -97,6 +99,18 @@ public class InternalPatientController {
             @RequestParam Long patientId) {
         serviceTokenGuard.requireScope(authorization, "patient.summary.read", traceId);
         return Result.success(preConsultationApplicationService.validateBindable(sessionId, patientId));
+    }
+
+    @GetMapping("/pre-consultations/{sessionId}/messages")
+    public Result<List<PreConsultationMessageResponse>> listMessages(
+            @RequestHeader("Authorization") String authorization,
+            @RequestHeader(value = SecurityConstants.X_TRACE_ID, required = false) String traceId,
+            @RequestHeader HttpHeaders headers,
+            @PathVariable Long sessionId,
+            @RequestParam Long patientId) {
+        serviceTokenGuard.requireScope(authorization, "patient.summary.read", traceId);
+        InternalActorEnvelope actor = InternalActorHeaders.requireActor(headers);
+        return Result.success(preConsultationApplicationService.listSessionMessages(sessionId, patientId, actor));
     }
 
     @PostMapping("/pre-consultations/ai-turn")

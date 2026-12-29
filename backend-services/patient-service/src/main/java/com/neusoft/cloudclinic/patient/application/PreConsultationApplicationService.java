@@ -454,6 +454,37 @@ public class PreConsultationApplicationService {
     }
 
     /**
+     * Internal read-only transcript of one pre-consultation session, in turn order.
+     *
+     * <p>ai-service uses it to replay earlier patient/AI turns to the model on follow-up turns so
+     * that a supplementary answer (for example "无既往病史，未用药") is merged with the chief
+     * complaint given in an earlier turn instead of the model treating every turn as a brand-new
+     * conversation.</p>
+     */
+    @Transactional(readOnly = true)
+    public List<PreConsultationMessageResponse> listSessionMessages(Long sessionId, Long patientId,
+            InternalActorEnvelope actor) {
+        if (sessionId == null || patientId == null) {
+            throw new BusinessException(ErrorCode.VALIDATION_FAILED, "sessionId 与 patientId 不能为空");
+        }
+        if (actor == null) {
+            throw new BusinessException(ErrorCode.FORBIDDEN, "缺少内部操作人身份信封");
+        }
+        PreConsultationSession session = sessionRepository.findById(sessionId)
+                .orElseThrow(() -> new BusinessException(ErrorCode.NOT_FOUND));
+        if (session.getPatientId() == null || !session.getPatientId().equals(patientId)) {
+            throw new BusinessException(ErrorCode.FORBIDDEN, "pre-consultation session belongs to another patient");
+        }
+        requireSummaryAccess(session, actor);
+        String role = actor.role() == null ? null : actor.role().trim().toUpperCase(Locale.ROOT);
+        if ("ADMIN".equals(role) && actor.targetPatientId() != null
+                && !actor.targetPatientId().equals(session.getPatientId())) {
+            throw new BusinessException(ErrorCode.FORBIDDEN, "pre-consultation session belongs to another patient");
+        }
+        return loadMessages(sessionId);
+    }
+
+    /**
      * Pure-persistence AI agent turn recorder. This method must never call
      * {@link PreConsultationAiClient} (or the catalog client) and never reuses
      * {@link #appendMessage(CurrentUserInfo, Long, AppendPreConsultationMessageRequest)}.
@@ -579,9 +610,96 @@ public class PreConsultationApplicationService {
                 session.setStatus(PreConsultationStatus.TRIAGE_READY);
             }
         }
+        persistAgentTriageConclusion(session, request);
         sessionRepository.save(session);
         return new AiAgentTurnResponse(session.getId(), session.getSessionNo(), session.getPatientId(),
                 session.getStatus(), session.getConversationSummary(), loadMessages(session.getId()));
+    }
+
+    /**
+     * Persists the triage conclusion an AI agent turn reached, reusing the latest
+     * {@code triage_result} row of the session so the portal keeps one canonical recommendation
+     * (department, reason, urgency, doctors) after a reload instead of accumulating duplicates.
+     * Turns without a department recommendation leave any earlier conclusion untouched.
+     */
+    private void persistAgentTriageConclusion(PreConsultationSession session, AiAgentTurnRequest request) {
+        String departmentName = trimToNull(request.recommendedDepartmentName());
+        Long departmentId = request.recommendedDepartmentId();
+        if (departmentName == null && departmentId == null) {
+            return;
+        }
+        TriageUrgency urgency = parseTriageUrgency(request.triageUrgency());
+        AiCallStatus callStatus = parseAiCallStatus(request.aiCallStatus());
+        session.setRecommendedDepartmentId(departmentId);
+        session.setRecommendedDepartmentName(departmentName);
+        if (urgency != null) {
+            session.setUrgency(urgency);
+        }
+        if (callStatus != null) {
+            session.setAiCallStatus(callStatus);
+        }
+        TriageResult result = triageResultRepository.findFirstBySessionIdOrderByCreatedAtDesc(session.getId())
+                .orElseGet(() -> {
+                    TriageResult created = new TriageResult();
+                    created.setSessionId(session.getId());
+                    created.setPatientId(session.getPatientId());
+                    return created;
+                });
+        result.setDepartmentId(departmentId);
+        result.setDepartmentName(departmentName);
+        result.setRecommendationReason(trimToNull(request.recommendationReason()));
+        if (urgency != null) {
+            result.setUrgency(urgency);
+        }
+        result.setSummary(firstNonBlank(trimToNull(request.triageSummary()),
+                firstNonBlank(trimToNull(request.conversationSummary()), trimToNull(request.assistantMessage()))));
+        if (trimToNull(request.aiRecordId()) != null) {
+            result.setAiRecordId(request.aiRecordId().trim());
+        }
+        if (callStatus != null) {
+            result.setAiCallStatus(callStatus);
+        }
+        if (trimToNull(request.promptVersion()) != null) {
+            result.setPromptVersion(request.promptVersion().trim());
+        }
+        if (trimToNull(request.ragHitSummary()) != null) {
+            result.setRagHitSummary(request.ragHitSummary());
+        }
+        triageResultRepository.save(result);
+    }
+
+    private TriageUrgency parseTriageUrgency(String raw) {
+        String value = trimToNull(raw);
+        if (value == null) {
+            return null;
+        }
+        String upper = value.toUpperCase(Locale.ROOT);
+        for (TriageUrgency candidate : TriageUrgency.values()) {
+            if (candidate.name().equals(upper)) {
+                return candidate;
+            }
+        }
+        return switch (upper) {
+            case "低", "轻微", "LOW_RISK" -> TriageUrgency.LOW;
+            case "中", "一般", "MEDIUM_RISK" -> TriageUrgency.MEDIUM;
+            case "高", "严重", "HIGH_RISK" -> TriageUrgency.HIGH;
+            case "紧急", "危急", "危重", "EMERGENT" -> TriageUrgency.EMERGENCY;
+            default -> null;
+        };
+    }
+
+    private AiCallStatus parseAiCallStatus(String raw) {
+        String value = trimToNull(raw);
+        if (value == null) {
+            return null;
+        }
+        String upper = value.toUpperCase(Locale.ROOT);
+        for (AiCallStatus candidate : AiCallStatus.values()) {
+            if (candidate.name().equals(upper)) {
+                return candidate;
+            }
+        }
+        return null;
     }
 
     private void requireSummaryAccess(PreConsultationSession session, InternalActorEnvelope actor) {

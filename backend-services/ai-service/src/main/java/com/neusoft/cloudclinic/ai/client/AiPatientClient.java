@@ -49,6 +49,18 @@ public class AiPatientClient extends AiDownstreamClient {
         return toObject(data, AiAgentTurn.class);
     }
 
+    public List<TurnMessage> listPreConsultationMessages(Long sessionId, Long patientId,
+            InternalActorEnvelope actor, String traceId) {
+        if (sessionId == null || patientId == null) {
+            return List.of();
+        }
+        Map<String, Object> query = new LinkedHashMap<>();
+        query.put("patientId", patientId);
+        JsonNode data = data(get(uri("/api/internal/patient/pre-consultations/" + sessionId + "/messages", query),
+                "patient.summary.read", actor, traceId));
+        return toList(data, TurnMessage.class);
+    }
+
     public VisitPreConsultationSummary getVisitPreConsultationSummary(Long visitCaseId,
             InternalActorEnvelope actor, String traceId) {
         JsonNode data = data(get("/api/internal/patient/pre-consultations/visit-cases/" + visitCaseId
@@ -72,7 +84,19 @@ public class AiPatientClient extends AiDownstreamClient {
     public record AiAgentTurnRequest(InternalActorEnvelope actor, Long sessionId, String chiefComplaint,
             String symptomDescription, String medicalHistory, String visitPurpose, String userMessage,
             String assistantMessage, String conversationSummary, String triageSummary, String promptVersion,
-            String aiRecordId, String ragHitSummary) {
+            String aiRecordId, String ragHitSummary, Long recommendedDepartmentId,
+            String recommendedDepartmentName, String recommendationReason, String triageUrgency,
+            String aiCallStatus) {
+
+        /** Backwards-compatible constructor for callers that carry no triage conclusion. */
+        public AiAgentTurnRequest(InternalActorEnvelope actor, Long sessionId, String chiefComplaint,
+                String symptomDescription, String medicalHistory, String visitPurpose, String userMessage,
+                String assistantMessage, String conversationSummary, String triageSummary, String promptVersion,
+                String aiRecordId, String ragHitSummary) {
+            this(actor, sessionId, chiefComplaint, symptomDescription, medicalHistory, visitPurpose, userMessage,
+                    assistantMessage, conversationSummary, triageSummary, promptVersion, aiRecordId, ragHitSummary,
+                    null, null, null, null, null);
+        }
     }
 
     /** Mirrors {@code AiAgentTurnResponse}. */

@@ -21,6 +21,8 @@ import java.util.function.Consumer;
 import org.springframework.aop.support.AopUtils;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.messages.SystemMessage;
+import org.springframework.ai.chat.messages.UserMessage;
 import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.model.tool.DefaultToolCallingManager;
@@ -182,31 +184,63 @@ public class DeepSeekSpringAiModelAdapter implements AiModelAdapter {
     }
 
     private Prompt prompt(AiModelRequest request) {
-        return new Prompt(promptText(request));
+        return splitPrompt(systemPromptText(request), promptContextText(request));
     }
 
     private Prompt promptForTools(AiModelRequest request) {
-        return new Prompt(promptTextForTools(request));
+        return splitPrompt(systemPromptTextForTools(request), promptContextText(request));
     }
 
-    private String promptText(AiModelRequest request) {
+    /**
+     * Instructions go into a real system message and only the patient input / RAG snapshot stays
+     * in the user message. Previously everything was glued into one user message, which diluted
+     * instruction following and made the model treat the rubric as part of the patient's text.
+     */
+    private Prompt splitPrompt(String systemText, String userText) {
+        return new Prompt(List.of(new SystemMessage(systemText), new UserMessage(userText)));
+    }
+
+    private String systemPromptText(AiModelRequest request) {
         String renderedPrompt = springAiBoundary.renderPrompt(request.promptTemplate(), request.input());
         return renderedPrompt + "\n\n"
                 + "请只返回一个 JSON object，不要 Markdown，不要代码块。"
                 + "JSON 字段必须贴合场景 " + request.scenario().name() + "。"
-                + promptContextText(request);
+                + contractText(request);
     }
 
-    private String promptTextForTools(AiModelRequest request) {
+    private String systemPromptTextForTools(AiModelRequest request) {
         String renderedPrompt = springAiBoundary.renderPrompt(request.promptTemplate(), request.input());
         return renderedPrompt + "\n\n"
                 + "请根据场景 " + request.scenario().name()
                 + " 的需要调用可用工具完成业务操作。不得虚构工具返回结果；"
                 + "涉及写入或确认的动作必须以工具执行结果为准，并向用户明确说明需要确认的动作。"
-                + promptContextText(request);
+                + contractText(request);
+    }
+
+    /**
+     * Agents whose caller supplies a structured output contract (for example the triage agent)
+     * get it appended to the final round prompt; without it the tool-calling prompt never tells
+     * the model which JSON fields the backend reads, so the model answers in free text and every
+     * structured field (recommended departments, follow-up questions, extracted facts) is lost.
+     */
+    private String contractText(AiModelRequest request) {
+        String contract = request.responseContract();
+        if (contract == null || contract.isBlank()) {
+            return "";
+        }
+        return "\n\n最终回答格式要求（工具调用结束后的最终答复也必须遵守，且只返回一个 JSON object）：\n"
+                + contract.trim();
     }
 
     private String promptContextText(AiModelRequest request) {
+        if (request.scenario() == AiScenario.TRIAGE_AGENT) {
+            // 导诊回复直接展示给患者：知识片段只作为内部判断依据，不能被原文粘贴或输出
+            // “以上知识库依据摘要”段落；命中记录由后端 ragHitSummary / ragHits 单独审计。
+            return "输入快照如下：" + safeJson(request.input()) + "\n"
+                    + "知识库 RAG 上下文如下（仅供你内部参考，严禁在 reply 中引用原文、列出知识片段或输出"
+                    + "“知识库依据摘要/命中”等段落）。若 hit=true，结合与患者描述相关的知识片段判断；"
+                    + "若 hit=false，不得伪造依据：" + safeJson(request.ragContext());
+        }
         return "输入快照如下：" + safeJson(request.input()) + "\n"
                 + "知识库 RAG 上下文如下。若 hit=true，回答必须结合 hits 中的知识片段，并在结果中保留依据摘要；"
                 + "若 hit=false，则说明未命中知识库，不得伪造依据：" + safeJson(request.ragContext());
@@ -372,11 +406,32 @@ public class DeepSeekSpringAiModelAdapter implements AiModelAdapter {
         try {
             return objectMapper.readValue(normalized, MAP_TYPE);
         } catch (JsonProcessingException e) {
+            Map<String, Object> embedded = parseEmbeddedJsonObject(normalized);
+            if (embedded != null) {
+                return embedded;
+            }
             Map<String, Object> parsedTextResult = new LinkedHashMap<>();
             parsedTextResult.put("summary", normalized);
             parsedTextResult.put("rawText", normalized);
             parsedTextResult.put("parseWarning", "MODEL_RETURNED_NON_JSON");
             return parsedTextResult;
+        }
+    }
+
+    /**
+     * Tolerates a model that wraps the JSON object in prose (for example "好的，结果如下：{...}").
+     * Only the outermost brace pair is attempted so partial fragments never silently succeed.
+     */
+    private Map<String, Object> parseEmbeddedJsonObject(String content) {
+        int start = content.indexOf('{');
+        int end = content.lastIndexOf('}');
+        if (start < 0 || end <= start) {
+            return null;
+        }
+        try {
+            return objectMapper.readValue(content.substring(start, end + 1), MAP_TYPE);
+        } catch (JsonProcessingException ex) {
+            return null;
         }
     }
 

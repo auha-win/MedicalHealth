@@ -91,8 +91,20 @@ public class AiAgentRecordSupport {
                         "active prompt template not found for scenario " + scenario.name()));
     }
 
-    public AiInteractionRecord createRecord(AiAgentRecordDraft draft) {
-        if (draft == null) {
+    /**
+     * Earlier interaction records of one business object (for triage chat: one pre-consultation
+     * session) in chronological order. Used to carry previously extracted facts across turns.
+     */
+    public List<AiInteractionRecord> listRecordsByBusiness(AiScenario scenario, String businessType,
+            String businessId) {
+        if (scenario == null || businessType == null || businessId == null || businessId.isBlank()) {
+            return List.of();
+        }
+        return recordRepository.findByScenarioAndBusinessTypeAndBusinessIdOrderByIdAsc(scenario, businessType,
+                businessId);
+    }
+
+    public AiInteractionRecord createRecord(AiAgentRecordDraft draft) {        if (draft == null) {
             throw new BusinessException(ErrorCode.VALIDATION_FAILED, "agent record draft is required");
         }
         AiInteractionRecord record = new AiInteractionRecord();
