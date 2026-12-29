@@ -257,6 +257,99 @@ describe("P0-5 3D builder per-floor / per-shell transparency isolation", () => {
   });
 });
 
+describe("first-person storey isolation and immersive collision", () => {
+  it("shows door signs and ceilings only on the active first-person floor", () => {
+    const built = buildHospital3DModel("PATIENT");
+    try {
+      built.updateExplode(1.0, 1, 0.78, true);
+
+      const doorSigns = new Map<number, THREE.Object3D[]>();
+      const ceilings = new Map<number, THREE.Object3D[]>();
+      const labels = new Map<number, THREE.Object3D[]>();
+      for (const [floor, group] of built.floorGroups.entries()) {
+        const doors: THREE.Object3D[] = [];
+        const ceils: THREE.Object3D[] = [];
+        const roomLabels: THREE.Object3D[] = [];
+        group.traverse((obj) => {
+          if (obj.userData?.isDoorSign) doors.push(obj);
+          if (obj.userData?.isCeiling) ceils.push(obj);
+          if (obj.userData?.isLabel) roomLabels.push(obj);
+        });
+        doorSigns.set(floor, doors);
+        ceilings.set(floor, ceils);
+        labels.set(floor, roomLabels);
+      }
+
+      expect(doorSigns.get(1)!.length).toBeGreaterThan(0);
+      expect(doorSigns.get(1)!.every((door) => door.visible)).toBe(true);
+      for (const upperFloor of [2, 3]) {
+        expect(doorSigns.get(upperFloor)!.length).toBeGreaterThan(0);
+        expect(doorSigns.get(upperFloor)!.some((door) => door.visible)).toBe(false);
+        expect(ceilings.get(upperFloor)!.some((ceiling) => ceiling.visible)).toBe(false);
+      }
+      expect(ceilings.get(1)!.some((ceiling) => ceiling.visible)).toBe(true);
+      expect(labels.get(1)!.some((label) => label.visible)).toBe(false);
+
+      // Door signs are real world signage: walls and floor slabs must occlude
+      // them. Otherwise neighbouring rooms leak signs through partitions.
+      for (const doors of doorSigns.values()) {
+        for (const door of doors) {
+          const material = (door as THREE.Sprite).material as THREE.SpriteMaterial;
+          expect(material.depthTest).toBe(true);
+        }
+      }
+
+      // Climbing to 2F moves the signage along with the patient.
+      built.updateExplode(1.0, 2, 0.78, true);
+      expect(doorSigns.get(1)!.some((door) => door.visible)).toBe(false);
+      expect(doorSigns.get(2)!.every((door) => door.visible)).toBe(true);
+      expect(ceilings.get(3)!.some((ceiling) => ceiling.visible)).toBe(false);
+    } finally {
+      expect(() => built.dispose()).not.toThrow();
+    }
+  });
+
+  it("registers lift shafts, balustrades and furniture as first-person colliders", () => {
+    const built = buildHospital3DModel("PATIENT");
+    try {
+      const floorTwoRails = built.colliders.filter(
+        (collider) =>
+          collider.floor === 2 &&
+          collider.maxY === 1.15 &&
+          Math.abs(collider.minX) > 9 &&
+          Math.abs(collider.maxX) < 10
+      );
+      // The old continuous 22m balustrade sealed off the atrium. The two rails
+      // now leave a doorway on the east-west walking spine at z = 4.
+      expect(floorTwoRails.length).toBe(4);
+      expect(floorTwoRails.every((rail) => rail.minZ > 4 || rail.maxZ < 4)).toBe(true);
+
+      const eastShaft = built.colliders.find(
+        (collider) =>
+          collider.floor === 1 &&
+          collider.minX === 12.85 &&
+          collider.maxX === 17.15 &&
+          collider.minZ === 1.85 &&
+          collider.maxZ === 6.15
+      );
+      expect(eastShaft, "east lift shaft collider on 1F").toBeDefined();
+
+      // Service counter in f1_register: roughly 11.8m wide at z ~= 9.4.
+      const registerCounter = built.colliders.find(
+        (collider) =>
+          collider.floor === 1 &&
+          collider.minX < 22 &&
+          collider.maxX > 31 &&
+          collider.minZ < 9.5 &&
+          collider.maxZ > 9
+      );
+      expect(registerCounter, "1F register counter collider").toBeDefined();
+    } finally {
+      expect(() => built.dispose()).not.toThrow();
+    }
+  });
+});
+
 describe("P0-3 pure navigation plan mapping", () => {
   it("resolves the unmapped department seed to f1_register while keeping dept_unmapped identity", () => {
     const journey = makeJourney(

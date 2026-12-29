@@ -171,6 +171,7 @@ import {
 } from "./pumchModel";
 import type { QueueState, ScheduledTaskItem } from "./pathfinding";
 import { buildCorridorWaypoints, type RouteWaypoint } from "./corridorRouting";
+import { resolveChaseCamera, resolveFirstPersonPosition } from "./firstPersonCollision";
 import { buildHospital3DModel, type BuiltHospitalScene } from "./threeHospitalBuilder";
 
 const props = withDefaults(
@@ -1374,37 +1375,24 @@ onMounted(() => {
       velZ += (desiredVz - velZ) * velBlend;
 
       const bounds = floorBounds(fpState.floor);
-      let nextX = Math.max(bounds.minX, Math.min(bounds.maxX, fpState.x + velX * dt));
-      let nextZ = Math.max(bounds.minZ, Math.min(bounds.maxZ, fpState.z + velZ * dt));
+      let nextX = fpState.x + velX * dt;
+      let nextZ = fpState.z + velZ * dt;
 
-      // Wall-sliding AABB collision on current floor (bypassed while on escalator incline)
+      // Wall / furniture / glass-rail / lift-shaft collision with multi-pass
+      // corner resolution (bypassed while on the escalator incline).
       if (built && !activeEscalator) {
-        for (const col of built.colliders) {
-          if (col.floor !== fpState.floor) continue;
-          const closestX = Math.max(col.minX, Math.min(nextX, col.maxX));
-          const closestZ = Math.max(col.minZ, Math.min(nextZ, col.maxZ));
-          const dx = nextX - closestX;
-          const dz = nextZ - closestZ;
-          const distSq = dx * dx + dz * dz;
-          if (distSq < PLAYER_RADIUS * PLAYER_RADIUS) {
-            if (distSq > 0.00001) {
-              const dist = Math.sqrt(distSq);
-              const push = PLAYER_RADIUS - dist;
-              nextX += (dx / dist) * push;
-              nextZ += (dz / dist) * push;
-            } else {
-              const penLeft = Math.abs(nextX - col.minX);
-              const penRight = Math.abs(col.maxX - nextX);
-              const penTop = Math.abs(nextZ - col.minZ);
-              const penBot = Math.abs(col.maxZ - nextZ);
-              const minPen = Math.min(penLeft, penRight, penTop, penBot);
-              if (minPen === penLeft) nextX = col.minX - PLAYER_RADIUS;
-              else if (minPen === penRight) nextX = col.maxX + PLAYER_RADIUS;
-              else if (minPen === penTop) nextZ = col.minZ - PLAYER_RADIUS;
-              else nextZ = col.maxZ + PLAYER_RADIUS;
-            }
-          }
-        }
+        const resolved = resolveFirstPersonPosition(
+          { x: nextX, z: nextZ },
+          fpState.floor,
+          built.colliders,
+          PLAYER_RADIUS,
+          bounds
+        );
+        nextX = resolved.x;
+        nextZ = resolved.z;
+      } else {
+        nextX = Math.max(bounds.minX, Math.min(bounds.maxX, nextX));
+        nextZ = Math.max(bounds.minZ, Math.min(bounds.maxZ, nextZ));
       }
 
       fpState.x = nextX;
@@ -1573,7 +1561,16 @@ onMounted(() => {
           const dirLen = Math.hypot(dirX, dirZ);
           const fx = dirLen > 0.35 ? dirX / dirLen : Math.sin(p.heading);
           const fz = dirLen > 0.35 ? dirZ / dirLen : Math.cos(p.heading);
-          desiredCamPos.set(p.x - fx * 0.65, p.y + 1.76 + bob, p.z - fz * 0.65);
+          // Collapse the 0.65m trailing arm before it enters a wall corner, so
+          // auto-walk never clips the camera through partitions or door frames.
+          const chase = resolveChaseCamera(
+            { x: p.x, z: p.z },
+            { x: p.x - fx * 0.65, z: p.z - fz * 0.65 },
+            p.floor,
+            built?.colliders ?? [],
+            { padding: 0.28, minObstacleHeight: 1.5 }
+          );
+          desiredCamPos.set(chase.x, p.y + 1.76 + bob, chase.z);
           desiredTarget.set(p.x + fx * 10, p.y + 1.58 + (ahead.y - p.y) * 0.35, p.z + fz * 10);
           const posAlpha = 1 - Math.exp(-5.5 * dt);
           const lookAlpha = 1 - Math.exp(-4.2 * dt);

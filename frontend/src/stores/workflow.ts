@@ -891,52 +891,73 @@ export const useWorkflowStore = defineStore("workflow", {
       if (!session) return;
       this.patientPreConsultation = session;
       const triageResult = session.triageResult || {};
-      const fallbackTriage = {
-        sessionId: session.sessionId,
-        departmentId: session.recommendedDepartmentId,
-        departmentName: session.recommendedDepartmentName,
-        reason: session.conversationSummary,
-        summary: session.conversationSummary,
-        urgency: session.urgency,
-        aiStatus: session.aiCallStatus,
+      // conversationSummary 是内部记录摘要（"患者主诉：…；AI 导诊回复：…"），包含追问原文
+      // 与知识库片段，不能当作患者看到的分诊结论；只采用真正的分诊结果字段。
+      const recommendedDoctors = Array.isArray(triageResult.recommendedDoctors) && triageResult.recommendedDoctors.length
+        ? triageResult.recommendedDoctors
+        : session.recommendedDoctorName
+          ? [{
+              doctorProfileId: session.recommendedDoctorProfileId,
+              staffId: session.recommendedDoctorStaffId,
+              doctorName: session.recommendedDoctorName,
+              title: session.recommendedDoctorTitle,
+              canRegister: true
+            }]
+          : [];
+      this.triage = {
+        sessionId: triageResult.sessionId || session.sessionId,
+        departmentId: triageResult.departmentId ?? session.recommendedDepartmentId,
+        departmentName: triageResult.departmentName || session.recommendedDepartmentName || "",
+        reason: triageResult.reason || "",
+        summary: triageResult.summary || "",
+        urgency: triageResult.urgency || session.urgency,
+        aiStatus: triageResult.aiCallStatus || session.aiCallStatus,
         status: session.status,
         promptVersion: session.promptVersion,
-        ragHitSummary: session.ragHitSummary,
-        recommendedDoctors: session.recommendedDoctorName ? [{
-          doctorProfileId: session.recommendedDoctorProfileId,
-          staffId: session.recommendedDoctorStaffId,
-          doctorName: session.recommendedDoctorName,
-          title: session.recommendedDoctorTitle,
-          canRegister: true
-        }] : []
-      };
-      this.triage = {
-        ...fallbackTriage,
-        ...triageResult,
-        sessionId: triageResult.sessionId || session.sessionId,
-        status: session.status,
-        aiStatus: triageResult.aiCallStatus || session.aiCallStatus,
         ragHitSummary: triageResult.ragHitSummary || session.ragHitSummary,
-        recommendedDoctors: triageResult.recommendedDoctors?.length
-          ? triageResult.recommendedDoctors
-          : fallbackTriage.recommendedDoctors
+        recommendedDoctors
       };
       const messages = Array.isArray(session.messages) ? session.messages : [];
       const latestAiMessage = [...messages].reverse().find((message) => message?.role === "AI" && message?.content);
-      this.patientStreamText = triageDisplayText(
-        latestAiMessage?.content
-          || session.conversationSummary
-          || triageResult.summary
-          || triageResult.reason
-          || this.patientStreamText,
-        {
-          chiefComplaint: session.chiefComplaint || triageResult.chiefComplaint,
-          symptomDescription: session.symptomDescription,
-          medicalHistory: session.medicalHistory,
-          visitPurpose: session.visitPurpose
-        }
-      );
+      this.patientStreamText = latestAiMessage?.content || "";
       this.patientStreamStatus = this.triage.aiStatus || this.patientStreamStatus;
+    },
+    /**
+     * Applies an AI agent chat turn's recommendation to the portal triage view right away so the
+     * result card and 3D navigation react without a full refresh. The persisted triage_result
+     * (written by patient-service) stays the source of truth after reload.
+     */
+    applyAgentTriage(payload: {
+      sessionId?: number | null;
+      departmentId?: number | null;
+      departmentName?: string;
+      reason?: string;
+      summary?: string;
+      urgency?: string | null;
+      aiStatus?: string | null;
+    }) {
+      if (!payload || !payload.departmentName) return;
+      const previous = this.triage || {};
+      const sameDepartment = String(previous.departmentName || "") === String(payload.departmentName);
+      this.triage = {
+        ...previous,
+        sessionId: payload.sessionId ?? previous.sessionId,
+        departmentId: payload.departmentId ?? previous.departmentId ?? null,
+        departmentName: payload.departmentName,
+        reason: payload.reason || payload.summary || previous.reason || "",
+        summary: payload.summary || previous.summary || "",
+        urgency: payload.urgency || previous.urgency || "",
+        aiStatus: payload.aiStatus || previous.aiStatus || "",
+        recommendedDoctors: sameDepartment && Array.isArray(previous.recommendedDoctors)
+          ? previous.recommendedDoctors
+          : []
+      };
+    },
+    /** 患者点击“开启新问诊”：清空上一次 AI 推荐结论，避免旧科室继续挂在结果卡和 3D 导航上。 */
+    clearAgentTriage() {
+      this.triage = undefined;
+      this.triageFallbackNotice = "";
+      this.patientStreamText = "";
     },
     async refreshPatientPreConsultation() {
       if (!this.patientToken) return;

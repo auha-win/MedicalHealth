@@ -1,0 +1,46 @@
+.clinselect-popper.el-select__popper {
+  border-radius: 16px !important;
+  border: 1px solid rgba(12, 87, 80, 0.1);
+  box-shadow: 0 24px 60px rgba(12, 24, 30, 0.14), 0 2px 8px rgba(12, 24, 30, 0.06) !important;
+  padding: 6px !important;
+  background: #ffffff !important;
+}
+
+.clinselect-popper .el-select-dropdown__item {
+  border-radius: 10px;
+  margin: 2px 0;
+  color: #2a3a40;
+  font-weight: 500;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.clinselect-popper .el-select-dropdown__item.hover,
+.clinselect-popper .el-select-dropdown__item:hover {
+  background: rgba(12, 87, 80, 0.06);
+  color: #0c5750;
+}
+
+.clinselect-popper .el-select-dropdown__item.selected {
+  color: #0c5750;
+  font-weight: 700;
+  background: rgba(12, 87, 80, 0.08);
+}
+
+.clinselect-popper .el-select-dropdown__item.selected.hover,
+.clinselect-popper .el-select-dropdown__item.selected:hover {
+  background: rgba(12, 87, 80, 0.12);
+}
+
+.clinselect-popper .el-select-dropdown__item.is-disabled {
+  color: #b7b7bd;
+}
+
+.clinselect-popper .el-popper__arrow::before {
+  display: none;
+}
+
+.clinselect-popper .el-select-dropdown__empty {
+  padding: 14px;
+  color: var(--ink-2);
+  font-size: var(--fs-base);
+}

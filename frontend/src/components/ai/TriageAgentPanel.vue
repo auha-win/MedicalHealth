@@ -1,17 +1,16 @@
 <template>
   <section class="agent-panel triage-agent-panel">
     <div class="agent-head">
-      <div>
-        <div class="agent-title-row">
-          <h3>AI 智能导诊助手</h3>
-          <el-tag size="small" type="primary" effect="light">多轮问诊 · 智能推荐挂号</el-tag>
-          <el-tag v-if="sessionId" size="small" type="info" effect="plain">会话 #{{ sessionId }}</el-tag>
-        </div>
-        <p class="agent-sub">
-          智能收集您的症状与既往史，自动匹配对症科室与出诊排班，经您确认后一键完成预约挂号。
-        </p>
+      <div class="agent-title-row">
+        <h3>AI 智能导诊助手</h3>
+        <el-tag size="small" type="primary" effect="light">多轮问诊 · 智能推荐挂号</el-tag>
       </div>
-      <el-button size="small" plain :disabled="loading" @click="resetConversation">开启新问诊</el-button>
+      <el-button class="new-consult-btn" size="small" plain :disabled="loading" @click="resetConversation">
+        开启新问诊
+      </el-button>
+      <p class="agent-sub">
+        智能收集您的症状与既往史，自动匹配对症科室与出诊排班，经您确认后一键完成预约挂号。
+      </p>
     </div>
 
     <div class="chat-history">
@@ -90,7 +89,7 @@
     </div>
 
     <div v-if="availableSchedules.length" class="section-block">
-      <div class="section-label">出诊医生与可挂号排班（点击选择，由 AI 生成待确认挂号动作）</div>
+      <div class="section-label">出诊医生与可挂号排班（点击选择号源）</div>
       <div class="schedule-grid">
         <div
           v-for="s in availableSchedules"
@@ -138,6 +137,7 @@
     />
 
     <AiToolTracePanel
+      v-if="showTrace"
       :tool-calls="lastToolCalls"
       :mode="lastMode"
       :record-id="lastRecordId"
@@ -147,18 +147,24 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 import { ElMessage, ElMessageBox } from "element-plus";
-import { aiAgentApi } from "../../api/services";
+import { aiAgentApi, patientApi } from "../../api/services";
 import type { AiAgentResponse, AiPendingActionView, ToolCallTrace } from "../../types";
 import AiToolTracePanel from "../common/AiToolTracePanel.vue";
 
 const props = defineProps<{
   token?: string;
+  /** 仅用于开发/演示排查，患者端默认不展示 Tool Calling 执行轨迹。 */
+  showTrace?: boolean;
 }>();
 
 const emit = defineEmits<{
   (e: "registered", payload: Record<string, any>): void;
+  /** 本轮或恢复的会话给出了推荐科室时通知外层刷新分诊结论与 3D 导航。 */
+  (e: "triage-updated", payload: Record<string, any>): void;
+  /** 患者点击“开启新问诊”后通知外层清空上一次的分诊结论与 3D 导航科室。 */
+  (e: "triage-reset"): void;
 }>();
 
 interface ChatItem {
@@ -180,6 +186,9 @@ const lastToolCalls = ref<ToolCallTrace[]>([]);
 const lastMode = ref("SPRING_AI");
 const lastRecordId = ref<number | null>(null);
 const registrationResult = ref<Record<string, any> | null>(null);
+
+/** 点击“开启新问诊”后记录被放弃的会话号，刷新页面也不再恢复这段旧对话。 */
+const TRIAGE_RESET_SKIP_KEY = "cloudclinic:triage-reset-skip-session";
 
 const structured = computed<Record<string, any>>(() => lastResponse.value?.structuredData || {});
 
@@ -212,6 +221,9 @@ const extractedEntries = computed(() => {
   if (Array.isArray(info.accompanyingSymptoms) && info.accompanyingSymptoms.length) {
     map.push({ label: "伴随症状", value: info.accompanyingSymptoms.join("、") });
   }
+  if (info.medicalHistory) map.push({ label: "既往史", value: String(info.medicalHistory) });
+  if (info.allergyHistory) map.push({ label: "过敏史", value: String(info.allergyHistory) });
+  if (info.medication) map.push({ label: "用药情况", value: String(info.medication) });
   return map;
 });
 
@@ -262,10 +274,20 @@ function formatSlot(slot?: string) {
 }
 
 function applyQuickQuestion(q: string) {
-  inputMessage.value = inputMessage.value ? `${inputMessage.value}；${q}` : q;
+  // 追问提示只能作为回答的引导，不能把问题本身当成患者消息发出去
+  const prefix = `关于“${q}”：`;
+  inputMessage.value = inputMessage.value.includes(prefix) ? inputMessage.value : prefix;
 }
 
 function resetConversation() {
+  conversationTouched = true;
+  if (sessionId.value) {
+    try {
+      sessionStorage.setItem(TRIAGE_RESET_SKIP_KEY, String(sessionId.value));
+    } catch {
+      // 隐私模式禁用 storage 时仅本次页面内不再恢复
+    }
+  }
   sessionId.value = null;
   inputMessage.value = "";
   medicalHistory.value = "";
@@ -276,11 +298,102 @@ function resetConversation() {
   lastToolCalls.value = [];
   lastRecordId.value = null;
   registrationResult.value = null;
+  // 旧推荐结论不能继续留在下方“分诊建议”卡和 3D 导航里
+  emit("triage-reset");
 }
+
+/** 本轮模型给出推荐科室时，立即把结论同步给外层（结果卡、3D 导航）。 */
+function emitAgentTriage(res: AiAgentResponse) {
+  const structuredData: Record<string, any> = res.structuredData || {};
+  const list = Array.isArray(structuredData.recommendedDepartments)
+    ? structuredData.recommendedDepartments
+    : [];
+  const primary = list.find((item: any) => item && String(item.departmentName || item.name || "").trim());
+  if (!primary) return;
+  const extracted = structuredData.extractedInfo || {};
+  emit("triage-updated", {
+    sessionId: sessionId.value,
+    departmentId: primary.departmentId ?? primary.id ?? null,
+    departmentName: String(primary.departmentName || primary.name).trim(),
+    reason: primary.reason || "",
+    summary: res.reply || "",
+    urgency: extracted.urgencyLevel || "",
+    aiStatus: res.mode === "DEGRADED" ? "DEGRADED" : "SUCCEEDED",
+    recommendedDoctors: [],
+    restored: false
+  });
+}
+
+let restoreToken: string | null = null;
+let conversationTouched = false;
+
+/**
+ * 刷新页面或切换标签后恢复最近一次预问诊会话：聊天记录、推荐科室都从后端会话读回，
+ * 否则服务端已记住上下文、页面却是空白，患者会重复描述或看不懂为什么 AI 知道旧信息。
+ */
+async function restoreLatestSession() {
+  const token = props.token;
+  if (!token || restoreToken === token) return;
+  restoreToken = token;
+  if (conversationTouched) return;
+  try {
+    const info = await patientApi.info(token);
+    const recentId = info?.recentPreConsultation?.sessionId;
+    if (!recentId || conversationTouched || messages.value.length) return;
+    const skippedId = Number(sessionStorage.getItem(TRIAGE_RESET_SKIP_KEY) || 0);
+    if (skippedId && Number(recentId) === skippedId) return;
+    const session = await patientApi.preConsultation(recentId, token);
+    if (conversationTouched || messages.value.length) return;
+    applyRestoredSession(session);
+  } catch {
+    // 历史会话恢复失败不阻断新的问诊
+  }
+}
+
+function applyRestoredSession(session: any) {
+  if (!session) return;
+  const sid = Number(session.sessionId ?? session.id);
+  if (Number.isFinite(sid) && sid > 0) sessionId.value = sid;
+  const list = Array.isArray(session.messages) ? session.messages : [];
+  const restored: ChatItem[] = [];
+  for (const item of list) {
+    const role = String(item?.role || "").toUpperCase();
+    const content = String(item?.content || "").trim();
+    if (!content) continue;
+    if (role === "PATIENT") restored.push({ role: "user", text: content });
+    else if (role === "AI") restored.push({ role: "assistant", text: content });
+  }
+  if (restored.length) messages.value = restored;
+  if (session.medicalHistory) medicalHistory.value = String(session.medicalHistory);
+  const triage = session.triageResult;
+  const departmentName = String(triage?.departmentName || session.recommendedDepartmentName || "").trim();
+  if (departmentName) {
+    emit("triage-updated", {
+      sessionId: sessionId.value,
+      departmentId: triage?.departmentId ?? session.recommendedDepartmentId ?? null,
+      departmentName,
+      reason: triage?.reason || "",
+      summary: triage?.summary || "",
+      urgency: triage?.urgency || session.urgency || "",
+      aiStatus: triage?.aiCallStatus || session.aiCallStatus || "",
+      recommendedDoctors: Array.isArray(triage?.recommendedDoctors) ? triage.recommendedDoctors : [],
+      restored: true
+    });
+  }
+}
+
+watch(
+  () => props.token,
+  (token) => {
+    if (token) void restoreLatestSession();
+  },
+  { immediate: true }
+);
 
 async function sendChat(overrideScheduleId?: number) {
   const text = inputMessage.value.trim() || (overrideScheduleId ? `我选择排班 #${overrideScheduleId} 进行挂号` : "");
   if (!text) return;
+  conversationTouched = true;
   loading.value = true;
   registrationResult.value = null;
   try {
@@ -308,6 +421,7 @@ async function sendChat(overrideScheduleId?: number) {
       text: res.reply || "已为您完成分诊分析与出诊排班查询。",
       stage: res.stage
     });
+    emitAgentTriage(res);
   } catch (error: any) {
     ElMessage.error(error?.message || "AI 导诊请求失败");
   } finally {
@@ -326,8 +440,8 @@ async function confirmRegistration() {
   if (!pendingAction.value) return;
   try {
     await ElMessageBox.confirm(
-      `确认执行以下 AI Tool Calling 挂号操作？\n${pendingAction.value.payloadSummary}`,
-      "确认 AI 挂号",
+      `请确认以下挂号信息：\n${pendingAction.value.payloadSummary}`,
+      "确认挂号",
       { type: "warning", confirmButtonText: "确认挂号", cancelButtonText: "取消" }
     );
   } catch {
@@ -363,251 +477,4 @@ async function confirmRegistration() {
 }
 </script>
 
-<style scoped>
-.bubble-markdown {
-  white-space: normal !important;
-  line-height: 1.6;
-}
-.bubble-markdown :deep(p) {
-  margin: 0 0 6px;
-}
-.bubble-markdown :deep(p:last-child) {
-  margin-bottom: 0;
-}
-.bubble-markdown :deep(ul) {
-  margin: 4px 0 6px;
-  padding-left: 18px;
-}
-.bubble-markdown :deep(li) {
-  margin: 2px 0;
-}
-.agent-panel {
-  border: 1px solid #d9e6f5;
-  border-radius: 14px;
-  padding: 16px;
-  background: #ffffff;
-  margin-bottom: 16px;
-}
-
-.agent-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.agent-title-row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.agent-title-row h3 {
-  margin: 0;
-  font-size: 16px;
-  color: #162b40;
-}
-
-.agent-sub {
-  margin: 4px 0 0;
-  font-size: 12.5px;
-  color: #5b7083;
-}
-
-.chat-history {
-  max-height: 260px;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 12px;
-  border-radius: 10px;
-  background: #f6f9fc;
-  border: 1px solid #e6eef7;
-  margin-bottom: 10px;
-}
-
-.chat-empty {
-  color: #6b7c93;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.chat-bubble {
-  padding: 10px 12px;
-  border-radius: 10px;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.chat-bubble.user {
-  align-self: flex-end;
-  max-width: 85%;
-  background: #e6f2ff;
-  color: #102a43;
-}
-
-.chat-bubble.assistant {
-  align-self: flex-start;
-  max-width: 92%;
-  background: #ffffff;
-  border: 1px solid #e1ebf5;
-  color: #1f2937;
-}
-
-.bubble-meta {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 4px;
-  font-size: 12px;
-  color: #486581;
-}
-
-.stage-chip {
-  padding: 1px 6px;
-  border-radius: 999px;
-  background: #edf5ff;
-  color: #1d4ed8;
-  font-size: 11px;
-}
-
-.bubble-text {
-  white-space: pre-wrap;
-}
-
-.followup-row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 10px;
-  font-size: 12px;
-}
-
-.followup-label {
-  color: #5b7083;
-}
-
-.followup-chip {
-  cursor: pointer;
-}
-
-.chat-input-box {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.chat-input-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.info-strip {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 12px;
-  font-size: 12.5px;
-  color: #334e68;
-}
-
-.section-block {
-  margin-top: 14px;
-}
-
-.section-label {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: #334e68;
-  margin-bottom: 8px;
-}
-
-.dept-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.schedule-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 10px;
-}
-
-.schedule-card {
-  padding: 12px;
-  border-radius: 10px;
-  border: 1px solid #d9e6f5;
-  background: #fbfdff;
-  cursor: pointer;
-  transition: border-color 0.15s, box-shadow 0.15s;
-}
-
-.schedule-card:hover,
-.schedule-card.active {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
-}
-
-.schedule-top,
-.schedule-meta,
-.schedule-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.schedule-meta {
-  margin-top: 6px;
-  font-size: 12px;
-  color: #5b7083;
-}
-
-.schedule-bottom {
-  margin-top: 8px;
-}
-
-.fee {
-  font-weight: 600;
-  color: #0f766e;
-  font-size: 13px;
-}
-
-.confirm-banner {
-  margin-top: 14px;
-  padding: 12px 14px;
-  border-radius: 10px;
-  border: 1px solid #86efac;
-  background: #f0fdf4;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.confirm-title {
-  font-weight: 600;
-  font-size: 13.5px;
-  color: #166534;
-}
-
-.confirm-desc {
-  margin: 4px 0 0;
-  font-size: 12.5px;
-  color: #15803d;
-}
-
-.result-alert {
-  margin-top: 12px;
-}
-</style>
+<style scoped src="./TriageAgentPanel.css"></style>

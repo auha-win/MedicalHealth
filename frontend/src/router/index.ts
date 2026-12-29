@@ -6,6 +6,7 @@ const ShellLayout = () => import("../views/ShellLayout.vue");
 const PrototypePage = () => import("../views/PrototypePage.vue");
 const AccessDeniedView = () => import("../views/AccessDeniedView.vue");
 const NavDemoView = () => import("../views/NavDemoView.vue");
+const TriagePreviewView = () => import("../views/TriagePreviewView.vue");
 
 export const router = createRouter({
   history: createWebHistory(),
@@ -13,6 +14,7 @@ export const router = createRouter({
     { path: "/", redirect: "/login" },
     { path: "/login", name: "login", component: LoginView },
     { path: "/nav-demo", name: "nav-demo", component: NavDemoView },
+    { path: "/triage-preview", name: "triage-preview", component: TriagePreviewView },
     {
       path: "/app",
       component: ShellLayout,
@@ -36,7 +38,7 @@ export const router = createRouter({
 });
 
 router.beforeEach(async (to) => {
-  if (to.path === "/nav-demo") return true;
+  if (to.path === "/nav-demo" || to.path === "/triage-preview") return true;
   const auth = useAuthStore();
   if (to.path !== "/login" && !auth.loggedIn) {
     try {

@@ -3,6 +3,13 @@
 > 配套脚本：`scripts/perf/swt3-load-test.js`（k6）。本文件用于 T10 指定的 **WebRunner** 工具逐项录入，
 > 两者请求体、Header、并发梯度与断言口径保持一致。WebRunner 仅支持 x86 环境，试用包与操作视频见
 > T10 任务资料：<http://113.57.95.23:8088/share/FW1kUvy1>、<http://113.57.95.23:8088/share/GH4lsb2g>。
+>
+> **2026-12-26 补充：** 患者 + AI 导诊子系统的可执行 WebRunner Python 脚本已补齐：
+> [`patient_read_path.py`](webrunner/patient_read_path.py)、[`triage_chat.py`](webrunner/triage_chat.py)。
+> 本机 WebRunner 试用授权为 `max_user=50`、`max_node=1`，因此实际执行的是患者读链路
+> **10→30→50 VU**、AI 导诊 **2→5→10 VU**；文中的 100 VU 为更高授权下的计划值，当前授权无法执行。
+> 脚本用法、实测结果与限制见 [`scripts/perf/webrunner/README.md`](webrunner/README.md) 和
+> [`docs/deliverables/T10-患者与AI导诊-性能测试报告.md`](../../docs/deliverables/T10-患者与AI导诊-性能测试报告.md)。
 
 ## 1. 前置条件
 

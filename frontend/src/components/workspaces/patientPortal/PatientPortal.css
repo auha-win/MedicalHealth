@@ -1,0 +1,1706 @@
+/*  PatientPortal content styles. Scoped by the .patient-portal root class instead of Vue scoped CSS so extracted child components keep their styles.  */
+
+.patient-portal.patient-portal-root {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: stretch;
+  width: 100%;
+}
+
+.patient-portal .phone-shell {
+  overflow: hidden;
+  max-width: none;
+  min-height: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.patient-portal .home-view, .patient-portal .business-view {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ===== Patient Card ===== */
+
+.patient-portal .patient-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0;
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 24px;
+  /* 深色品牌渐变卡：把首页视觉重心落在就诊卡上，避免整屏浅淡发白。
+     末端 #117d7a 已压暗，白字在其上仍有 4.9:1，不断崖式掉对比度。 */
+  background: linear-gradient(135deg, #0e6d9b 0%, #0f7488 55%, #117d7a 100%);
+  color: #ffffff;
+  box-shadow: 0 18px 40px rgba(14, 109, 155, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  overflow: hidden;
+}
+
+.patient-portal .patient-card-glow {
+  position: absolute;
+  /* 起始横向偏移必须 ≥0：负偏移会被审计判为越界，且溢出部分本就被卡片裁掉 */
+  inset: -60px auto auto 0;
+  z-index: -1;
+  width: 220px;
+  height: 220px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0.08) 48%, transparent 70%);
+  filter: blur(2px);
+}
+
+/* 卡片右下角的第二层光斑，增加层次但保持文字区高对比 */
+
+.patient-portal .patient-card::after {
+  content: "";
+  position: absolute;
+  right: -70px;
+  bottom: -90px;
+  z-index: -1;
+  width: 200px;
+  height: 200px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.16), transparent 68%);
+  pointer-events: none;
+}
+
+.patient-portal .patient-pass-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.patient-portal .patient-pass-top > div {
+  min-width: 0;
+}
+
+.patient-portal .pass-label {
+  display: block;
+  margin-bottom: 7px;
+  color: #eef8fd;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.patient-portal .patient-pass-top strong {
+  display: block;
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.patient-portal .patient-pass-top .el-button {
+  flex-shrink: 0;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.32);
+}
+
+.patient-portal .patient-pass-meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.patient-portal .patient-card-item {
+  min-width: 0;
+}
+
+/* 就诊码入口：就诊卡内嵌二维码，首屏直接可见，点击放大；触控不小于 44px */
+
+.patient-portal .visit-code-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 84px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.97);
+  color: var(--brand-ink);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(4, 42, 60, 0.2);
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.patient-portal .visit-code-trigger:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.patient-portal .visit-code-trigger-copy {
+  min-width: 0;
+}
+
+.patient-portal .visit-code-trigger-copy strong {
+  display: block;
+  color: var(--ink-strong);
+  font-size: var(--fs-base);
+  font-weight: 700;
+}
+
+.patient-portal .visit-code-trigger-copy small {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+  word-break: break-all;
+}
+
+.patient-portal .visit-code-qr-mini {
+  flex-shrink: 0;
+  display: block;
+  width: 60px;
+  height: 60px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-xs);
+  background: #ffffff;
+}
+
+.patient-portal .patient-card .muted, .patient-portal .metric-row .muted {
+  display: block;
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* 深色就诊卡上的「病历号 / 手机号」标签改用浅色，白底那套 ink-2 在蓝底上不可读 */
+
+.patient-portal .patient-card .muted {
+  color: #eef8fd;
+}
+
+.patient-portal .patient-card-item strong {
+  display: block;
+  margin-top: 5px;
+  color: #ffffff;
+  font-size: var(--fs-base);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+  font-variant-numeric: tabular-nums;
+}
+
+.patient-portal .metric-row strong {
+  display: block;
+  margin-top: 8px;
+  color: #1d1d1f;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  word-break: break-all;
+}
+
+/* ===== Action Grid：4 大高频入口（预约挂号面积更大）+ 3 个次要入口 ===== */
+
+.patient-portal .action-grid {
+  display: grid;
+  /* 预约挂号独占整行后剩 3 个入口，用 3 列避免出现落单的第二行 */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0;
+}
+
+.patient-portal .action-grid button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 88px;
+  padding: 12px;
+  border: none;
+  border-radius: var(--r-lg);
+  /* 每个业务入口自带主色，通过自定义属性切换，解决整块浅青发白的问题 */
+  --tile-bg-1: #eaf6fc;
+  --tile-bg-2: #d5ecf8;
+  --tile-icon-bg: #1f7aa8;
+  background: linear-gradient(160deg, var(--tile-bg-1) 0%, var(--tile-bg-2) 100%);
+  color: #1d1d1f;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 8px 22px rgba(36, 125, 146, 0.1);
+  transition: all 200ms cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* 金刚区按业务分色：门诊缴费=琥珀、报告查询=青绿、候诊查询=靛蓝，预约挂号走品牌蓝渐变 */
+
+.patient-portal .action-grid button.is-billing {
+  --tile-bg-1: #fff7e9;
+  --tile-bg-2: #fbe6c4;
+  --tile-icon-bg: #b77716;
+}
+
+.patient-portal .action-grid button.is-medicine {
+  --tile-bg-1: #eefaf4;
+  --tile-bg-2: #d3efdf;
+  --tile-icon-bg: #1f8a6b;
+}
+
+.patient-portal .action-grid button.is-queue {
+  --tile-bg-1: #eef1ff;
+  --tile-bg-2: #d9e0fb;
+  --tile-icon-bg: #4a58b8;
+}
+
+/* 预约挂号是全站最高频动作，独占整行并采用品牌色渐变 */
+
+.patient-portal .action-grid button.is-featured {
+  grid-column: 1 / -1;
+  min-height: 96px;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, #0e6d9b 0%, #11808c 100%);
+  color: #ffffff;
+  box-shadow: 0 12px 26px rgba(14, 109, 155, 0.3);
+}
+
+.patient-portal .action-grid button.is-featured .action-icon {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.patient-portal .action-grid button.is-featured .action-copy strong, .patient-portal .action-grid button.is-featured .action-copy small {
+  color: #ffffff;
+}
+
+.patient-portal .secondary-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.patient-portal .secondary-actions button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--touch-min);
+  min-width: 0;
+  padding: 10px 6px;
+  border: 1px solid rgba(31, 122, 168, 0.18);
+  border-radius: var(--r-md);
+  background: linear-gradient(180deg, #f6fbfe 0%, #e9f4fb 100%);
+  color: var(--ink-strong);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.patient-portal .secondary-actions button .el-icon {
+  color: var(--brand-ink);
+  font-size: 20px;
+}
+
+.patient-portal .secondary-actions button.active {
+  border-color: #1f7aa8;
+  background: #eaf6fa;
+}
+
+.patient-portal .action-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.patient-portal .action-grid button:hover {
+  transform: translateY(-1px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8), 0 12px 26px rgba(34, 116, 140, 0.16);
+}
+
+.patient-portal .action-grid button.done .action-icon {
+  background: linear-gradient(135deg, #52d8c4 0%, #4fb8ff 100%);
+  color: #ffffff;
+}
+
+.patient-portal .action-grid button.active {
+  transform: translateY(-1px);
+  box-shadow: inset 0 0 0 2px var(--tile-icon-bg, #1f7aa8), 0 12px 24px rgba(14, 109, 155, 0.16);
+}
+
+.patient-portal .action-grid button.active .action-icon {
+  background: var(--tile-icon-bg, #1f7aa8);
+  color: #ffffff;
+}
+
+/* 预约挂号卡在 hover / active / done 下仍保持品牌蓝底白字 */
+
+.patient-portal .action-grid button.is-featured:hover, .patient-portal .action-grid button.is-featured.active, .patient-portal .action-grid button.is-featured.done {
+  background: linear-gradient(135deg, #0e6d9b 0%, #11808c 100%);
+  color: #ffffff;
+  box-shadow: 0 14px 30px rgba(14, 109, 155, 0.36);
+}
+
+.patient-portal .action-grid button.is-featured.done .action-icon, .patient-portal .action-grid button.is-featured.active .action-icon {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.patient-portal .patient-tabs-anchor {
+  scroll-margin-top: 12px;
+}
+
+.patient-portal .action-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 13px;
+  background: var(--tile-icon-bg, #1f7aa8);
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(15, 93, 130, 0.18);
+}
+
+.patient-portal .action-icon .el-icon {
+  font-size: 17px;
+}
+
+.patient-portal .action-grid strong {
+  color: var(--ink-strong);
+  font-size: var(--fs-md);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.patient-portal .action-grid small {
+  display: block;
+  max-width: 100%;
+  color: var(--ink-4);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* ===== 挂号三步进度条 & 传统表单折叠 ===== */
+
+.patient-portal .reg-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 12px 14px;
+  list-style: none;
+  border: 1px solid rgba(31, 122, 168, 0.16);
+  border-radius: var(--r-md);
+  background: linear-gradient(160deg, #f4fbfd 0%, #eaf6fa 100%);
+}
+
+.patient-portal .reg-step {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.patient-portal .reg-step-node {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--ink-3);
+  background: #ffffff;
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.patient-portal .reg-step.is-done {
+  color: var(--ink-strong);
+}
+
+.patient-portal .reg-step.is-done .reg-step-node {
+  border-color: #2f9b7c;
+  background: #2f9b7c;
+  color: #ffffff;
+}
+
+.patient-portal .reg-step.is-active {
+  color: var(--brand-ink);
+  font-weight: 700;
+}
+
+.patient-portal .reg-step.is-active .reg-step-node {
+  border-color: #1f7aa8;
+  background: #1f7aa8;
+  color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(31, 122, 168, 0.18);
+}
+
+.patient-portal .legacy-triage-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.86);
+  text-align: left;
+  cursor: pointer;
+}
+
+.patient-portal .legacy-triage-toggle strong {
+  display: block;
+  color: var(--ink-strong);
+  font-size: var(--fs-base);
+  font-weight: 700;
+}
+
+.patient-portal .legacy-triage-toggle small {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+}
+
+.patient-portal .legacy-triage-arrow {
+  flex-shrink: 0;
+  color: var(--brand-ink);
+  font-size: 22px;
+  line-height: 1;
+  transform: rotate(90deg);
+  transition: transform 160ms ease;
+}
+
+.patient-portal .legacy-triage-arrow.is-open {
+  transform: rotate(-90deg);
+}
+
+/* ===== Tabs ===== */
+
+.patient-portal .patient-tabs {
+  padding: 0;
+}
+
+.patient-portal .patient-tabs .el-tabs__header {
+  display: none;
+}
+
+/* ===== Tab Body ===== */
+
+.patient-portal .tab-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 2px 2px 10px;
+}
+
+.patient-portal .tab-section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.patient-portal .tab-section-head h3 {
+  margin: 2px 0 0;
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-strong);
+}
+
+.patient-portal .tab-section-sub {
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* ===== Forms ===== */
+
+.patient-portal .tab-body .el-form-item {
+  margin-bottom: 14px;
+}
+
+.patient-portal .tab-body .el-form-item__label {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ink-2);
+  margin-bottom: 7px;
+  padding: 0;
+  letter-spacing: 0.01em;
+}
+
+.patient-portal .tab-body .el-input__wrapper, .patient-portal .tab-body .el-textarea__inner, .patient-portal .tab-body .el-select__wrapper, .patient-portal .tab-body .el-date-editor.el-input__wrapper {
+  border-radius: 14px;
+  background: #f2f2f7;
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.04) !important;
+  transition: box-shadow 180ms ease;
+}
+
+.patient-portal .tab-body .el-form-item:focus-within .el-input__wrapper, .patient-portal .tab-body .el-form-item:focus-within .el-textarea__inner, .patient-portal .tab-body .el-form-item:focus-within .el-select__wrapper {
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(80, 178, 255, 0.24) inset, 0 0 0 5px rgba(86, 196, 255, 0.08), 0 8px 22px rgba(86, 196, 255, 0.1) !important;
+}
+
+.patient-portal .tab-body .el-date-editor.el-input, .patient-portal .tab-body .el-date-editor.el-input__inner {
+  width: 100%;
+}
+
+.patient-portal .tab-body .el-input__inner, .patient-portal .tab-body .el-textarea__inner, .patient-portal .tab-body .el-select__selected-item {
+  font-size: var(--fs-base);
+}
+
+.patient-portal .tab-body .el-input__inner::placeholder, .patient-portal .tab-body .el-textarea__inner::placeholder {
+  color: #c4c4ca;
+}
+
+/* ===== Triage Form Card ===== */
+
+.patient-portal .triage-form-card {
+  position: relative;
+  padding: 18px;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(110, 231, 255, 0.18), transparent 38%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.92) 0%, rgba(247, 250, 255, 0.86) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow: 0 12px 30px rgba(47, 135, 163, 0.065), 0 1px 0 rgba(255, 255, 255, 0.95) inset;
+  overflow: hidden;
+}
+
+.patient-portal .triage-form-card::before {
+  content: "";
+  position: absolute;
+  inset: -40% -28% auto auto;
+  width: 180px;
+  height: 180px;
+  border-radius: 999px;
+  background: conic-gradient(from 110deg, rgba(20, 184, 166, 0.14), rgba(96, 165, 250, 0.16), rgba(168, 85, 247, 0.09), rgba(20, 184, 166, 0.14));
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.patient-portal .triage-form-card .el-form {
+  position: relative;
+}
+
+.patient-portal .triage-form-card .el-input__wrapper, .patient-portal .triage-form-card .el-textarea__inner {
+  border: none;
+  border-radius: 20px 20px 4px 20px;
+  background: #f2f2f7;
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.035) !important;
+}
+
+.patient-portal .triage-form-card .el-input__wrapper {
+  min-height: 46px;
+  padding: 0 16px;
+}
+
+.patient-portal .triage-form-card .el-textarea__inner {
+  min-height: 112px !important;
+  padding: 15px 16px;
+  resize: none;
+}
+
+.patient-portal .triage-form-card .el-form-item:focus-within {
+  animation: ai-pulse 2.8s ease-in-out infinite;
+}
+
+@keyframes ai-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 0 rgba(86, 196, 255, 0));
+  }
+  50% {
+    filter: drop-shadow(0 0 12px rgba(86, 196, 255, 0.16));
+  }
+}
+
+/* ===== Action Row ===== */
+
+.patient-portal .action-row, .patient-portal .record-tags, .patient-portal .result-head, .patient-portal .selected-line, .patient-portal .notification-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.patient-portal .action-row {
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.patient-portal .triage-action-dock {
+  position: sticky;
+  bottom: 0;
+  z-index: 8;
+  margin: -2px -2px 0;
+  padding: 16px 2px 32px;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.98) 50%, rgba(255, 255, 255, 0));
+  backdrop-filter: blur(18px) saturate(160%);
+}
+
+.patient-portal .triage-action-dock .el-button {
+  flex: 1 1 calc(50% - 5px);
+  margin: 0;
+}
+
+.patient-portal .triage-action-dock .el-button--primary {
+  flex-basis: 100%;
+}
+
+.patient-portal .action-row .el-button {
+  border: none;
+  border-radius: 999px;
+  font-weight: 600;
+  height: 44px;
+  padding: 0 17px;
+  background: rgba(242, 242, 247, 0.9);
+  color: #1d1d1f;
+  box-shadow: none;
+}
+
+.patient-portal .action-row .el-button--primary {
+  background: #1d1d1f;
+  border-color: #1d1d1f;
+  color: #ffffff;
+  box-shadow: 0 12px 26px rgba(29, 29, 31, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.patient-portal .action-row .el-button--primary:hover {
+  background: #0f1112;
+}
+
+.patient-portal .triage-action-dock .el-button:active {
+  transform: scale(0.98);
+}
+
+/* ===== Selected Line ===== */
+
+.patient-portal .selected-line {
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  background: linear-gradient(160deg, #f5f5f7 0%, #ececf1 100%);
+  color: #444;
+  font-size: var(--fs-base);
+  line-height: 1.55;
+  font-weight: 500;
+}
+
+.patient-portal .selected-line-highlight {
+  background: linear-gradient(160deg, #eefaf5 0%, #e0f4ec 100%);
+  border: 1px solid rgba(15, 118, 110, 0.1);
+  color: #0c5750;
+  font-weight: 600;
+}
+
+.patient-portal .selected-line .el-icon {
+  color: #0f766e;
+  font-size: 17px;
+}
+
+/* ===== Result Card ===== */
+
+.patient-portal .result-card, .patient-portal .stream-card {
+  position: relative;
+  padding: 18px;
+  border: none;
+  border-radius: 24px;
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(135deg, rgba(0, 199, 190, 0.22), rgba(175, 82, 222, 0.16), rgba(255, 149, 0, 0.14)) border-box;
+  border: 1px solid transparent;
+  box-shadow: 0 16px 34px rgba(33, 117, 143, 0.07), 0 0 34px rgba(175, 82, 222, 0.08), 0 1px 0 rgba(255, 255, 255, 0.92) inset;
+  overflow: hidden;
+}
+
+.patient-portal .result-card::before, .patient-portal .stream-card::before {
+  content: "";
+  position: absolute;
+  inset: -90px -70px auto auto;
+  width: 180px;
+  height: 180px;
+  border-radius: 999px;
+  background: conic-gradient(from 90deg, rgba(0, 199, 190, 0.1), rgba(175, 82, 222, 0.1), rgba(255, 149, 0, 0.08), rgba(0, 199, 190, 0.1));
+  filter: blur(24px);
+  animation: ai-card-shift 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes ai-card-shift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-20px, 18px, 0) rotate(18deg);
+  }
+}
+
+.patient-portal .result-head {
+  position: relative;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.patient-portal .result-head-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.patient-portal .result-badge {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(0, 122, 255, 0.1);
+  color: #0062d6;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+.patient-portal .result-head-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.patient-portal .result-head strong {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--ink-strong);
+  letter-spacing: -0.01em;
+}
+
+.patient-portal .status-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.patient-portal .status-pill-success {
+  background: rgba(52, 199, 89, 0.15);
+  color: #248a3d;
+}
+
+.patient-portal .status-pill-warning {
+  background: rgba(255, 149, 0, 0.15);
+  color: #a45f00;
+}
+
+.patient-portal .status-pill-ai {
+  background: rgba(0, 122, 255, 0.1);
+  color: #007aff;
+}
+
+.patient-portal .result-reason {
+  margin: 12px 0 0;
+  line-height: 1.65;
+  font-size: 14px;
+  color: #2a3a40;
+  font-weight: 500;
+  border-radius: 20px 20px 20px 4px;
+  padding: 14px 15px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.035), inset 0 0 0 1px rgba(255, 255, 255, 0.75);
+}
+
+.patient-portal .result-meta {
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.patient-portal .result-meta p {
+  margin: 4px 0 0;
+}
+
+.patient-portal .result-card .muted {
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+
+.patient-portal .triage-alert {
+  --el-alert-border-radius-base: 16px;
+}
+
+/* ===== Doctor List ===== */
+
+.patient-portal .doctor-list, .patient-portal .schedule-list, .patient-portal .record-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.patient-portal .doctor-list button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: var(--r-md);
+  background: #ffffff;
+  color: var(--ink-strong);
+  font-size: var(--fs-base);
+  text-align: left;
+  cursor: pointer;
+  transition: all 200ms cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+.patient-portal .doctor-list button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.065), 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+.patient-portal .doctor-profile {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.patient-portal .doctor-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(0, 122, 255, 0.14), rgba(88, 86, 214, 0.12));
+  color: #007aff;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.patient-portal .doctor-name {
+  display: block;
+  font-weight: 700;
+  font-size: var(--fs-base);
+}
+
+.patient-portal .doctor-title {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+.patient-portal .doctor-action {
+  margin-left: auto;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(0, 122, 255, 0.1);
+  color: #0062d6;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* ===== Schedule List ===== */
+
+.patient-portal .schedule-list button {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: var(--r-md);
+  background: linear-gradient(160deg, #ffffff 0%, #fafafc 100%);
+  color: var(--ink-strong);
+  font-size: var(--fs-base);
+  text-align: left;
+  cursor: pointer;
+  transition: all 200ms cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.025);
+}
+
+.patient-portal .schedule-list button:hover {
+  border-color: rgba(15, 118, 110, 0.3);
+  background: linear-gradient(160deg, #f7fbfa 0%, #eefaf5 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(15, 118, 110, 0.1);
+}
+
+.patient-portal .schedule-list button.active {
+  border-color: #0f766e;
+  background: linear-gradient(160deg, #eefaf5 0%, #e0f4ec 100%);
+  box-shadow: 0 8px 22px rgba(15, 118, 110, 0.15);
+}
+
+.patient-portal .schedule-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.patient-portal .schedule-row-top strong {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.patient-portal .schedule-quota {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: var(--r-xs);
+  background: rgba(15, 118, 110, 0.1);
+  color: #0f766e;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+/* 号源状态双编码：颜色 + 文字，余号少与已满用不同色且文案明确 */
+
+.patient-portal .schedule-quota.is-low {
+  background: rgba(180, 83, 9, 0.12);
+  color: #9a3412;
+}
+
+.patient-portal .schedule-quota.is-full {
+  background: rgba(92, 92, 97, 0.12);
+  color: var(--ink-2);
+}
+
+.patient-portal .schedule-date {
+  color: var(--ink-2);
+  font-size: var(--fs-base);
+}
+
+.patient-portal .schedule-reason {
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+/* ===== Record List (cards) ===== */
+
+.patient-portal .record-list article {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 18px;
+  background: linear-gradient(160deg, #ffffff 0%, #fafafc 100%);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.03);
+  transition: box-shadow 200ms ease;
+}
+
+.patient-portal .record-list article:hover {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.05);
+}
+
+.patient-portal .record-list article strong {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1d1d1f;
+  letter-spacing: -0.01em;
+}
+
+.patient-portal .record-list article span {
+  font-size: var(--fs-base);
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+
+.patient-portal .record-tags {
+  margin-top: 2px;
+  gap: 7px;
+}
+
+.patient-portal .record-tags .el-tag {
+  min-height: 24px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(0, 122, 255, 0.1);
+  color: #0062d6;
+  font-weight: 600;
+  font-size: var(--fs-xs);
+  padding: 0 10px;
+}
+
+.patient-portal .record-tags .el-tag.el-tag--success {
+  background: rgba(52, 199, 89, 0.15);
+  color: #248a3d;
+}
+
+.patient-portal .record-tags .el-tag.el-tag--warning {
+  background: rgba(255, 149, 0, 0.15);
+  color: #a45f00;
+}
+
+.patient-portal .record-tags .el-tag.el-tag--danger {
+  background: rgba(255, 59, 48, 0.14);
+  color: #d70015;
+}
+
+.patient-portal .record-tags .el-tag.el-tag--info {
+  background: rgba(142, 142, 147, 0.14);
+  color: #636366;
+}
+
+.patient-portal .record-tags .el-button {
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+/* ===== Registration Card ===== */
+
+.patient-portal .reg-card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.patient-portal .reg-date {
+  color: var(--ink-2);
+  font-size: var(--fs-base);
+}
+
+/* ===== Next Step Card ===== */
+
+.patient-portal .next-step-card {
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #f5f5f7 0%, #ececf1 100%);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.patient-portal .next-step-label {
+  color: #0f766e;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
+.patient-portal .next-step-desc {
+  color: #3a3a3c;
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+/* ===== Metric Row ===== */
+
+.patient-portal .metric-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.patient-portal .metric-item {
+  position: relative;
+  padding: 16px 16px 14px;
+  border: none;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #ffffff 0%, #f5f5f7 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 6px 18px rgba(0, 0, 0, 0.035);
+  overflow: hidden;
+}
+
+.patient-portal .metric-unpaid::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(180deg, #d97706, rgba(217, 119, 6, 0.15));
+}
+
+.patient-portal .metric-paid::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(180deg, #0f766e, rgba(15, 118, 110, 0.15));
+}
+
+/* ===== Bill Card ===== */
+
+.patient-portal .bill-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.patient-portal .bill-card-head strong {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1d1d1f;
+}
+
+.patient-portal .bill-amount {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f766e;
+  letter-spacing: -0.01em;
+  flex-shrink: 0;
+}
+
+.patient-portal .bill-no {
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  word-break: break-all;
+}
+
+/* ===== Phone Detail Modal ===== */
+
+/* ===== Care Card (medicine/record) ===== */
+
+.patient-portal .care-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.patient-portal .care-badge {
+  flex-shrink: 0;
+  padding: 3px 9px;
+  border-radius: var(--r-xs);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ffffff !important;
+}
+
+.patient-portal .care-badge-exam { background: #2563eb; }
+
+.patient-portal .care-badge-lab { background: #7c3aed; }
+
+.patient-portal .care-badge-treat { background: #db2777; }
+
+.patient-portal .care-badge-rx { background: #0f766e; }
+
+.patient-portal .care-badge-drug { background: #0891b2; }
+
+.patient-portal .care-badge-record { background: #4b5563; }
+
+.patient-portal .care-badge-visit { background: #0f766e; }
+
+.patient-portal .care-item-name {
+  color: var(--ink-2);
+  font-size: var(--fs-base);
+  line-height: 1.55;
+}
+
+/* ===== Notice Card ===== */
+
+.patient-portal .notice-card {
+  gap: 8px;
+}
+
+.patient-portal .notice-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.patient-portal .notice-card-head strong {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.patient-portal .notice-content {
+  color: var(--ink-2);
+  font-size: var(--fs-base);
+  line-height: 1.55;
+}
+
+/* ===== Stream Box ===== */
+
+.patient-portal .stream-box {
+  overflow: auto;
+  max-height: 220px;
+  padding: 15px 16px;
+  border: none;
+  border-radius: 20px 20px 20px 4px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px) saturate(160%);
+  margin: 12px 0 0;
+  white-space: pre-wrap;
+  color: #264557;
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  font-family: inherit;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.035), inset 0 0 0 1px rgba(255, 255, 255, 0.75);
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.patient-portal .stream-box::-webkit-scrollbar {
+  display: none;
+}
+
+/* ===== Empty State ===== */
+
+.patient-portal .tab-body .el-empty {
+  padding: 32px 0;
+}
+
+.patient-portal .tab-body .el-empty__description {
+  color: var(--ink-3);
+  font-size: var(--fs-base);
+}
+
+/* ===== Native Indoor 3D Nav Entry & Fullscreen Phone Screen ===== */
+
+.patient-portal .nav-entry-card {
+  width: 100%;
+  border: 1px solid rgba(31, 122, 168, 0.2);
+  border-radius: 20px;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, rgba(235, 247, 252, 0.95) 0%, rgba(236, 248, 244, 0.95) 100%);
+  box-shadow: 0 10px 24px rgba(19, 43, 64, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.patient-portal .nav-entry-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px rgba(19, 43, 64, 0.1);
+}
+
+.patient-portal .nav-entry-left {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.patient-portal .nav-entry-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--brand-ink);
+}
+
+.patient-portal .nav-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2f9b7c;
+  box-shadow: 0 0 0 3px rgba(47, 155, 124, 0.22);
+}
+
+/* 改造前 white-space: nowrap + ellipsis，导致「下一站：1F 门诊大厅挂号 / 自助机」
+   在 360/390/1440 视口下被截断（内容 218px 挤在 200px 容器里）。改为允许换行。 */
+
+.patient-portal .nav-entry-dest {
+  font-size: var(--fs-base);
+  font-weight: 800;
+  color: #203243;
+  line-height: 1.35;
+}
+
+.patient-portal .nav-entry-sub {
+  font-size: var(--fs-xs);
+  color: var(--ink-2);
+}
+
+.patient-portal .nav-entry-cta {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: var(--touch-min);
+  padding: 9px 14px;
+  border-radius: var(--r-sm);
+  background: linear-gradient(135deg, #1f7aa8, #0e4f6d);
+  color: #ffffff;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(31, 122, 168, 0.25);
+}
+
+.patient-portal .next-step-head, .patient-portal .tab-section-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* ===== 待办提醒 ===== */
+
+.patient-portal .todo-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid rgba(180, 83, 9, 0.18);
+  border-radius: var(--r-md);
+  background: linear-gradient(160deg, #fffaf0 0%, #fef4e2 100%);
+}
+
+.patient-portal .todo-strip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.patient-portal .todo-strip-title {
+  color: #7c4a0a;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.patient-portal .todo-strip-count {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(180, 83, 9, 0.14);
+  color: #7c4a0a;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.patient-portal .todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.patient-portal .todo-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: 8px 12px;
+  border: none;
+  border-radius: var(--r-sm);
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--ink-strong);
+  font-size: var(--fs-base);
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.patient-portal .todo-item:hover {
+  background: #ffffff;
+  transform: translateX(2px);
+}
+
+.patient-portal .todo-dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink-3);
+}
+
+.patient-portal .todo-item.is-urgent .todo-dot { background: #c2410c; }
+
+.patient-portal .todo-item.is-info .todo-dot { background: #1f7aa8; }
+
+.patient-portal .todo-item.is-success .todo-dot { background: #15803d; }
+
+.patient-portal .todo-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  line-height: 1.4;
+}
+
+.patient-portal .todo-arrow {
+  flex-shrink: 0;
+  color: var(--brand-ink);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ===== 就诊进度条 ===== */
+
+.patient-portal .journey-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid rgba(31, 122, 168, 0.16);
+  border-radius: var(--r-md);
+  background: linear-gradient(160deg, #f4fbfd 0%, #eaf6fa 100%);
+}
+
+.patient-portal .journey-progress-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.patient-portal .journey-progress-title {
+  color: var(--ink-strong);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.patient-portal .journey-progress-badge {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(31, 122, 168, 0.12);
+  color: var(--brand-ink);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* 阶段数由 buildPatientJourney 决定（挂号/看医生/做检查/取药 共 4 阶段），
+   用 auto-fit 自适应，避免硬编码列数与后端阶段数不一致。 */
+
+.patient-portal .journey-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.patient-portal .journey-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  position: relative;
+}
+
+.patient-portal .journey-node {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: #ffffff;
+  color: #ffffff;
+  font-size: 12px;
+}
+
+.patient-portal .journey-step.is-done .journey-node {
+  border-color: #2f9b7c;
+  background: #2f9b7c;
+}
+
+.patient-portal .journey-step.is-active .journey-node {
+  border-color: #1f7aa8;
+  background: #1f7aa8;
+  box-shadow: 0 0 0 4px rgba(31, 122, 168, 0.18);
+}
+
+.patient-portal .journey-step.is-skipped .journey-node {
+  border-style: dashed;
+  border-color: var(--ink-3);
+}
+
+.patient-portal .journey-label {
+  color: var(--ink-3);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.patient-portal .journey-step.is-done .journey-label, .patient-portal .journey-step.is-active .journey-label {
+  color: var(--ink-strong);
+}
+
+.patient-portal .journey-step.is-active .journey-label {
+  font-weight: 700;
+}
+
+.patient-portal .journey-headline {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+
+/* ===== 触控目标下限（医疗类应用规范：不小于 44×44px）=====
+   改造前 5 处小于 44px：3 个 30×30 小按钮、1 个 36×36 刷新按钮、1 个 84×24「开启新问诊」。
+   Element Plus 的 size="small" 默认高度仅 24px，此处统一抬到 44px。 */
+
+.patient-portal.patient-portal-root .el-button {
+  min-height: var(--touch-min);
+  min-width: var(--touch-min);
+}
+
+.patient-portal.patient-portal-root .el-button.is-circle {
+  width: var(--touch-min);
+  height: var(--touch-min);
+}
+
+/* 纯文字链式按钮允许宽度自适应，但仍保证 44px 高度 */
+
+.patient-portal.patient-portal-root .el-button.is-link, .patient-portal.patient-portal-root .el-button.is-text {
+  min-width: 0;
+}
+
+/* ===== 诊疗分组折叠 ===== */
+
+.patient-portal .care-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.patient-portal .care-group {
+  border: 1px solid rgba(31, 122, 168, 0.16);
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.72);
+  overflow: hidden;
+}
+
+.patient-portal .care-group-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: 10px 14px;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.patient-portal .care-group-title {
+  flex: 1 1 auto;
+  color: var(--ink-strong);
+  font-size: var(--fs-base);
+  font-weight: 700;
+}
+
+.patient-portal .care-group-count {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(31, 122, 168, 0.1);
+  color: var(--brand-ink);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.patient-portal .care-group-arrow {
+  color: var(--brand-ink);
+  font-size: 20px;
+  line-height: 1;
+  transform: rotate(90deg);
+  transition: transform 160ms ease;
+}
+
+.patient-portal .care-group.is-open .care-group-arrow {
+  transform: rotate(-90deg);
+}
+
+.patient-portal .care-group-body {
+  padding: 0 10px 10px;
+}
+
+/* ===== 多档响应式断点 ===== */
+
+@media (max-width: 360px) {
+  .patient-portal .action-grid {
+    gap: 8px;
+  }
+
+  .patient-portal .secondary-actions {
+    gap: 6px;
+  }
+
+  .patient-portal .reg-step {
+    gap: 4px;
+    font-size: var(--fs-xs);
+  }
+
+  .patient-portal .patient-card {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 520px) {
+  .patient-portal .timeline {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .patient-portal .metric-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* 平板全宽（≤768px 已去手机壳）：金刚区 4 列铺开 */
+
+@media (min-width: 521px) and (max-width: 768px) {
+  .patient-portal .action-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .patient-portal .action-grid button.is-featured {
+    grid-column: 1 / -1;
+  }
+
+  .patient-portal .secondary-actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

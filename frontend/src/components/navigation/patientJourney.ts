@@ -319,14 +319,16 @@ export function buildPatientJourney(
     : [];
 
   // Stage 1: Registration / registration-fee payment
+  // 挂号地点固定在 1F 门诊大厅，文案自带楼层，避免调用方再硬拼楼层前缀
+  // （原先「已选号 · 外科」被拼成「1F 已选号 · 外科」，读不通）。
   let regLabel = "1F 门诊大厅挂号 / 自助机";
   let regTab: JourneyTaskSeed["portalTab"] = "register";
   let regAction = "线上挂号";
   if (activeReg && regDone) {
-    regLabel = `已挂号 · ${activeReg.departmentName || "门诊"}`;
+    regLabel = `1F 门诊大厅 · 已挂号 · ${activeReg.departmentName || "门诊"}`;
   } else if (activeReg && !regDone) {
     if (regPaymentPending) {
-      regLabel = `已选号 · ${activeReg.departmentName || "门诊"}（待完成挂号缴费）`;
+      regLabel = `1F 门诊大厅 · 已选号 · ${activeReg.departmentName || "门诊"}（待完成挂号缴费）`;
       regTab = "billing";
       regAction = "去缴费";
     } else {
@@ -480,13 +482,14 @@ export function buildPatientJourney(
     }
   }
 
-  return finalizeSnapshot(seeds, true, unpaidCount);
+  return finalizeSnapshot(seeds, true, unpaidCount, regPaymentPending);
 }
 
 function finalizeSnapshot(
   seeds: JourneyTaskSeed[],
   isLiveWorkflow: boolean,
-  unpaidCount: number
+  unpaidCount: number,
+  registerPaymentPending = false
 ): JourneySnapshot {
   const completedTasks = seeds.filter((s) => s.done);
   const pendingTasks = seeds.filter((s) => !s.done);
@@ -539,11 +542,17 @@ function finalizeSnapshot(
     EXIT: "本次就诊全部完成，祝您早日康复"
   };
 
+  // 已选号但挂号费未付：此时让患者去挂号会误导，应明确指向缴费。
+  const stageHeadline =
+    currentStage === "REGISTER" && registerPaymentPending
+      ? "号源已锁定，缴费后即进入候诊队列"
+      : headlineMap[currentStage];
+
   return {
     isLiveWorkflow,
     currentStage,
     stageBadge: badgeMap[currentStage],
-    stageHeadline: headlineMap[currentStage],
+    stageHeadline,
     unpaidCount,
     stages,
     pendingTasks,

@@ -24,6 +24,37 @@
   --radius-lg: 14px;
   --radius-md: 12px;
   --radius-sm: 10px;
+
+  /* ===== 患者端字号体系（7 档，最小 12px，正文 15px 起）=====
+     改造前为 11 种字号 / 19 种字重组合，最小 10px，中老年患者阅读困难。
+     全部以 --fs-scale 为倍率，适老模式只需改这一个值。 */
+  --fs-scale: 1;
+  --fs-xs: calc(12px * var(--fs-scale));   /* 辅助说明、标签（非关键信息） */
+  --fs-sm: calc(13px * var(--fs-scale));   /* 次要文案 */
+  --fs-base: calc(15px * var(--fs-scale)); /* 正文 */
+  --fs-md: calc(16px * var(--fs-scale));   /* 强调正文、入口主标题 */
+  --fs-lg: calc(18px * var(--fs-scale));   /* 卡片标题 */
+  --fs-xl: calc(22px * var(--fs-scale));   /* 页面小标题 */
+  --fs-2xl: calc(28px * var(--fs-scale));  /* 页面主标题 */
+
+  /* ===== 患者端灰度体系（全部满足 WCAG AA 4.5:1）=====
+     改造前 #a8a8ae / #86868b / #7b8084 在白底与浅青底上均不达标。 */
+  --ink-strong: #1d1d1f;   /* 主文字 */
+  --ink-2: #5c5c61;        /* 二级文字，白底 6.65:1（原 #86868b 为 3.62:1） */
+  --ink-3: #6b6b70;        /* 三级文字，白底 5.30:1（原 #a8a8ae 为 2.37:1） */
+  --ink-4: #55585c;        /* 入口副标题，浅青底 6.42:1（原 #7b8084 为 3.58:1） */
+  --brand-ink: #155d82;    /* 品牌色文字，浅青底 6.59:1（原 #1f7aa8 为 4.37:1） */
+  --brand-disabled: #3d6e82; /* 禁用态底色，白字 5.60:1（原 #8fc0d4 为 1.97:1） */
+
+  /* ===== 患者端圆角体系统一（4 档）===== */
+  --r-xs: 8px;   /* 小组件、标签 */
+  --r-sm: 12px;  /* 按钮、输入框 */
+  --r-md: 16px;  /* 卡片 */
+  --r-lg: 24px;  /* 大卡、就诊卡 */
+
+  /* ===== 触控目标下限（医疗类应用规范：不小于 44×44px）===== */
+  --touch-min: 44px;
+
   --el-color-primary: #1f7aa8;
   --el-color-primary-light-3: #5aa3c1;
   --el-color-primary-light-5: #8fc0d4;

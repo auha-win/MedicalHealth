@@ -7,6 +7,12 @@ export interface WallCollider {
   maxX: number;
   minZ: number;
   maxZ: number;
+  /**
+   * Height of the obstacle above its floor (in metres). Optional for backwards
+   * compatibility; used by the eye-level chase camera so it stops at walls and
+   * columns but can float above low counters and benches.
+   */
+  maxY?: number;
 }
 
 export interface BuiltHospitalScene {
@@ -341,7 +347,11 @@ function createSignCanvasTexture(
   return tex;
 }
 
-function createRoomLabelSprite(text: string, subText?: string): THREE.Sprite {
+function createRoomLabelSprite(
+  text: string,
+  subText?: string,
+  depthTest = false
+): THREE.Sprite {
   const canvas = document.createElement("canvas");
   canvas.width = 280;
   canvas.height = 76;
@@ -369,7 +379,7 @@ function createRoomLabelSprite(text: string, subText?: string): THREE.Sprite {
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
-  const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
+  const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest });
   const sprite = new THREE.Sprite(mat);
   sprite.scale.set(9.2, 2.5, 1);
   return sprite;
@@ -998,7 +1008,8 @@ export function buildHospital3DModel(mode: "PATIENT" | "XRAY"): BuiltHospitalSce
             minX: cx - 0.55,
             maxX: cx + 0.55,
             minZ: cz - 0.55,
-            maxZ: cz + 0.55
+            maxZ: cz + 0.55,
+            maxY: 4.15
           });
         }
       }
@@ -1032,16 +1043,40 @@ export function buildHospital3DModel(mode: "PATIENT" | "XRAY"): BuiltHospitalSce
       fg.add(spineSign);
     }
 
-    // Atrium Glass Balustrades on floors 2F–8F
+    // Atrium Glass Balustrades on floors 2F–8F. Leave a real 4.4m doorway
+    // centred on the east-west spine (z = 4) so routes can enter the atrium
+    // instead of slicing through a continuous glass wall.
     if (f.floor >= 2) {
+      const railSegments: Array<[number, number]> = [
+        [-9, 1.8],
+        [6.2, 13]
+      ];
       for (const bx of [-9.4, 9.4]) {
-        const glassRail = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.05, 22), floorRailingGlassMat);
-        glassRail.position.set(bx, 0.55, 2);
-        glassRail.userData = { isWall: true, baseOpacity: isXray ? 0.28 : 0.42 };
-        const topRail = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.1, 22), handrailMat);
-        topRail.position.set(bx, 1.1, 2);
-        topRail.userData = { isWall: true, baseOpacity: 0.9 };
-        fg.add(glassRail, topRail);
+        for (const [zStart, zEnd] of railSegments) {
+          const railLength = zEnd - zStart;
+          const railCenterZ = (zStart + zEnd) / 2;
+          const glassRail = new THREE.Mesh(
+            new THREE.BoxGeometry(0.12, 1.05, railLength),
+            floorRailingGlassMat
+          );
+          glassRail.position.set(bx, 0.55, railCenterZ);
+          glassRail.userData = { isWall: true, baseOpacity: isXray ? 0.28 : 0.42 };
+          const topRail = new THREE.Mesh(
+            new THREE.BoxGeometry(0.18, 0.1, railLength),
+            handrailMat
+          );
+          topRail.position.set(bx, 1.1, railCenterZ);
+          topRail.userData = { isWall: true, baseOpacity: 0.9 };
+          fg.add(glassRail, topRail);
+          colliders.push({
+            floor: f.floor,
+            minX: bx - 0.09,
+            maxX: bx + 0.09,
+            minZ: zStart,
+            maxZ: zEnd,
+            maxY: 1.15
+          });
+        }
       }
     }
 
@@ -1198,7 +1233,8 @@ export function buildHospital3DModel(mode: "PATIENT" | "XRAY"): BuiltHospitalSce
               minX: wx - sx / 2,
               maxX: wx + sx / 2,
               minZ: wz - sz / 2,
-              maxZ: wz + sz / 2
+              maxZ: wz + sz / 2,
+              maxY: wallH
             });
           }
         };
@@ -1279,9 +1315,12 @@ export function buildHospital3DModel(mode: "PATIENT" | "XRAY"): BuiltHospitalSce
         fg.add(label);
 
         // Overhead Illuminated Corridor Lightbox Sign right above doorway (for First-Person immersion!)
+        // It must participate in depth testing: otherwise signs on upper storeys
+        // (and signs behind partition walls) leak through slabs as floating HUD text.
         const doorSign = createRoomLabelSprite(
           node.shortName,
-          node.roomNo ? `${node.roomNo}室` : f.shortLabel
+          node.roomNo ? `${node.roomNo}室` : f.shortLabel,
+          true
         );
         const signX = node.x > 0 ? node.x - bw / 2 - 0.55 : node.x + bw / 2 + 0.55;
         doorSign.scale.set(4.8, 1.45, 1);
@@ -1292,8 +1331,52 @@ export function buildHospital3DModel(mode: "PATIENT" | "XRAY"): BuiltHospitalSce
       }
     }
 
+    // Register substantial furniture as obstacles: without this the first-person
+    // camera walks straight through service counters, waiting benches and scanners.
+    fg.updateMatrixWorld(true);
+    fg.traverse((obj) => {
+      const mesh = obj as THREE.Mesh;
+      if (!mesh.isMesh || !obj.userData?.isFurniture) return;
+      const box = new THREE.Box3().setFromObject(mesh);
+      if (!Number.isFinite(box.min.x) || !Number.isFinite(box.min.z)) return;
+      const top = box.max.y - fy;
+      const bottom = box.min.y - fy;
+      if (top <= 0.25 || bottom >= 1.9) return;
+      colliders.push({
+        floor: f.floor,
+        minX: box.min.x - 0.02,
+        maxX: box.max.x + 0.02,
+        minZ: box.min.z - 0.02,
+        maxZ: box.max.z + 0.02,
+        maxY: top
+      });
+    });
+
     floorGroups.set(f.floor, fg);
     root.add(fg);
+  }
+
+  // Elevator shafts are transparent in the model, but the player must still
+  // collide with them instead of walking through the lift cars.
+  for (const f of FLOOR_DEFS) {
+    colliders.push({
+      floor: f.floor,
+      minX: 12.85,
+      maxX: 17.15,
+      minZ: 1.85,
+      maxZ: 6.15,
+      maxY: Number.POSITIVE_INFINITY
+    });
+    if (f.wings.includes("SURGICAL_WEST")) {
+      colliders.push({
+        floor: f.floor,
+        minX: -17.15,
+        maxX: -12.85,
+        minZ: 1.85,
+        maxZ: 6.15,
+        maxY: Number.POSITIVE_INFINITY
+      });
+    }
   }
 
   // The shared transparent floor material templates were only factories for the
@@ -1795,18 +1878,22 @@ export function buildHospital3DModel(mode: "PATIENT" | "XRAY"): BuiltHospitalSce
     for (const [floorNum, fg] of floorGroups.entries()) {
       fg.position.y = floorElevation(floorNum, explode);
       const focused = focusedFloor === null || focusedFloor === floorNum;
+      const activeFirstPersonFloor = focusedFloor === null || focusedFloor === floorNum;
       if (firstPersonMode) {
         fg.visible = true;
       } else {
         fg.visible = focusedFloor !== null && effectiveShellFactor <= 0.02 ? focused : true;
       }
       fg.traverse((obj) => {
+        // Ceilings, LED strips and corridor signboards belong to one storey.
+        // Showing an upper storey's suspended signage while standing on 1F
+        // leaves door plates floating in mid-air.
         if (obj.userData?.isCeiling) {
-          obj.visible = firstPersonMode;
+          obj.visible = firstPersonMode && activeFirstPersonFloor;
           return;
         }
         if (obj.userData?.isDoorSign) {
-          obj.visible = firstPersonMode;
+          obj.visible = firstPersonMode && activeFirstPersonFloor;
           return;
         }
         if (obj.userData?.isLabel) {

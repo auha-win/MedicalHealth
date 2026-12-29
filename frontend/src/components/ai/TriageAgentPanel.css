@@ -1,0 +1,288 @@
+.bubble-markdown {
+  white-space: normal !important;
+  line-height: 1.6;
+}
+.bubble-markdown :deep(p) {
+  margin: 0 0 6px;
+}
+.bubble-markdown :deep(p:last-child) {
+  margin-bottom: 0;
+}
+.bubble-markdown :deep(ul) {
+  margin: 4px 0 6px;
+  padding-left: 18px;
+}
+.bubble-markdown :deep(li) {
+  margin: 2px 0;
+}
+.agent-panel {
+  border: 1px solid #d9e6f5;
+  border-radius: 14px;
+  padding: 16px;
+  background: #ffffff;
+  margin-bottom: 16px;
+}
+
+.agent-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "title action"
+    "sub sub";
+  align-items: start;
+  column-gap: 12px;
+  row-gap: 4px;
+  margin-bottom: 12px;
+}
+
+.new-consult-btn {
+  grid-area: action;
+  justify-self: end;
+  align-self: start;
+  white-space: nowrap;
+}
+
+.agent-title-row {
+  grid-area: title;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  min-height: 24px;
+}
+
+.agent-title-row h3 {
+  margin: 0;
+  font-size: var(--fs-lg);
+  color: #162b40;
+}
+
+.agent-sub {
+  grid-area: sub;
+  margin: 0;
+  font-size: var(--fs-base);
+  color: #4a5d70;
+}
+
+.chat-history {
+  max-height: 260px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #f6f9fc;
+  border: 1px solid #e6eef7;
+  margin-bottom: 10px;
+}
+
+.chat-empty {
+  color: #55667c;
+  font-size: var(--fs-base);
+  line-height: 1.6;
+}
+
+.chat-bubble {
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+}
+
+.chat-bubble.user {
+  align-self: flex-end;
+  max-width: 85%;
+  background: #e6f2ff;
+  color: #102a43;
+}
+
+.chat-bubble.assistant {
+  align-self: flex-start;
+  max-width: 92%;
+  background: #ffffff;
+  border: 1px solid #e1ebf5;
+  color: #1f2937;
+}
+
+.bubble-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-size: var(--fs-xs);
+  color: #486581;
+}
+
+.stage-chip {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #edf5ff;
+  color: #1d4ed8;
+  font-size: var(--fs-xs);
+}
+
+.bubble-text {
+  white-space: pre-wrap;
+}
+
+.followup-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+  font-size: var(--fs-xs);
+}
+
+.followup-label {
+  color: #5b7083;
+}
+
+.followup-chip {
+  cursor: pointer;
+}
+
+.chat-input-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chat-input-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.info-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: var(--fs-sm);
+  color: #334e68;
+}
+
+.section-block {
+  margin-top: 14px;
+}
+
+.section-label {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: #334e68;
+  margin-bottom: 8px;
+}
+
+.dept-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+.schedule-card {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #d9e6f5;
+  background: #fbfdff;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.schedule-card:hover,
+.schedule-card.active {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+}
+
+.schedule-top,
+.schedule-meta,
+.schedule-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.schedule-meta {
+  margin-top: 6px;
+  font-size: var(--fs-xs);
+  color: #4a5d70;
+}
+
+.schedule-bottom {
+  margin-top: 8px;
+}
+
+.fee {
+  font-weight: 600;
+  color: #0f766e;
+  font-size: var(--fs-base);
+}
+
+.confirm-banner {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #86efac;
+  background: #f0fdf4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.confirm-title {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: #166534;
+}
+
+.confirm-desc {
+  margin: 4px 0 0;
+  font-size: var(--fs-sm);
+  color: #15803d;
+}
+
+/* ===== 触控目标下限与禁用态对比度 ===== */
+.agent-panel :deep(.el-button) {
+  min-height: var(--touch-min);
+  min-width: var(--touch-min);
+  white-space: nowrap;
+}
+
+/* 改造前禁用态「发送问诊」白字在 #8fc0d4 上对比度仅 1.97，几乎不可读 */
+.agent-panel :deep(.el-button--primary.is-disabled) {
+  background-color: var(--brand-disabled);
+  border-color: var(--brand-disabled);
+  color: #ffffff;
+}
+
+/* 改造前浅青底上品牌色文字对比度 4.38，未达 4.5 */
+.agent-panel :deep(.el-tag--primary) {
+  color: var(--brand-ink);
+  background-color: #e6f2f8;
+  border-color: #c4dde8;
+}
+
+/* 改造前字数统计 #909399 在白底上仅 3.08 */
+.agent-panel :deep(.el-input__count) {
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+}
+
+.result-alert {
+  margin-top: 12px;
+}
