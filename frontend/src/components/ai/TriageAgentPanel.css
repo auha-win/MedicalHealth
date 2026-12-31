@@ -233,15 +233,57 @@
 
 .confirm-banner {
   margin-top: 14px;
-  padding: 12px 14px;
+  padding: 14px 16px;
   border-radius: 10px;
   border: 1px solid #86efac;
   background: #f0fdf4;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
   gap: 12px;
-  flex-wrap: wrap;
+}
+
+.confirm-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 确认信息按字段分列排布，日期/时段/费用可以逐项核对，不再是一行内部字段串 */
+.confirm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px 18px;
+}
+
+.confirm-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.confirm-label {
+  font-size: var(--fs-xs);
+  color: #15803d;
+}
+
+.confirm-value {
+  font-size: var(--fs-base);
+  font-weight: 600;
+  color: #14532d;
+}
+
+.confirm-fee {
+  color: #b45309;
+}
+
+.confirm-hint {
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: #15803d;
+}
+
+.confirm-banner :deep(.el-button) {
+  align-self: flex-end;
 }
 
 .confirm-title {

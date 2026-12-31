@@ -510,7 +510,21 @@ const planState = computed<PlanState>(() => navPlan.value.planState);
 const plan = computed(() => navPlan.value.plan);
 const nextTarget = computed(() => navPlan.value.nextTarget);
 const activeLegPath = computed(() => navPlan.value.activeLegPath);
-const activeLegNodeIds = computed(() => navPlan.value.activeLegNodeIds);
+// navPlan is recomputed on every traffic-simulation tick and returns a fresh
+// array each time. Keep the previous reference when the node sequence is
+// unchanged so downstream 3D views do not rebuild on identical routes.
+let stableActiveLegNodeIds: string[] = [];
+const activeLegNodeIds = computed(() => {
+  const ids = navPlan.value.activeLegNodeIds;
+  if (
+    ids.length === stableActiveLegNodeIds.length &&
+    ids.every((id, idx) => id === stableActiveLegNodeIds[idx])
+  ) {
+    return stableActiveLegNodeIds;
+  }
+  stableActiveLegNodeIds = ids;
+  return ids;
+});
 const completedTasks = computed(() => navPlan.value.completedTasks);
 const clinicalTaskCount = computed(() => navPlan.value.clinicalTaskCount);
 const totalTaskCount = computed(() => navPlan.value.totalTaskCount);

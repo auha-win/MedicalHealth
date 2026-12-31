@@ -218,6 +218,11 @@ const routeNodes = computed<NavNode[]>(() =>
     .filter((n): n is NavNode => Boolean(n))
 );
 
+// Content signature of the active leg. The parent recomputes routeNodeIds on
+// every traffic-simulation tick with a fresh array instance, so watchers must
+// key off the actual node sequence instead of the array reference.
+const routeSignature = computed(() => routeNodes.value.map((n) => n.id).join(">"));
+
 function sampleWaypointsAt(wps: RouteWaypoint[], t: number) {
   if (wps.length === 0) {
     return { x: 35, z: 16, y: floorElevation(1, 1.0), floor: 1, heading: -Math.PI * 0.65, segIdx: 0 };
@@ -335,6 +340,10 @@ let escalatorCooldown = 0;
 
 const isManualControl = ref(true);
 const hasMovedOnce = ref(false);
+// True after auto-walk hands control back at the destination. Standing there
+// must not be treated as "still at the route start" when the route content is
+// merely replanned (e.g. congestion detour) or the prop array is swapped.
+let autoPositioned = false;
 
 // Virtual Joystick State
 const joyActive = ref(false);
@@ -1011,6 +1020,7 @@ watch(
   (val) => {
     if (val) {
       autoLookInitialized = false;
+      autoPositioned = false;
       isManualControl.value = false;
     } else if (!isManualControl.value) {
       // Seamlessly hand off position & orientation back to manual joystick/WASD mode
@@ -1025,20 +1035,31 @@ watch(
       targetPitch = -0.05;
       velX = 0;
       velZ = 0;
+      autoPositioned = true;
       isManualControl.value = true;
     }
   }
 );
 
 watch(
-  () => props.routeNodeIds,
-  () => {
+  routeSignature,
+  (newSig, oldSig) => {
     rebuildRouteVisuals();
-    if (isManualControl.value && routeNodes.value.length > 0 && !hasMovedOnce.value) {
+    const prevTerminal = oldSig ? oldSig.split(">").pop() : "";
+    const curTerminal = newSig ? newSig.split(">").pop() : "";
+    // A real destination change starts a fresh leg, so start placement applies again.
+    if (prevTerminal && curTerminal !== prevTerminal) {
+      autoPositioned = false;
+    }
+    if (
+      isManualControl.value &&
+      routeNodes.value.length > 0 &&
+      !hasMovedOnce.value &&
+      !autoPositioned
+    ) {
       syncPlayerToRouteStart();
     }
-  },
-  { deep: true }
+  }
 );
 
 watch(

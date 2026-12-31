@@ -88,6 +88,7 @@ public class DoctorQueryService {
         return scheduleRepository.findByDoctorProfileIdAndScheduleDateBetween(doctorProfileId, start, end).stream()
                 .filter(schedule -> schedule.getStatus() == ScheduleStatus.OPEN)
                 .filter(schedule -> schedule.getRemainingQuota() != null && schedule.getRemainingQuota() > 0)
+                .filter(schedule -> !ScheduleSlotWindow.isClosed(schedule.getScheduleDate(), schedule.getTimeSlot()))
                 .map(CatalogMappingSupport::toScheduleResponse)
                 .toList();
     }

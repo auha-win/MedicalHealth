@@ -119,9 +119,32 @@
     <div v-if="pendingAction" class="confirm-banner">
       <div class="confirm-info">
         <div class="confirm-title">待确认挂号信息</div>
-        <p class="confirm-desc">{{ pendingAction.payloadSummary }}</p>
+        <div v-if="pendingRegistration" class="confirm-grid">
+          <div class="confirm-item">
+            <span class="confirm-label">就诊科室</span>
+            <span class="confirm-value">{{ pendingRegistration.department }}</span>
+          </div>
+          <div class="confirm-item">
+            <span class="confirm-label">出诊医生</span>
+            <span class="confirm-value">{{ pendingRegistration.doctor }}</span>
+          </div>
+          <div class="confirm-item">
+            <span class="confirm-label">就诊日期</span>
+            <span class="confirm-value">{{ pendingRegistration.date }}</span>
+          </div>
+          <div class="confirm-item">
+            <span class="confirm-label">出诊时段</span>
+            <span class="confirm-value">{{ pendingRegistration.timeSlot }}</span>
+          </div>
+          <div class="confirm-item">
+            <span class="confirm-label">挂号费</span>
+            <span class="confirm-value confirm-fee">{{ pendingRegistration.fee }}</span>
+          </div>
+        </div>
+        <p v-else class="confirm-desc">号源信息已失效，请重新选择排班后再提交。</p>
+        <p class="confirm-hint">提交后挂号单为待缴费状态，请在“缴费”中完成支付以生成候诊序号。</p>
       </div>
-      <el-button type="success" :loading="confirming" @click="confirmRegistration">
+      <el-button type="success" :loading="confirming" :disabled="!pendingRegistration" @click="confirmRegistration">
         确认并提交挂号
       </el-button>
     </div>
@@ -179,6 +202,8 @@ const sessionId = ref<number | null>(null);
 const inputMessage = ref("");
 const medicalHistory = ref("");
 const selectedScheduleId = ref<number | null>(null);
+/** 患者本次点击选择的排班，用于在没有重新请求的窗口里还原确认卡的科室/医生/费用。 */
+const confirmedSchedule = ref<any | null>(null);
 const messages = ref<ChatItem[]>([]);
 const lastResponse = ref<AiAgentResponse | null>(null);
 const pendingAction = ref<AiPendingActionView | null>(null);
@@ -209,6 +234,42 @@ const recommendedDepartments = computed<any[]>(() => {
 const availableSchedules = computed<any[]>(() => {
   const list = structured.value.availableSchedules;
   return Array.isArray(list) ? list : [];
+});
+
+/** 当前选中的排班：优先取本轮返回的排班列表，缺失时回落到患者刚点选的那条。 */
+const selectedSchedule = computed<any | null>(() => {
+  const id = selectedScheduleId.value;
+  if (id != null) {
+    const matched = availableSchedules.value.find((item: any) => Number(item.scheduleId ?? item.id) === id);
+    if (matched) return matched;
+  }
+  if (confirmedSchedule.value) return confirmedSchedule.value;
+  // 只剩一个候选号源时，确认的就是它（模型代为选定时患者没再点排班）
+  return availableSchedules.value.length === 1 ? availableSchedules.value[0] : null;
+});
+
+/** 确认卡只展示患者能核对的中文信息，不渲染后端 payload 的内部字段名。 */
+const pendingRegistration = computed(() => {
+  // 后端随待确认动作下发的结构化摘要优先级最高，避免前端靠排班列表反推错号源
+  const view = structured.value.pendingRegistration;
+  if (view && typeof view === "object" && (view.departmentName || view.doctorName)) {
+    return {
+      department: String(view.departmentName || "—"),
+      doctor: String(view.doctorName || "—"),
+      date: formatDate(view.scheduleDate),
+      timeSlot: formatSlot(view.timeSlot) || "—",
+      fee: `¥${Number(view.registrationFee ?? 0).toFixed(2)}`
+    };
+  }
+  const schedule = selectedSchedule.value;
+  if (!schedule) return null;
+  return {
+    department: String(schedule.departmentName || "—"),
+    doctor: String(schedule.doctorName || "—"),
+    date: formatDate(schedule.scheduleDate),
+    timeSlot: formatSlot(schedule.timeSlot) || "—",
+    fee: `¥${Number(schedule.registrationFee ?? 0).toFixed(2)}`
+  };
 });
 
 const extractedEntries = computed(() => {
@@ -273,6 +334,24 @@ function formatSlot(slot?: string) {
   return slot || "";
 }
 
+function formatDate(value?: string) {
+  const raw = String(value || "").trim();
+  const matched = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+  if (!matched) return raw || "—";
+  const year = matched[1] ?? "";
+  const month = matched[2] ?? "";
+  const day = matched[3] ?? "";
+  const week = "日一二三四五六"[new Date(Number(year), Number(month) - 1, Number(day)).getDay()];
+  return `${year}-${month}-${day}（周${week}）`;
+}
+
+/** 确认弹窗与确认卡使用同一份中文摘要，避免再出现 scheduleId=… 这类字段名。 */
+function registrationConfirmText() {
+  const info = pendingRegistration.value;
+  if (!info) return "号源信息已失效，请重新选择排班。";
+  return `就诊科室：${info.department}\n出诊医生：${info.doctor}\n就诊日期：${info.date} ${info.timeSlot}\n挂号费：${info.fee}`;
+}
+
 function applyQuickQuestion(q: string) {
   // 追问提示只能作为回答的引导，不能把问题本身当成患者消息发出去
   const prefix = `关于“${q}”：`;
@@ -292,6 +371,7 @@ function resetConversation() {
   inputMessage.value = "";
   medicalHistory.value = "";
   selectedScheduleId.value = null;
+  confirmedSchedule.value = null;
   messages.value = [];
   lastResponse.value = null;
   pendingAction.value = null;
@@ -433,6 +513,7 @@ async function chooseSchedule(schedule: any) {
   const id = Number(schedule.scheduleId || schedule.id);
   if (!id) return;
   selectedScheduleId.value = id;
+  confirmedSchedule.value = schedule;
   await sendChat(id);
 }
 
@@ -440,7 +521,7 @@ async function confirmRegistration() {
   if (!pendingAction.value) return;
   try {
     await ElMessageBox.confirm(
-      `请确认以下挂号信息：\n${pendingAction.value.payloadSummary}`,
+      `请确认以下挂号信息：\n${registrationConfirmText()}`,
       "确认挂号",
       { type: "warning", confirmButtonText: "确认挂号", cancelButtonText: "取消" }
     );

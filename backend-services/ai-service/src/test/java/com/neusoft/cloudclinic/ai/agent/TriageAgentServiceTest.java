@@ -230,7 +230,8 @@ class TriageAgentServiceTest {
         assertThat(pendingAction).isNotNull();
         assertThat(pendingAction.actionType()).isEqualTo(AiPendingActionType.CREATE_REGISTRATION);
         assertThat(pendingAction.confirmationToken()).isNotBlank();
-        assertThat(pendingAction.payloadSummary()).contains("scheduleId=3001", "呼吸内科", "李医生");
+        assertThat(pendingAction.payloadSummary()).contains("呼吸内科", "李医生", "2026-12-20", "上午")
+                .doesNotContain("scheduleId=", "timeSlot=");
 
         AiPendingAction stored = pendingActionRepository.findByPendingActionId(pendingAction.pendingActionId())
                 .orElseThrow();

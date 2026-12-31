@@ -357,6 +357,8 @@ public class TriageAgentService {
                     structuredData.put("pendingActionType", AiPendingActionType.CREATE_REGISTRATION.name());
                     structuredData.put("pendingActionExpiresAt", issued.expiresAt().toString());
                     structuredData.put("pendingActionPayloadSummary", payloadSummary);
+                    // 患者端确认卡的结构化数据源：科室/医生/就诊日期/时段/挂号费，不再展示内部字段串
+                    structuredData.put("pendingRegistration", registrationConfirmView(payload));
                 }
             }
             recordSupport.updateRecord(record, chatDraft(currentUser, scope, request, template, modelResult,
@@ -844,23 +846,60 @@ public class TriageAgentService {
         return payload;
     }
 
+    /**
+     * 待确认挂号的摘要直接落到患者的确认卡上，因此用中文标签拼接，不暴露
+     * {@code CREATE_REGISTRATION scheduleId=… timeSlot=MORNING} 这类内部字段名。
+     */
     private String summarizeRegistrationPayload(Map<String, Object> payload) {
-        StringBuilder summary = new StringBuilder(AiPendingActionType.CREATE_REGISTRATION.name());
-        appendSummaryPart(summary, "scheduleId", payload.get("scheduleId"));
-        appendSummaryPart(summary, "department", payload.get("departmentName"));
-        appendSummaryPart(summary, "doctor", payload.get("doctorName"));
-        appendSummaryPart(summary, "date", payload.get("scheduleDate"));
-        appendSummaryPart(summary, "timeSlot", payload.get("timeSlot"));
-        appendSummaryPart(summary, "fee", payload.get("registrationFee"));
-        appendSummaryPart(summary, "sessionId", payload.get("preConsultationSessionId"));
-        return summary.toString();
+        List<String> parts = new ArrayList<>();
+        appendTextPart(parts, payload.get("departmentName"));
+        appendTextPart(parts, payload.get("doctorName"));
+        String appointment = (textOf(payload.get("scheduleDate")) + " "
+                + registrationTimeSlotLabel(payload.get("timeSlot"))).trim();
+        if (!appointment.isEmpty()) {
+            parts.add(appointment);
+        }
+        Object fee = payload.get("registrationFee");
+        if (fee != null && !fee.toString().isBlank()) {
+            parts.add("挂号费 ¥" + fee);
+        }
+        if (parts.isEmpty()) {
+            return AiPendingActionType.CREATE_REGISTRATION.name();
+        }
+        return String.join(" · ", parts);
     }
 
-    private void appendSummaryPart(StringBuilder summary, String name, Object value) {
-        if (value == null || value.toString().isBlank()) {
-            return;
+    private void appendTextPart(List<String> parts, Object value) {
+        String text = textOf(value);
+        if (!text.isEmpty()) {
+            parts.add(text);
         }
-        summary.append(' ').append(name).append('=').append(value);
+    }
+
+    private String textOf(Object value) {
+        return value == null ? "" : value.toString().trim();
+    }
+
+    private String registrationTimeSlotLabel(Object timeSlot) {
+        String text = textOf(timeSlot);
+        return switch (text.toUpperCase(Locale.ROOT)) {
+            case "MORNING" -> "上午";
+            case "AFTERNOON" -> "下午";
+            case "EVENING" -> "夜间";
+            default -> text;
+        };
+    }
+
+    /** 患者端确认卡的结构化数据源：只给科室、医生、就诊日期、时段与挂号费，不暴露内部字段名。 */
+    private Map<String, Object> registrationConfirmView(Map<String, Object> payload) {
+        Map<String, Object> view = new LinkedHashMap<>();
+        view.put("scheduleId", payload.get("scheduleId"));
+        view.put("departmentName", payload.get("departmentName"));
+        view.put("doctorName", payload.get("doctorName"));
+        view.put("scheduleDate", payload.get("scheduleDate"));
+        view.put("timeSlot", payload.get("timeSlot"));
+        view.put("registrationFee", payload.get("registrationFee"));
+        return view;
     }
 
     // -------------------------------------------------------------- records

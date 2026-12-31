@@ -126,11 +126,23 @@ describe("TriageAgentPanel 患者端 AI 导诊交互", () => {
     await sendMessage(wrapper, "咳嗽两天");
 
     expect(wrapper.text()).toContain("待确认挂号信息");
+    // 确认卡只展示中文标签与取值，不再出现 CREATE_REGISTRATION / scheduleId= 这类内部字段名
+    expect(wrapper.text()).toContain("就诊科室");
+    expect(wrapper.text()).toContain("出诊时段");
+    expect(wrapper.text()).toContain("2026-12-26（周六）");
+    expect(wrapper.text()).toContain("上午");
+    expect(wrapper.text()).toContain("¥15.00");
+    expect(wrapper.text()).not.toContain("CREATE_REGISTRATION");
+    expect(wrapper.text()).not.toContain("scheduleId=");
     const confirmButton = wrapper.findAll("button").find((button) => button.text().trim() === "确认并提交挂号")!;
     await confirmButton.trigger("click");
     await flushPromises();
 
-    expect(messageBox).toHaveBeenCalled();
+    expect(messageBox).toHaveBeenCalledWith(
+      expect.stringContaining("就诊科室：呼吸内科"),
+      "确认挂号",
+      expect.anything()
+    );
     expect(confirm).toHaveBeenCalledWith(
       { pendingActionId: "pa-triage-1", confirmationToken: "token-triage-1" },
       undefined

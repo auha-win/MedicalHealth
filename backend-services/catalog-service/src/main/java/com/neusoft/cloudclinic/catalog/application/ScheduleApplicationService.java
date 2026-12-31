@@ -73,7 +73,9 @@ public class ScheduleApplicationService {
                 predicates.add(cb.equal(root.get("doctorProfileId"), doctorProfileId));
             }
             return cb.and(predicates.toArray(new jakarta.persistence.criteria.Predicate[0]));
-        }).stream().map(CatalogMappingSupport::toScheduleResponse).toList();
+        }).stream()
+                .filter(schedule -> !ScheduleSlotWindow.isClosed(schedule.getScheduleDate(), schedule.getTimeSlot()))
+                .map(CatalogMappingSupport::toScheduleResponse).toList();
     }
 
     @Transactional
@@ -184,6 +186,9 @@ public class ScheduleApplicationService {
     private String unavailableReason(DoctorSchedule schedule, Department department, DoctorProfile doctor, StaffProfile staff) {
         if (schedule.getStatus() != ScheduleStatus.OPEN) {
             return "排班未开放";
+        }
+        if (ScheduleSlotWindow.isClosed(schedule.getScheduleDate(), schedule.getTimeSlot())) {
+            return "该出诊时段已停止挂号";
         }
         if (schedule.getRemainingQuota() == null || schedule.getRemainingQuota() <= 0) {
             return "剩余号源不足";
